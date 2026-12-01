@@ -57,18 +57,18 @@ export default function NieuwsbriefBlok() {
         <Mail size={26} strokeWidth={1.75} aria-hidden />
       </div>
       <h2 className="font-serif text-navy text-senior-lg font-semibold mb-2">
-        Ontvang elke week een digitale tip
+        Tip van de week — gratis in uw mailbox
       </h2>
       <p className="text-navy/70 text-senior-sm mb-6 leading-relaxed">
-        Gratis. Geen spam. Altijd opzegbaar.
+        Elke week één rustige tip voor telefoon, WhatsApp of veilig online. Geen spam. Altijd
+        opzegbaar.
       </p>
 
       {status === 'success' ? (
         <div className="bg-paper border border-navy/10 rounded-senior p-5 text-left">
           <p className="font-semibold text-navy text-senior-sm mb-1">Bedankt voor uw aanmelding!</p>
           <p className="text-navy/75 text-senior-sm leading-relaxed m-0">
-            U ontvangt binnenkort uw eerste tip per e-mail. Kijk ook even in uw spam-map als u
-            niets ziet.
+            U ontvangt de volgende tip op maandag. Kijk ook even in uw spam-map als u niets ziet.
           </p>
         </div>
       ) : (
@@ -104,11 +104,11 @@ export default function NieuwsbriefBlok() {
             disabled={isSubmitting}
             className="w-full min-h-touch font-semibold text-white text-senior-sm py-3.5 rounded-full bg-gold hover:bg-gold-light transition-colors disabled:opacity-50"
           >
-            {isSubmitting ? 'Even geduld...' : 'Meld me aan →'}
+            {isSubmitting ? 'Even geduld...' : 'Stuur me de tip van de week →'}
           </button>
 
           <p className="text-navy/55 text-senior-xs text-center leading-relaxed m-0">
-            Eén tip per week. U kunt zich altijd uitschrijven via de link onderaan elke e-mail.
+            Eén tip per week. Uitschrijven kan via de link onderaan elke e-mail.
           </p>
         </form>
       )}

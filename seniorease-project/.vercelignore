@@ -20,6 +20,7 @@ CLAUDE
 .claude
 .cursor
 Carousel Plan
+.worktrees
 .next
 node_modules
 *.mp4

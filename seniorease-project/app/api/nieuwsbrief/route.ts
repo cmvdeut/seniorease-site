@@ -178,6 +178,16 @@ export async function GET() {
   const listId = getBrevoListId();
   let brevoConnection: 'ok' | 'auth_failed' | 'missing' = 'missing';
   let brevoAccountStatus: number | undefined;
+  let workingKey: string | undefined;
+  let listStats:
+    | {
+        id: number;
+        name?: string;
+        totalSubscribers?: number;
+        uniqueSubscribers?: number;
+      }
+    | undefined;
+  let contactsTotal: number | undefined;
 
   for (const apiKey of apiKeys) {
     const accountCheck = await verifyBrevoApiKey(apiKey);
@@ -185,18 +195,56 @@ export async function GET() {
 
     if (accountCheck.ok) {
       brevoConnection = 'ok';
+      workingKey = apiKey;
       break;
     }
 
     brevoConnection = 'auth_failed';
   }
 
+  if (workingKey && listId) {
+    try {
+      const listRes = await fetch(`https://api.brevo.com/v3/contacts/lists/${listId}`, {
+        cache: 'no-store',
+        headers: { Accept: 'application/json', 'api-key': workingKey },
+      });
+      if (listRes.ok) {
+        const data = (await listRes.json()) as {
+          id?: number;
+          name?: string;
+          totalSubscribers?: number;
+          uniqueSubscribers?: number;
+        };
+        listStats = {
+          id: data.id ?? listId,
+          name: data.name,
+          totalSubscribers: data.totalSubscribers,
+          uniqueSubscribers: data.uniqueSubscribers,
+        };
+      }
+
+      const contactsRes = await fetch('https://api.brevo.com/v3/contacts?limit=1&offset=0', {
+        cache: 'no-store',
+        headers: { Accept: 'application/json', 'api-key': workingKey },
+      });
+      if (contactsRes.ok) {
+        const data = (await contactsRes.json()) as { count?: number };
+        contactsTotal = data.count;
+      }
+    } catch {
+      // Healthcheck blijft bruikbaar ook als list-stats falen.
+    }
+  }
+
   return NextResponse.json({
     ok: brevoConnection === 'ok',
     brevoApiKey: apiKeys.length > 0 ? 'configured' : 'missing',
     brevoListId: listId ? 'configured' : 'missing',
+    brevoListIdValue: listId ?? null,
     brevoConnection,
     brevoAccountStatus,
+    listStats,
+    contactsTotal,
     envDiagnostics: getBrevoEnvDiagnostics(),
   });
 }

@@ -4,6 +4,7 @@ import TrustStrip from './components/TrustStrip';
 import TopicsSection from './components/TopicsSection';
 import AiHighlight from './components/AiHighlight';
 import FAQAccordion from './components/FAQAccordion';
+import NieuwsbriefBlok from './components/NieuwsbriefBlok';
 import {
   buildPageMetadata,
   DEFAULT_DESCRIPTION,
@@ -34,6 +35,11 @@ export default function Home() {
       <TrustStrip />
       <TopicsSection />
       <AiHighlight spacious />
+      <section className="bg-cream py-16 md:py-20">
+        <div className="max-w-senior mx-auto px-5 sm:px-6 flex justify-center">
+          <NieuwsbriefBlok />
+        </div>
+      </section>
       <FAQAccordion />
     </main>
   );

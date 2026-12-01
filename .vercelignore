@@ -1,0 +1,23 @@
+# Sibling clones / worktrees — niet uploaden (100MB-limiet)
+.wt-geo-deploy
+seniorease-los-intent-ux
+seniorease-sessions-no-plink-fallback
+senioreasebieb
+senioreasegame
+demo
+dist
+screenshots
+node_modules
+.git
+
+# Binnen projectroot
+seniorease-project/.worktrees
+seniorease-project/node_modules
+seniorease-project/.next
+seniorease-project/hyperframes-prototype
+seniorease-project/videos
+seniorease-project/Agent
+seniorease-project/contentplan
+seniorease-project/*.mp4
+seniorease-project/*.mov
+seniorease-project/*.webm

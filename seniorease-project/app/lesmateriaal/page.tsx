@@ -23,6 +23,7 @@ import { LesmateriaalDoeMiddagIdeeen } from './LesmateriaalDoeMiddagIdeeen';
 import { LesmateriaalChatgptHub } from './LesmateriaalChatgptHub';
 import { LESMATERIAAL_PAKKETTEN } from './lesmateriaal-data';
 import { ClipboardList, Users, Projector, Mail } from 'lucide-react';
+import NieuwsbriefBlok from '@/app/components/NieuwsbriefBlok';
 
 /** Stripe-env op runtime (Vercel), niet alleen bij build inbakken */
 export const dynamic = 'force-dynamic';
@@ -213,6 +214,12 @@ export default async function LesmateriaalPage({ searchParams }: HubProps) {
               </p>
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-cream py-16 md:py-20">
+        <div className="max-w-senior mx-auto px-5 sm:px-6 flex justify-center">
+          <NieuwsbriefBlok />
         </div>
       </section>
     </main>

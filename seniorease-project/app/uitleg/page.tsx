@@ -5,6 +5,7 @@ import { YoutubeChannelCta } from '@/app/components/YoutubeHint';
 import { buildCollectionPageSchema, buildPageMetadata } from '@/lib/seo';
 import { UITLEG_CLUSTERS } from './clusters';
 import { UitlegCategorieen } from './UitlegCategorieen';
+import NieuwsbriefBlok from '@/app/components/NieuwsbriefBlok';
 
 export const metadata = buildPageMetadata({
   path: '/uitleg',
@@ -91,6 +92,9 @@ export default function UitlegOverzichtPage() {
 
       <section className="bg-cream py-12 md:py-16">
         <div className="max-w-senior mx-auto px-5 sm:px-6 space-y-10">
+          <div className="flex justify-center">
+            <NieuwsbriefBlok />
+          </div>
           <YoutubeChannelCta />
           <p className="text-center">
             <Link
