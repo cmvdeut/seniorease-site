@@ -10,7 +10,7 @@ import {
   BookOpen,
   ClipboardList,
   Wrench,
-  Users,
+  User,
   Mail,
   type LucideIcon,
 } from 'lucide-react';
@@ -22,7 +22,7 @@ const NAV_LINKS: { href: string; label: string; Icon: LucideIcon; accent?: 'lesm
   { href: '/uitleg', label: 'Uitleg', Icon: BookOpen },
   { href: '/lesmateriaal', label: 'Lesmateriaal', Icon: ClipboardList, accent: 'lesmateriaal' },
   { href: '/tools', label: 'Tools', Icon: Wrench },
-  { href: '/over-ons', label: 'Over ons', Icon: Users },
+  { href: '/over-ons', label: 'Over mij', Icon: User },
 ];
 
 function navLabelClass(accent?: 'lesmateriaal') {
