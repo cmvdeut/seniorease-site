@@ -23,7 +23,7 @@ const navCol = [
   { href: '/uitleg', label: 'Uitleg' },
   { href: '/lesmateriaal', label: 'Lesmateriaal', accent: 'lesmateriaal' as const },
   { href: '/tools', label: 'Tools' },
-  { href: '/over-ons', label: 'Over ons' },
+  { href: '/over-ons', label: 'Over mij' },
 ];
 
 const contactCol = [

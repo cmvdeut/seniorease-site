@@ -303,11 +303,12 @@ export function buildUitlegSchemas(
 export const founderPersonSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Oprichter van SeniorEase',
-  jobTitle: 'Oprichter',
+  name: 'Carmen',
+  jobTitle: 'Oprichter van SeniorEase',
   description:
     'Een senior die bijblijft met technologie en stap-voor-stap uitleg schrijft voor andere senioren — in gewone taal, zonder jargon.',
   url: absoluteUrl('/over-ons'),
+  image: absoluteUrl('/easeworks-carmen-bellen.jpg'),
   worksFor: {
     '@type': 'Organization',
     name: SITE_NAME,
