@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Broncontrolekaart — Les 7</title>
+  <link rel="stylesheet" href="_fonts-local.css" />
+  <link rel="stylesheet" href="broncontrolekaart-les-7-v2.css" />
+  <style>
+    .panel { padding: 0.28rem 0.4rem; background: rgba(224,213,202,0.28); border: 1px solid var(--stone); margin: 0.22rem 0; }
+    .panel--source { background: var(--white); border-left: 3px solid var(--primary); }
+    .panel h2 { margin: 0 0 0.12rem; font-size: 12pt; font-weight: 600; color: var(--primary-dark); }
+    .panel p { margin: 0 0 0.06rem; font-size: 12.5pt; color: var(--ink); line-height: 1.22; }
+    .ask { margin-top: 0.25rem; padding-top: 0.22rem; border-top: 2px solid var(--primary); }
+    .ask p { margin: 0 0 0.06rem; font-size: 12.5pt; color: var(--ink); }
+    .ask__q { font-family: var(--font-heading); font-size: 14pt !important; font-weight: 700; }
+    .note { margin: 0.15rem 0 0; font-size: 11.5pt; color: var(--text); line-height: 1.25; }
+    .blank { border-bottom: 1px dotted var(--stone); min-height: 1.15em; margin: 0.1rem 0; }
+    .field { display: grid; grid-template-columns: 8.8rem 1fr; gap: 0.12rem 0.35rem; align-items: end; margin: 0.12rem 0; }
+    .field label { font-size: 12pt; color: var(--ink); font-weight: 600; }
+    .field .blank { margin: 0; }
+    .routes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.28rem; margin-top: 0.2rem; }
+    .route { padding: 0.22rem 0.35rem; border: 1px solid var(--stone); background: var(--white); }
+    .route h3 { margin: 0 0 0.08rem; font-size: 12pt; color: var(--primary-dark); }
+    .route p { margin: 0; font-size: 12pt; line-height: 1.22; }
+    .fictief { margin-top: 0.18rem; padding: 0.18rem 0.28rem; border: 1px dashed var(--stone); background: rgba(224,213,202,0.18); font-size: 11pt; color: var(--text); line-height: 1.22; }
+    .card-header .intro { margin-bottom: 0.1rem; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar"><strong>Broncontrolekaart Les 7 · V2.1</strong> · 1× A4</div>
+  <article class="page">
+    <header class="card-header">
+      <p class="brand">SeniorEase</p>
+      <p class="product">Praktisch werken met ChatGPT · Les 7</p>
+      <h1 class="lesson-title">Even controleren</h1>
+      <p class="intro">Vergelijk een AI-antwoord met een <strong>onafhankelijke</strong> bron. ChatGPT opnieuw vragen telt niet.</p>
+    </header>
+
+    <p class="note"><strong>Begeleider:</strong> kies één bibliotheek + vestiging · zelfde naam in vraag en bron · tijden invullen voor route B. <strong>Testvoorbeeld:</strong> bibliotheek in Leimuiden.</p>
+
+    <div class="routes">
+      <section class="route">
+        <h3>Route A — Browser</h3>
+        <p>Open de officiële website. Vergelijk met ChatGPT.</p>
+      </section>
+      <section class="route">
+        <h3>Route B — Print</h3>
+        <p>Gebruik de tijden hieronder. Geen browser nodig.</p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>1. Vraag aan ChatGPT</h2>
+      <p style="font-family:var(--font-heading);font-weight:600;font-size:13pt;margin:0.08rem 0;">
+        “Wat zijn de actuele openingstijden van de bibliotheek in Leimuiden?”<br>
+        <span style="font-weight:500;font-size:12pt;">of:</span> “Wat zijn de openingstijden van [uw gekozen bibliotheek · vestiging]?”
+      </p>
+      <p class="note" style="margin:0.08rem 0;">Antwoord van ChatGPT (kort):</p>
+      <div class="blank"></div>
+    </section>
+
+    <section class="panel panel--source">
+      <h2>2. Officiële bron (website of print)</h2>
+      <div class="field">
+        <label>Bibliotheek / vestiging</label>
+        <div class="blank"></div>
+      </div>
+      <div class="field">
+        <label>Officiële website</label>
+        <div class="blank"></div>
+      </div>
+      <div class="field">
+        <label>Controledatum</label>
+        <div class="blank"></div>
+      </div>
+      <p style="margin-top:0.15rem;"><strong>Openingstijden (officieel):</strong></p>
+      <div class="blank"></div>
+      <p class="fictief"><strong>Fictief</strong> (geen lokale gegevens): vraag De Linden Centrum · ChatGPT (fictief): dagelijks 09–18, ook zo · <strong>officieel (fictief):</strong> ma–vr 10–17 · za 10–13 · zo dicht.</p>
+    </section>
+
+    <section class="ask">
+      <p class="ask__q">Stappen</p>
+      <p>1. Lees · 2. open bron · 3. vergelijk · 4. eventueel vervolgvraag.</p>
+      <p><strong>Extra info</strong> niet op officiële bron? Zelf controleren — geen bewezen fout of juist.</p>
+    </section>
+
+    <p class="note">Overtuigend ≠ juist. Bronvermelding ≠ garantie. Presentatie kan verschillen per apparaat.</p>
+    <footer class="card-footer">
+      <p class="closing">Handig is niet hetzelfde als zeker.</p>
+      <div class="footer-meta"><span class="brand-sm">SeniorEase</span><span>Les 7 · Broncontrole</span></div>
+    </footer>
+  </article>
+</body>
+</html>
