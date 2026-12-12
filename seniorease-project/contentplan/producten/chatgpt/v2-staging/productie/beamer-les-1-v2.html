@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beamer Les 1 · Mijn eerste gesprek met ChatGPT · V2</title>
+  <!--
+    Les 1 Beamer V2 — 21 dia’s · 16:9 · 1920×1080
+    1  Titel
+    2  Lesbelofte
+    3  Gewone vraag is genoeg
+    4  Wat is ChatGPT? (kort)
+    5  ZIEN — kijk mee
+    6  LIVE — echte ChatGPT
+    7  ZIEN — wat gebeurde er
+    8–12 NADOEN — openen · vraag · wacht · lezen · vervolgvraag
+    13 BEGRIJPEN — kern
+    14 Brug — fouten later
+    15 BEGRIJPEN — vervolgvraag vs nieuw gesprek
+    16 OEFENEN
+    17 TIP
+    18 LET OP · privacy
+    19 Mijn 6 AI-regels
+    20 ZELF DOEN
+    21 AI-MISSIE — synchroon met kaarten
+
+    LIVE bij dia 6:
+      1. Geef mij drie ideeën voor een gezellige middag als het regent.
+      2. Welke daarvan kan ik thuis doen?
+
+    GEEN nep-ChatGPT · GEEN fake output
+    Prototype: Google Fonts. DEFINITIEVE PDF: fonts lokaal embedden.
+  -->
+  <link rel="stylesheet" href="_fonts-local.css" />
+  <link rel="stylesheet" href="beamer-les-1-v2.css" />
+</head>
+<body>
+
+  <div class="preview-bar" id="preview-bar">
+    <strong>Beamer Les 1 V2</strong>
+    · 21 dia’s · 16:9 · 1920×1080
+    · <button type="button" id="btn-present" class="bar-btn">Presenteren</button>
+    · pijltjes / spatie · Esc = stack-preview
+    · PDF: fonts lokaal embedden
+  </div>
+
+  <div class="deck" id="deck" data-mode="stack">
+
+    <!-- DIA 1 -->
+    <section class="slide" data-slide="1" aria-label="Dia 1 Titel">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Praktisch werken met ChatGPT</span></p>
+      <div class="slide__center slide__center--center">
+        <p class="kicker">LES 1</p>
+        <h1 class="display">Mijn eerste gesprek<br>met ChatGPT</h1>
+        <p class="promise-owner">Vandaag gaat u het zelf proberen.</p>
+      </div>
+    </section>
+
+    <!-- DIA 2 -->
+    <section class="slide" data-slide="2" aria-label="Dia 2 Lesbelofte">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1</span></p>
+      <div class="slide__center slide__center--tight">
+        <p class="promise">U praat vandaag voor het eerst met ChatGPT — in gewone taal.</p>
+        <p class="support">U stelt een vraag · leest het antwoord · vraagt verder.<br>Een gewone vraag is genoeg.</p>
+      </div>
+    </section>
+
+    <!-- DIA 3 -->
+    <section class="slide" data-slide="3" aria-label="Dia 3 Gewone vraag">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1</span></p>
+      <div class="slide__center slide__center--center">
+        <p class="line-lg">U hoeft geen perfecte vraag<br>te bedenken.</p>
+        <p class="line-core">Zeg gewoon wat u wilt weten.</p>
+      </div>
+    </section>
+
+    <!-- DIA 4 -->
+    <section class="slide" data-slide="4" aria-label="Dia 4 Wat is ChatGPT">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1</span></p>
+      <div class="slide__center slide__center--tight">
+        <h2 class="title">Wat is ChatGPT?</h2>
+        <p class="support">AI = kunstmatige intelligentie.</p>
+        <p class="line-lg">ChatGPT is een digitaal hulpmiddel<br>waarmee u in gewone taal kunt praten.</p>
+        <p class="support">Het helpt met vragen, ideeën, teksten en uitleg.<br>Geen mens · kan fouten maken.<br>Overtuigend klinken is niet hetzelfde als juist.</p>
+      </div>
+    </section>
+
+    <!-- DIA 5 -->
+    <section class="slide" data-slide="5" aria-label="Dia 5 Zien">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · ZIEN</span></p>
+      <div class="slide__center">
+        <h2 class="title">Eerst kijkt u even mee</h2>
+        <p class="line-hero">Ik stel ChatGPT<br>een gewone vraag.</p>
+        <p class="support">Daarna vraag ik verder — in hetzelfde gesprek.</p>
+      </div>
+    </section>
+
+    <!-- DIA 6 -->
+    <section class="slide slide--live" data-slide="6" aria-label="Dia 6 Live ChatGPT">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · ZIEN</span></p>
+      <div class="slide__center slide__center--center">
+        <p class="live-tag">Kijk mee · echte ChatGPT</p>
+        <p class="line-xl">Kijkt u mee?</p>
+        <p class="support">Presentatie verlaten · echte ChatGPT openen</p>
+      </div>
+    </section>
+
+    <!-- DIA 7 -->
+    <section class="slide" data-slide="7" aria-label="Dia 7 Wat gebeurde er">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · ZIEN</span></p>
+      <div class="slide__center slide__center--tight">
+        <h2 class="title">Wat gebeurde er?</h2>
+        <div class="flow-stack">
+          <p class="flow-stack__item">Eerst een gewone vraag</p>
+          <p class="flow-stack__arrow">↓</p>
+          <p class="flow-stack__item">antwoord lezen</p>
+          <p class="flow-stack__arrow">↓</p>
+          <p class="flow-stack__item">vervolgvraag in hetzelfde gesprek</p>
+        </div>
+        <p class="support">ChatGPT kan uw vervolgvraag koppelen<br>aan wat hierboven al is besproken.</p>
+      </div>
+    </section>
+
+    <!-- DIA 8 -->
+    <section class="slide" data-slide="8" aria-label="Dia 8 Nadoen openen">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · NADOEN</span></p>
+      <div class="slide__center slide__center--tight">
+        <p class="phase-tag">Nu u</p>
+        <h2 class="title">Nu bent u aan de beurt</h2>
+        <p class="line-lg">Open ChatGPT op uw apparaat.</p>
+        <p class="support">In de browser: <strong>chatgpt.com</strong><br>of de officiële app (ontwikkelaar: OpenAI).</p>
+        <p class="support">Uw scherm kan er iets anders uitzien.<br>Zoek het bijbehorende pictogram of een vergelijkbare benaming.</p>
+        <p class="support">Ziet u <em>Upgrade</em> of reclame? Mag u negeren.<br>Geen betaald abonnement nodig voor deze cursus.</p>
+      </div>
+    </section>
+
+    <!-- DIA 9 -->
+    <section class="slide" data-slide="9" aria-label="Dia 9 Nadoen vraag">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · NADOEN</span></p>
+      <div class="slide__center">
+        <p class="phase-tag">Nu u · fase 1</p>
+        <h2 class="title">Typ deze vraag</h2>
+        <div class="prompt-box">
+          <p class="prompt-text">Geef mij drie ideeën voor een gezellige middag als het regent.</p>
+        </div>
+        <p class="support">Verstuur. Daarna leest u rustig.</p>
+      </div>
+    </section>
+
+    <!-- DIA 10 -->
+    <section class="slide slide--wait" data-slide="10" aria-label="Dia 10 Wacht">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · NADOEN</span></p>
+      <div class="slide__center slide__center--center">
+        <p class="wait-hero">Wacht</p>
+        <p class="wait-sub">Heeft iedereen een antwoord gelezen?<br>Nog niet verder vragen.</p>
+      </div>
+    </section>
+
+    <!-- DIA 11 -->
+    <section class="slide slide--airy" data-slide="11" aria-label="Dia 11 Lees">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · NADOEN</span></p>
+      <div class="slide__center slide__center--center">
+        <p class="line-hero">Lees het antwoord rustig.</p>
+        <p class="support">U hoeft nog niets anders te doen.</p>
+      </div>
+    </section>
+
+    <!-- DIA 12 -->
+    <section class="slide" data-slide="12" aria-label="Dia 12 Vervolgvraag">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · NADOEN</span></p>
+      <div class="slide__center">
+        <p class="phase-tag">Nu u · fase 2</p>
+        <h2 class="title">Vraag verder</h2>
+        <p class="line-lg">Wat wilt u nog weten?</p>
+        <div class="prompt-box prompt-box--nadoen">
+          <p>Bijvoorbeeld: Welke daarvan kan ik thuis doen?</p>
+        </div>
+        <p class="support">Of uw eigen vervolgvraag · opnieuw vragen mag.</p>
+      </div>
+    </section>
+
+    <!-- DIA 13 -->
+    <section class="slide" data-slide="13" aria-label="Dia 13 Begrijpen">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · BEGRIJPEN</span></p>
+      <div class="slide__center slide__center--tight">
+        <h2 class="title">Wat heeft u net gedaan?</h2>
+        <p class="line-core">U schrijft in gewone taal.</p>
+        <p class="line-lg">ChatGPT antwoordt.<br>U kunt verder praten.</p>
+        <p class="support">Heeft iedereen precies hetzelfde antwoord?<br>Waarschijnlijk niet — dat is normaal.</p>
+      </div>
+    </section>
+
+    <!-- DIA 14 -->
+    <section class="slide" data-slide="14" aria-label="Dia 14 Brug">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · BEGRIJPEN</span></p>
+      <div class="slide__center slide__center--center">
+        <p class="line-lg">Antwoorden kunnen ook fout zijn.</p>
+        <p class="support">Dat oefenen we later.<br>Vandaag: zelf een gesprek voeren — dat lukt al.</p>
+      </div>
+    </section>
+
+    <!-- DIA 15 -->
+    <section class="slide" data-slide="15" aria-label="Dia 15 Vervolgvraag of nieuw gesprek">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · BEGRIJPEN</span></p>
+      <div class="slide__center slide__center--tight">
+        <h2 class="title">Vervolgvraag of nieuw gesprek?</h2>
+        <p class="line-core">Meer weten over hetzelfde onderwerp?</p>
+        <p class="support">Stel een vervolgvraag — in hetzelfde gesprek.</p>
+        <p class="line-core">Helemaal ander onderwerp?</p>
+        <p class="support">Start een nieuw gesprek.<br>Uw vorige gesprek blijft bewaard.</p>
+      </div>
+    </section>
+
+    <!-- DIA 16 -->
+    <section class="slide" data-slide="16" aria-label="Dia 16 Oefenen">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · OEFENEN</span></p>
+      <div class="slide__center slide__center--tight">
+        <h2 class="title">Nu gaat u zelf oefenen</h2>
+        <ol class="do-steps">
+          <li>Kies een onderwerp op uw oefenkaart.</li>
+          <li>Stel uw eigen vraag.</li>
+          <li>Lees het antwoord.</li>
+          <li>Stel één vervolgvraag.</li>
+        </ol>
+        <p class="support">Schrijf zoals u praat.</p>
+      </div>
+    </section>
+
+    <!-- DIA 17 -->
+    <section class="slide" data-slide="17" aria-label="Dia 17 Tip">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1</span></p>
+      <div class="slide__center">
+        <p class="kicker">Tip &amp; Trick</p>
+        <p class="line-core">Schrijf zoals u praat.</p>
+        <p class="support">U hoeft geen perfecte zin te maken.</p>
+      </div>
+    </section>
+
+    <!-- DIA 18 -->
+    <section class="slide" data-slide="18" aria-label="Dia 18 Let op">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · LET OP</span></p>
+      <div class="slide__center slide__center--tight">
+        <p class="kicker">Let op</p>
+        <p class="line-core">Nooit wachtwoorden,<br>pincodes of inlogcodes.</p>
+        <p class="support">Geen onnodige persoonsgegevens.<br>Belangrijke info controleert u vóór gebruik.<br>U bepaalt zelf wat u deelt.</p>
+        <p class="care-ask">Moet ChatGPT dit echt weten om mij te helpen?</p>
+      </div>
+    </section>
+
+    <!-- DIA 19 -->
+    <section class="slide" data-slide="19" aria-label="Dia 19 Mijn 6 AI-regels">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1</span></p>
+      <div class="slide__center slide__center--center">
+        <h2 class="title">Mijn 6 AI-regels</h2>
+        <p class="line-lg">U krijgt deze kaart mee.</p>
+        <p class="support">Bewaar hem thuis.<br>Vandaag oefenen we vooral: gewoon vragen en lezen.</p>
+      </div>
+    </section>
+
+    <!-- DIA 20 -->
+    <section class="slide" data-slide="20" aria-label="Dia 20 Zelf doen">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · ZELF DOEN</span></p>
+      <div class="slide__center slide__center--tight">
+        <h2 class="title">Nu zonder voordoen</h2>
+        <p class="line-lg">Bedenk zelf iets<br>waar u nieuwsgierig naar bent.</p>
+        <ol class="do-steps">
+          <li>Stel uw vraag.</li>
+          <li>Lees het antwoord.</li>
+          <li>Stel één vervolgvraag.</li>
+        </ol>
+        <p class="support">De begeleider helpt alleen als dat nodig is.</p>
+      </div>
+    </section>
+
+    <!-- DIA 21 -->
+    <section class="slide" data-slide="21" aria-label="Dia 21 AI-missie">
+      <p class="meta"><span class="meta__brand">SeniorEase</span><span class="meta__sep">·</span><span>Les 1 · AI-MISSIE</span></p>
+      <div class="slide__center slide__center--tight">
+        <h2 class="title">Uw AI-missie</h2>
+        <ol class="do-steps">
+          <li>Stel thuis één eenvoudige vraag.</li>
+          <li>Lees het antwoord.</li>
+          <li>Stel eventueel één vervolgvraag.</li>
+          <li>Neem Mijn 6 AI-regels mee.</li>
+        </ol>
+        <p class="closing">U heeft vandaag zelf een gesprek<br>met ChatGPT gevoerd.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="present-chrome" id="present-chrome" hidden>
+    <span id="slide-counter">1 / 21</span>
+  </div>
+
+  <script>
+    (function () {
+      const deck = document.getElementById("deck");
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const bar = document.getElementById("preview-bar");
+      const chrome = document.getElementById("present-chrome");
+      const counter = document.getElementById("slide-counter");
+      const btn = document.getElementById("btn-present");
+      let index = 0;
+      let presenting = false;
+
+      function show(i) {
+        index = Math.max(0, Math.min(slides.length - 1, i));
+        slides.forEach((s, n) => s.classList.toggle("is-active", n === index));
+        counter.textContent = (index + 1) + " / " + slides.length;
+        location.hash = presenting ? "dia-" + (index + 1) : "";
+      }
+
+      function enterPresent() {
+        presenting = true;
+        document.body.classList.add("is-presenting");
+        deck.dataset.mode = "present";
+        chrome.hidden = false;
+        bar.setAttribute("aria-hidden", "true");
+        const fromHash = parseInt((location.hash.match(/dia-(\d+)/) || [])[1], 10);
+        show(fromHash ? fromHash - 1 : index);
+      }
+
+      function exitPresent() {
+        presenting = false;
+        document.body.classList.remove("is-presenting");
+        deck.dataset.mode = "stack";
+        chrome.hidden = true;
+        bar.setAttribute("aria-hidden", "false");
+        slides.forEach((s) => s.classList.remove("is-active"));
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      }
+
+      btn.addEventListener("click", () => (presenting ? exitPresent() : enterPresent()));
+
+      document.addEventListener("keydown", (e) => {
+        if (!presenting) {
+          if (e.key === "f" || e.key === "F" || e.key === "p" || e.key === "P") enterPresent();
+          return;
+        }
+        if (e.key === "Escape") { exitPresent(); return; }
+        if (e.key === "ArrowRight" || e.key === "ArrowDown" || e.key === " " || e.key === "PageDown") {
+          e.preventDefault(); show(index + 1);
+        }
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp" || e.key === "PageUp") {
+          e.preventDefault(); show(index - 1);
+        }
+        if (e.key === "Home") show(0);
+        if (e.key === "End") show(slides.length - 1);
+      });
+
+      if (/^#dia-\d+$/.test(location.hash)) enterPresent();
+    })();
+  </script>
+</body>
+</html>
