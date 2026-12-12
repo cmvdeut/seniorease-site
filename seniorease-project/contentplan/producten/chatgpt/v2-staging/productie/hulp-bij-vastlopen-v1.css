@@ -1,0 +1,343 @@
+/* SeniorEase ChatGPT — Hulp bij vastlopen V2
+   Leesbaarheidscorrectie: functionele tekst ≥ ~11,5–12 pt
+   Ruimte winnen door kortere copy, niet door microtekst
+   Scherm: cream · Print: wit
+   DEFINITIEVE PDF: fonts lokaal embedden */
+
+:root {
+  --cream: #F5EEE6;
+  --stone: #E0D5CA;
+  --primary: #8B5E3C;
+  --text: #4A4A4A;
+  --ink: #2E241C;
+  --white: #FFFFFF;
+  --soft: rgba(139, 94, 60, 0.08);
+
+  --font-heading: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
+
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --margin: 11mm;
+
+  /* Functioneel (leesregel) */
+  --fs-func: 12pt;
+  --fs-func-min: 11.5pt;
+  /* Labels / niet-functioneel */
+  --fs-label: 9pt;
+  --fs-footer: 8.5pt;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 12pt; }
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background: #d4ccc4;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+}
+
+.preview-bar {
+  max-width: var(--page-w);
+  margin: 0 auto 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--ink);
+  color: var(--cream);
+  font-size: 0.8rem;
+  border-radius: 4px;
+}
+
+.page {
+  width: var(--page-w);
+  height: var(--page-h);
+  margin: 0 auto 1rem;
+  padding: var(--margin);
+  background: var(--cream);
+  color: var(--text);
+  box-shadow: 0 8px 28px rgba(46, 36, 28, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow: hidden;
+}
+
+.card-header--sub {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.page-title--sub {
+  font-size: 14pt;
+}
+
+.routes--page2 {
+  flex: 1;
+}
+
+.panel--foot {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+/* ——— Kop ——— */
+.card-header {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--stone);
+}
+
+.brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 11pt;
+  color: var(--primary);
+  margin: 0;
+}
+
+.product {
+  margin: 0;
+  font-size: var(--fs-footer);
+  color: var(--text);
+}
+
+.page-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 16pt;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* ——— 1. Wat ziet u nu ——— */
+.hero {
+  flex-shrink: 0;
+  background: var(--white);
+  border: 2.5px solid var(--primary);
+  padding: 0.4rem 0.55rem;
+}
+
+.hero__question {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-heading);
+  font-size: 16pt;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.hero-steps {
+  margin: 0 0 0.3rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: hs;
+}
+
+.hero-steps li {
+  counter-increment: hs;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-bottom: 0.1rem;
+  font-size: var(--fs-func);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.28;
+}
+
+.hero-steps li::before {
+  content: counter(hs);
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 9pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  margin-top: 0.08rem;
+}
+
+.do-badge {
+  margin: 0;
+  padding: 0.28rem 0.4rem;
+  background: var(--soft);
+  border-left: 4px solid var(--primary);
+  font-size: var(--fs-func);
+  color: var(--ink);
+  line-height: 1.28;
+}
+
+.do-badge strong {
+  font-family: var(--font-heading);
+  font-size: 13pt;
+  letter-spacing: 0.02em;
+}
+
+/* ——— Mid grid: 2-min + scherm ——— */
+.mid-grid {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+}
+
+.panel {
+  background: var(--white);
+  border: 1.5px solid var(--stone);
+  padding: 0.35rem 0.45rem;
+}
+
+.panel__label {
+  margin: 0 0 0.2rem;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+  line-height: 1.25;
+}
+
+.panel ul {
+  margin: 0 0 0.2rem;
+  padding-left: 1rem;
+  font-size: var(--fs-func);
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.panel li { margin-bottom: 0.06rem; }
+
+.panel p {
+  margin: 0;
+  font-size: var(--fs-func);
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.panel .key {
+  margin-top: 0.15rem;
+  font-weight: 700;
+  font-size: var(--fs-func-min);
+  line-height: 1.3;
+}
+
+.panel ol {
+  margin: 0.15rem 0 0;
+  padding-left: 1.05rem;
+  font-size: var(--fs-func);
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.panel ol li { margin-bottom: 0.06rem; }
+
+/* ——— Routes ——— */
+.routes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.routes__label {
+  margin: 0 0 0.2rem;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--primary);
+}
+
+.route-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.28rem;
+  flex: 1;
+  align-content: start;
+}
+
+.route {
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-left: 3px solid var(--primary);
+  padding: 0.28rem 0.4rem;
+}
+
+.route__problem {
+  margin: 0 0 0.1rem;
+  font-size: var(--fs-func);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.route__do {
+  margin: 0;
+  font-size: var(--fs-func-min);
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.route__do::before {
+  content: "→ ";
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.footer-note {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  font-size: var(--fs-footer);
+  color: var(--text);
+  text-align: right;
+}
+
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  .preview-bar {
+    display: none !important;
+  }
+
+  .page {
+    background: #FFFFFF !important;
+    box-shadow: none;
+    margin: 0;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .page:last-of-type {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .do-badge {
+    background: #f5f5f5 !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+}
