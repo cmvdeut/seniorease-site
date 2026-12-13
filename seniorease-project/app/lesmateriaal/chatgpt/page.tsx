@@ -144,6 +144,60 @@ export default function LesmateriaalChatgptPage() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="chatgpt-organiseren-heading"
+        className="bg-paper border-y border-navy/10"
+      >
+        <div className="max-w-senior mx-auto px-5 sm:px-6 py-12 md:py-14">
+          <h2
+            id="chatgpt-organiseren-heading"
+            className="font-serif text-navy text-[1.45rem] sm:text-[1.65rem] font-semibold leading-tight mb-4 max-w-3xl"
+          >
+            Organiseer eenvoudig uw eigen ChatGPT-cursus
+          </h2>
+          <p className="text-navy/75 text-senior-base leading-relaxed max-w-3xl mb-5">
+            Met dit complete lespakket organiseert u zelfstandig een cursus van acht bijeenkomsten.
+            Alle lesinhoud, draaiboeken, beamerpresentaties, oefeningen en deelnemersmaterialen zijn
+            al voor u voorbereid.
+          </p>
+          <p className="text-navy/80 text-senior-sm font-semibold mb-3">U zorgt zelf voor:</p>
+          <ul className="space-y-2 list-none p-0 m-0 mb-6 max-w-3xl">
+            {[
+              'Een geschikte locatie met internetverbinding.',
+              'Een begeleider of vrijwilliger.',
+              'Het inplannen van de bijeenkomsten.',
+              'Het aanmelden van deelnemers.',
+              'Het afdrukken van het benodigde deelnemersmateriaal.',
+            ].map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2 text-navy/75 text-senior-sm leading-snug"
+              >
+                <Check
+                  className="text-gold shrink-0 mt-0.5"
+                  size={16}
+                  strokeWidth={2.5}
+                  aria-hidden
+                />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p className="text-navy/75 text-senior-sm leading-relaxed max-w-3xl mb-4">
+            De deelnemers kunnen oefenen op hun eigen smartphone, tablet of computer.
+          </p>
+          <p className="text-navy/75 text-senior-sm leading-relaxed max-w-3xl mb-4">
+            Specialistische AI-kennis is niet nodig. De uitgebreide draaiboeken begeleiden de
+            lesgever stap voor stap.
+          </p>
+          <p className="text-navy/75 text-senior-sm leading-relaxed max-w-3xl">
+            De eenmalige aanschafprijs van € 199 is voor het complete digitale lespakket, inclusief
+            gebruiks- en printrechten binnen één locatie. Persoonlijke begeleiding en het verzorgen
+            van de lessen door SeniorEase zijn niet inbegrepen.
+          </p>
+        </div>
+      </section>
+
       <ChatgptShop bases={checkoutBases} checkoutMode={checkoutMode} />
 
       {/* 7. ZO WERKT HET */}

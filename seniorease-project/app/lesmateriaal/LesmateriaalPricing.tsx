@@ -80,7 +80,7 @@ const TIERS: PricingTier[] = [
     name: 'ChatGPT',
     price: 199,
     priceNote: 'eenmalig',
-    tagline: 'Compleet zelfstandig cursusprogramma.',
+    tagline: 'Compleet lespakket om zelf een ChatGPT-cursus te organiseren.',
     featured: true,
     accent: true,
     badge: 'Populair',
