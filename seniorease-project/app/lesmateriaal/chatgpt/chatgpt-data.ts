@@ -132,7 +132,17 @@ export const CHATGPT_FAQ = [
   {
     question: 'Hoe lang duurt een bijeenkomst?',
     answer:
-      'Ongeveer 90 minuten. Het complete programma bestaat uit acht bijeenkomsten.',
+      'Ongeveer 90 minuten. Het complete programma bestaat uit acht lessen — samen 12 uur lesmateriaal.',
+  },
+  {
+    question: 'Heb ik een betaald ChatGPT-account nodig?',
+    answer:
+      'Nee. Een gratis ChatGPT-account is voldoende. Optioneel staat in het pakket een Startklaar-voorbereiding (4 pagina’s) om ChatGPT vóór Les 1 klaar te zetten.',
+  },
+  {
+    question: 'Werkt het op Android, iPhone en computer?',
+    answer:
+      'Ja. Het materiaal is geschikt voor Android, iPhone en computer. Schermen kunnen iets verschillen; dat staat in de uitleg.',
   },
   {
     question: 'Kan ik eerst één onderwerp proberen?',

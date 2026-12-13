@@ -175,12 +175,14 @@ export default function LesmateriaalChatgptPage() {
             Van eerste vraag tot zelfstandig ChatGPT gebruiken in het dagelijks leven.
           </p>
           <p className="text-navy/65 text-senior-sm leading-relaxed max-w-2xl mb-4">
-            Acht praktische onderwerpen waarmee u stap voor stap leert werken met ChatGPT. Alles
-            staat klaar voor de begeleider — ook zonder onderwijsachtergrond of ChatGPT-expertise.
+            Acht volledige lessen van 90 minuten (12 uur lesmateriaal). Duidelijke indeling voor
+            lesgever en deelnemer, afdruklijst per les, optionele Startklaar-voorbereiding
+            (4 pagina’s) en vijf geïllustreerde stappenkaarten. Geschikt voor Android, iPhone
+            en computer — een gratis ChatGPT-account is voldoende.
           </p>
           <p className="text-navy/65 text-senior-sm leading-relaxed max-w-2xl mb-8">
-            Dit materiaal is ook geschikt voor een gezellige Doe-Middag waarbij deelnemers
-            samen oefenen en ontdekken.
+            Alles staat klaar voor de begeleider — ook zonder onderwijsachtergrond of
+            ChatGPT-expertise. Ook geschikt voor een gezellige Doe-Middag.
           </p>
 
           <a

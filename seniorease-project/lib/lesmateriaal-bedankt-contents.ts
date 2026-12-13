@@ -53,8 +53,8 @@ export function bedanktContentsBullets(
     case 'chatgpt':
       return [
         'Een ZIP-bestand met het gekozen ChatGPT-lesmateriaal',
-        'Draaiboek, beamer en deelnemersmateriaal waar van toepassing',
-        'START_HIER-instructies en gebruikslicentie',
+        'Indeling Lesgever / Deelnemer, inclusief afdruklijst waar van toepassing',
+        'Startklaar · voorbereiding (optioneel) en gedeelde hulpmiddelen',
       ];
     case 'compleet':
       return [

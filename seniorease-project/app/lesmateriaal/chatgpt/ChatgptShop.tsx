@@ -468,19 +468,20 @@ export function ChatgptShop({
           <div className="grid md:grid-cols-2 gap-8 items-start max-w-3xl">
             <CheckList
               items={[
-                'Draaiboek voor de begeleider',
-                'Beamerpresentatie',
-                'Deelnemerskaart',
-                'Oefenkaart',
+                'Afdruklijst voor de lesgever',
+                'Draaiboek en beamerpresentatie',
+                'Deelnemerskaart en oefenkaart',
                 'Hulp bij vastlopen',
-                'Checklist zaal & techniek',
-                'START_HIER met duidelijke instructies',
-                'Gebruikslicentie',
+                'Mijn 6 AI-regels en Persoonlijke AI-lijst',
+                'Startklaar · voorbereiding (4 pagina’s, optioneel)',
+                'Relevante stappenkaarten waar van toepassing',
+                'Indeling Lesgever / Deelnemer',
               ]}
             />
             <div>
               <p className="text-navy/65 text-senior-sm leading-relaxed mb-5">
-                Afhankelijk van het gekozen onderwerp kunnen aanvullende materialen zijn
+                Geschikt voor Android, iPhone en computer. Een gratis ChatGPT-account is
+                voldoende. Afhankelijk van het onderwerp kunnen extra leskaarten zijn
                 toegevoegd.
               </p>
               <div className="rounded-xl border border-gold/30 bg-gold/10 px-5 py-4">
@@ -512,33 +513,30 @@ export function ChatgptShop({
             Compleet uitlegpakket
           </p>
           <p className="text-navy/65 text-senior-sm leading-relaxed max-w-2xl mb-2">
-            8 × 90 minuten praktische uitleg.
+            8 volledige lessen van 90 minuten — samen 12 uur lesmateriaal.
           </p>
           <p className="text-navy/65 text-senior-sm leading-relaxed max-w-2xl mb-6">
-            Het pakket bevat alle acht onderwerpen plus de hulpmiddelen waarmee een begeleider
-            de bijeenkomsten kan voorbereiden en uitvoeren.
+            Het pakket bevat alle acht lessen plus gedeelde hulpmiddelen, met een duidelijke
+            indeling voor lesgever en deelnemer. Geschikt voor Android, iPhone en computer.
+            Een gratis ChatGPT-account is voldoende.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-3xl mb-6">
             <CheckList
               items={[
-                'Alle 8 lessen',
-                'Draaiboeken',
-                'Beamerpresentaties',
-                'Deelnemerskaarten',
-                'Oefenkaarten',
+                'Alle 8 lessen (draaiboek, beamer, deelnemers- en oefenkaarten)',
+                'Afdruklijst per les',
+                'Indeling Lesgever / Deelnemer',
                 'Hulp bij vastlopen',
-                'Persoonlijke AI-lijst',
-                'Startklaar deelnemer',
-                'Lesvoorbereiding & printoverzicht',
-                'Zaal & techniek',
-                'Planning voor 8 bijeenkomsten',
-                'START_HIER-begeleidersgids',
+                'Mijn 6 AI-regels en Persoonlijke AI-lijst',
+                'Startklaar · voorbereiding (4 pagina’s, optioneel)',
+                '5 geïllustreerde stappenkaarten',
+                'Geschikt voor Android, iPhone en computer',
               ]}
             />
             <div className="space-y-4">
               <p className="text-navy/70 text-senior-sm leading-relaxed">
-                De complete download bevat <strong>41 PDF-bestanden</strong>, overzichtelijk per
+                De complete download bevat <strong>55 PDF-bestanden</strong>, overzichtelijk per
                 les en functie geordend.
               </p>
               <p className="text-navy/70 text-senior-sm leading-relaxed">
