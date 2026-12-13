@@ -161,8 +161,8 @@ export default function VoorwaardenPage() {
                   het compleet organisatiepakket A–H
                 </li>
                 <li>
-                  <strong>ChatGPT-lesmaterialen</strong> — losse onderwerpen, compleet uitlegpakket
-                  en organisatiepakket (ZIP met PDF’s)
+                  <strong>ChatGPT-lespakket</strong> — één compleet cursusprogramma (ZIP met
+                  PDF’s), met gebruiksrecht voor één locatie
                 </li>
               </ul>
               <p>
@@ -205,7 +205,7 @@ export default function VoorwaardenPage() {
             <div className="space-y-6 text-navy/85 text-senior-sm leading-relaxed">
               <div>
                 <h3 className="font-semibold text-navy mb-2 text-senior-base">
-                  4.1 Persoonlijk of groepsgebruik (A–H themapakket / losse les; ChatGPT één onderwerp)
+                  4.1 Persoonlijk of groepsgebruik (A–H themapakket / losse les)
                 </h3>
                 <p>
                   Bedoeld voor eigen gebruik of één lesgroep. Commercieel hergebruik,
@@ -215,21 +215,29 @@ export default function VoorwaardenPage() {
               </div>
               <div>
                 <h3 className="font-semibold text-navy mb-2 text-senior-base">
-                  4.2 Compleet uitlegpakket ChatGPT
+                  4.2 ChatGPT — compleet lespakket
                 </h3>
+                <p className="mb-2">
+                  Eén product, één prijs. Het gebruiksrecht geldt voor{' '}
+                  <strong>één locatie of vestiging</strong>, met onbeperkt hergebruik voor
+                  meerdere lesgroepen op die locatie. Eigen begeleiders en vrijwilligers mogen de
+                  draaiboeken en beamerpresentaties gebruiken. Afdrukken voor eigen deelnemers is
+                  toegestaan.
+                </p>
                 <p>
-                  Voor één groep, volgens de productinformatie op de ChatGPT-lesmateriaalpagina en
-                  de meegeleverde gebruikslicentie.
+                  Niet toegestaan: doorverkoop, verspreiding van het digitale lespakket buiten de
+                  eigen organisatie, of gebruik op meerdere locaties onder dezelfde licentie.
+                  Er is geen aparte particuliere of organisatielicentie voor ChatGPT.
                 </p>
               </div>
               <div>
                 <h3 className="font-semibold text-navy mb-2 text-senior-base">
-                  4.3 Organisatielicentie — één locatie
+                  4.3 Organisatielicentie A–H — één locatie
                 </h3>
                 <p className="mb-2">
-                  Het organisatiepakket A–H en het ChatGPT-organisatiepakket geven gebruiksrecht
-                  voor <strong>één fysieke locatie</strong> (bijvoorbeeld één bibliotheekvestiging
-                  of buurthuis), met meerdere lesgroepen en begeleiders op die locatie, voor zover
+                  Het organisatiepakket A–H geeft gebruiksrecht voor{' '}
+                  <strong>één fysieke locatie</strong> (bijvoorbeeld één bibliotheekvestiging of
+                  buurthuis), met meerdere lesgroepen en begeleiders op die locatie, voor zover
                   de productpagina dat beschrijft.
                 </p>
                 <p>

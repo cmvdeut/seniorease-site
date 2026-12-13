@@ -12,8 +12,12 @@ export const LESMATERIAAL_LICENTIE_ITEMS = [
     text: 'Voor eigen gebruik of één lesgroep (bijv. met familie, vrienden of een kleine groep op locatie).',
   },
   {
-    title: 'Organisatie-licentie (compleet pakket)',
+    title: 'Organisatie-licentie (compleet pakket A–H)',
     text: 'Gebruik op één locatie (bibliotheek, buurthuis, wijkcentrum) voor meerdere lesgroepen. Printen voor deelnemers op die locatie is toegestaan.',
+  },
+  {
+    title: 'ChatGPT — compleet lespakket',
+    text: 'Eenmalige aanschaf voor één locatie of vestiging. Onbeperkt hergebruik voor meerdere lesgroepen op die locatie. Eigen begeleiders en vrijwilligers mogen de draaiboeken en beamerpresentaties gebruiken. Printen voor eigen deelnemers is toegestaan. Geen doorverkoop en geen verspreiding van het digitale pakket buiten de eigen organisatie. Een andere locatie valt niet onder dezelfde licentie.',
   },
   {
     title: 'Niet toegestaan',

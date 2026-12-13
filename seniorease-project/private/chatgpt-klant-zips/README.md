@@ -2,6 +2,7 @@
 
 Staat hier i.p.v. contentplan/, omdat contentplan in .vercelignore staat.
 
-**Versie:** DEFINITIEF · 13 december 2026  
-**Structuur:** Lesgever / Deelnemer · 00-Startklaar-voorbereiding · Alle-lessen-*  
-**Compleet:** 55 PDF’s + LEES_MIJ.txt
+**Verkoop vanaf het €199-model:** alleen `SeniorEase-ChatGPT-Compleet-lespakket.zip`  
+(DEFINITIEF, 55 PDF’s + LEES_MIJ, structuur Lesgever/Deelnemer, Startklaar, stappenkaarten).
+
+De overige tien ZIP-namen zijn de eerdere verkoopbestanden (losse lessen, compleet €49,95, organisatielicentie). Die blijven staan zodat eerdere aankopen het oorspronkelijke bestand houden.

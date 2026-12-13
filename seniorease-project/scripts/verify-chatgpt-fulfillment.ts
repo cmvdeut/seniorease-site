@@ -50,6 +50,9 @@ process.env.NEXT_PUBLIC_STRIPE_CHATGPT_COMPLEET =
 process.env.NEXT_PUBLIC_STRIPE_CHATGPT_ORG =
   process.env.NEXT_PUBLIC_STRIPE_CHATGPT_ORG ||
   'https://buy.stripe.com/test_chatgpt_org';
+process.env.NEXT_PUBLIC_STRIPE_CHATGPT_LESPAKKET =
+  process.env.NEXT_PUBLIC_STRIPE_CHATGPT_LESPAKKET ||
+  'https://buy.stripe.com/test_chatgpt_lespakket';
 
 console.log('=== ChatGPT 10 refs ===');
 for (const sku of CHATGPT_SKUS) {

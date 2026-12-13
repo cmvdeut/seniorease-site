@@ -15,12 +15,16 @@ export type ChatgptReferenceId =
   | 'chatgpt_a7'
   | 'chatgpt_a8'
   | 'chatgpt_b_compleet'
-  | 'chatgpt_c_organisatie';
+  | 'chatgpt_c_organisatie'
+  | 'chatgpt_lespakket';
 
+/** Historische prijzen — niet meer in de shop. Nodig voor eerdere aankopen. */
 export const CHATGPT_EEN_PRIJS = 9.95;
 export const CHATGPT_COMPLEET_PRIJS = 49.95;
 export const CHATGPT_ORG_PRIJS = 149;
-/** 8 × €9,95 — alleen voor prijsvergelijking op de pagina */
+/** Huidige verkoopprijs: één compleet lespakket. */
+export const CHATGPT_LESPAKKET_PRIJS = 199;
+/** Historische SKU’s (€9,95) — niet meer in de winkel, wel voor eerdere aankopen. */
 export const CHATGPT_ACHT_LOS_TOTAAL = 79.6;
 
 export type ChatgptLessonSku = {
@@ -92,12 +96,19 @@ export const CHATGPT_LESSONS: ChatgptLessonSku[] = [
 
 export const CHATGPT_COMPLEET_REFERENCE: ChatgptReferenceId = 'chatgpt_b_compleet';
 export const CHATGPT_ORG_REFERENCE: ChatgptReferenceId = 'chatgpt_c_organisatie';
+export const CHATGPT_LESPAKKET_REFERENCE: ChatgptReferenceId = 'chatgpt_lespakket';
 
 /** Labels/prijzen voor checkout-session (client-safe, zonder fulfillment/fs). */
 export function getChatgptCheckoutMeta(referenceId: ChatgptReferenceId): {
   label: string;
   price: number;
 } {
+  if (referenceId === CHATGPT_LESPAKKET_REFERENCE) {
+    return {
+      label: 'Praktisch werken met ChatGPT — Compleet lespakket',
+      price: CHATGPT_LESPAKKET_PRIJS,
+    };
+  }
   if (referenceId === CHATGPT_COMPLEET_REFERENCE) {
     return {
       label: 'Praktisch werken met ChatGPT — Compleet uitlegpakket',
@@ -145,13 +156,14 @@ export const CHATGPT_FAQ = [
       'Ja. Het materiaal is geschikt voor Android, iPhone en computer. Schermen kunnen iets verschillen; dat staat in de uitleg.',
   },
   {
-    question: 'Kan ik eerst één onderwerp proberen?',
-    answer: 'Ja. Eén praktische uitleg kost €9,95.',
+    question: 'Wat kost het lespakket?',
+    answer:
+      '€ 199,00 inclusief btw, eenmalig. Er is één compleet lespakket. Geen losse lessen en geen apart organisatiepakket.',
   },
   {
-    question: 'Wat is het verschil tussen €49,95 en €149?',
+    question: 'Mag ik het op meerdere locaties gebruiken?',
     answer:
-      'Het lesmateriaal is hetzelfde. Het complete uitlegpakket van €49,95 is voor één groep. Het organisatiepakket van €149 geeft gebruiksrecht voor meerdere groepen en begeleiders op één fysieke locatie.',
+      'Nee. De licentie geldt voor één locatie of vestiging, met onbeperkt hergebruik voor meerdere lesgroepen op die locatie. Een andere locatie valt niet onder dezelfde licentie.',
   },
   {
     question: 'Is Pakket H nodig voordat we hiermee beginnen?',
@@ -160,6 +172,7 @@ export const CHATGPT_FAQ = [
   },
   {
     question: 'Mag ik het materiaal doorsturen naar een andere vestiging?',
-    answer: 'Nee. Het organisatiepakket geldt voor één fysieke locatie.',
+    answer:
+      'Nee. Het lespakket geldt voor één locatie of vestiging. Doorsturen van het digitale pakket naar een andere vestiging valt buiten de licentie.',
   },
 ] as const;

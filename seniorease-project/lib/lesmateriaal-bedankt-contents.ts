@@ -52,9 +52,9 @@ export function bedanktContentsBullets(
   switch (kind) {
     case 'chatgpt':
       return [
-        'Een ZIP-bestand met het gekozen ChatGPT-lesmateriaal',
-        'Indeling Lesgever / Deelnemer, inclusief afdruklijst waar van toepassing',
-        'Startklaar · voorbereiding (optioneel) en gedeelde hulpmiddelen',
+        'Het complete lespakket Praktisch werken met ChatGPT (ZIP)',
+        '8 lessen: draaiboeken, beamer, deelnemersmateriaal en afdruklijsten',
+        'Startklaar, stappenkaarten, Hulp bij vastlopen en Mijn 6 AI-regels',
       ];
     case 'compleet':
       return [

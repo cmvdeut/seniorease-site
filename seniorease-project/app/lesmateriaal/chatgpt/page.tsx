@@ -3,12 +3,9 @@ import JsonLd from '@/app/components/JsonLd';
 import { brandSellerSchema, buildFAQSchema, buildPageMetadata, SITE_URL } from '@/lib/seo';
 import { Users, ClipboardList, Check } from 'lucide-react';
 import {
-  CHATGPT_COMPLEET_PRIJS,
-  CHATGPT_COMPLEET_REFERENCE,
-  CHATGPT_EEN_PRIJS,
   CHATGPT_FAQ,
-  CHATGPT_ORG_PRIJS,
-  CHATGPT_ORG_REFERENCE,
+  CHATGPT_LESPAKKET_PRIJS,
+  CHATGPT_LESPAKKET_REFERENCE,
 } from './chatgpt-data';
 import { ChatgptShop } from './ChatgptShop';
 import { getChatgptPaymentLinkBase } from '@/lib/chatgpt-checkout';
@@ -25,7 +22,7 @@ export const metadata = buildPageMetadata({
   path: '/lesmateriaal/chatgpt',
   title: 'Praktisch werken met ChatGPT — lesmateriaal',
   description:
-    'SeniorEase – Praktisch werken met ChatGPT: acht praktische onderwerpen van eerste vraag tot zelfstandig ChatGPT gebruiken. Eén uitleg €9,95 · compleet pakket €49,95 · organisatiepakket één locatie €149.',
+    'Praktisch werken met ChatGPT — compleet lespakket: 8 lessen van 90 minuten, 12 uur materiaal, 55 PDF’s. €199 inclusief btw, eenmalig, één locatie.',
   keywords: [
     'ChatGPT lesmateriaal',
     'ChatGPT senioren',
@@ -44,52 +41,18 @@ const faqSchema = buildFAQSchema(
 
 const CHATGPT_PAGE_URL = `${SITE_URL}/lesmateriaal/chatgpt`;
 
-/** Drie zichtbare koopopties op de pagina — prijzen/namen uit bestaande data. */
 const chatgptProductSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: 'Praktisch werken met ChatGPT — Eén praktische uitleg',
+    name: 'Praktisch werken met ChatGPT — Compleet lespakket',
     description:
-      'Wilt u eerst één onderwerp proberen? Kies één van de acht praktische onderwerpen.',
+      'Compleet cursusprogramma: 8 lessen van 90 minuten, draaiboeken, beamerpresentaties en deelnemersmateriaal. Gebruiksrecht voor één locatie.',
     brand: { '@type': 'Brand', name: 'SeniorEase' },
+    sku: CHATGPT_LESPAKKET_REFERENCE,
     offers: {
       '@type': 'Offer',
-      price: CHATGPT_EEN_PRIJS.toFixed(2),
-      priceCurrency: 'EUR',
-      availability: 'https://schema.org/InStock',
-      url: CHATGPT_PAGE_URL,
-      seller: brandSellerSchema,
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'Praktisch werken met ChatGPT — Compleet uitlegpakket',
-    description:
-      'Alle 8 onderwerpen. Het complete pakket om alle acht bijeenkomsten te geven aan één groep.',
-    brand: { '@type': 'Brand', name: 'SeniorEase' },
-    sku: CHATGPT_COMPLEET_REFERENCE,
-    offers: {
-      '@type': 'Offer',
-      price: CHATGPT_COMPLEET_PRIJS.toFixed(2),
-      priceCurrency: 'EUR',
-      availability: 'https://schema.org/InStock',
-      url: CHATGPT_PAGE_URL,
-      seller: brandSellerSchema,
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'Praktisch werken met ChatGPT — Organisatiepakket · één locatie',
-    description:
-      'Voor organisaties die het materiaal op één fysieke locatie met meerdere groepen en begeleiders willen gebruiken.',
-    brand: { '@type': 'Brand', name: 'SeniorEase' },
-    sku: CHATGPT_ORG_REFERENCE,
-    offers: {
-      '@type': 'Offer',
-      price: CHATGPT_ORG_PRIJS.toFixed(2),
+      price: CHATGPT_LESPAKKET_PRIJS.toFixed(2),
       priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
       url: CHATGPT_PAGE_URL,
@@ -136,14 +99,9 @@ export default function LesmateriaalChatgptPage() {
   }
 
   const checkoutBases = {
-    een: chatgptBase('STRIPE_PRICE_CHATGPT_EEN', getChatgptPaymentLinkBase('een')),
-    compleet: chatgptBase(
-      'STRIPE_PRICE_CHATGPT_COMPLEET',
-      getChatgptPaymentLinkBase('compleet'),
-    ),
-    organisatie: chatgptBase(
-      'STRIPE_PRICE_CHATGPT_ORG',
-      getChatgptPaymentLinkBase('organisatie'),
+    lespakket: chatgptBase(
+      'STRIPE_PRICE_CHATGPT_LESPAKKET',
+      getChatgptPaymentLinkBase('lespakket'),
     ),
   };
 
@@ -161,10 +119,6 @@ export default function LesmateriaalChatgptPage() {
             ← Terug naar lesmateriaal
           </Link>
 
-          <p className="inline-flex items-center gap-2 rounded-full bg-gold/15 text-gold font-semibold text-senior-sm px-4 py-2 mb-6">
-            Nieuw · apart van themapakketten A–H
-          </p>
-
           <h1 className="font-serif text-navy text-[1.85rem] sm:text-[2.35rem] font-semibold leading-tight mb-3 max-w-3xl">
             Praktisch werken met ChatGPT
           </h1>
@@ -172,24 +126,20 @@ export default function LesmateriaalChatgptPage() {
             Eenvoudige uitleg. Samen proberen. Zelf kunnen doen.
           </p>
           <p className="text-navy/70 text-senior-base leading-relaxed max-w-2xl mb-4">
-            Van eerste vraag tot zelfstandig ChatGPT gebruiken in het dagelijks leven.
-          </p>
-          <p className="text-navy/65 text-senior-sm leading-relaxed max-w-2xl mb-4">
-            Acht volledige lessen van 90 minuten (12 uur lesmateriaal). Duidelijke indeling voor
-            lesgever en deelnemer, afdruklijst per les, optionele Startklaar-voorbereiding
-            (4 pagina’s) en vijf geïllustreerde stappenkaarten. Geschikt voor Android, iPhone
-            en computer — een gratis ChatGPT-account is voldoende.
+            Van uw eerste vraag tot zelfstandig ChatGPT gebruiken in het dagelijks leven.
           </p>
           <p className="text-navy/65 text-senior-sm leading-relaxed max-w-2xl mb-8">
-            Alles staat klaar voor de begeleider — ook zonder onderwijsachtergrond of
-            ChatGPT-expertise. Ook geschikt voor een gezellige Doe-Middag.
+            Een compleet cursusprogramma waarmee begeleiders en vrijwilligers zelfstandig acht
+            praktische lessen kunnen verzorgen. Alle uitleg, oefeningen, draaiboeken, presentaties
+            en deelnemersmaterialen zijn voorbereid. Geschikt voor bibliotheken, buurthuizen,
+            verenigingen en welzijnsorganisaties.
           </p>
 
           <a
-            href="#mogelijkheden"
+            href="#bestellen"
             className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 font-semibold text-[0.95rem] text-white bg-gold hover:bg-gold-light rounded-full border-2 border-navy/25 shadow-[0_2px_0_0_rgba(46,36,28,0.18)] transition-colors touch-manipulation"
           >
-            Bekijk de mogelijkheden
+            Bestel het complete lespakket
           </a>
         </div>
       </section>
@@ -210,7 +160,7 @@ export default function LesmateriaalChatgptPage() {
               {
                 n: '1',
                 title: 'Kies',
-                text: 'Eén onderwerp, het complete pakket of het organisatiepakket.',
+                text: 'Het complete lespakket — één prijs, één download.',
               },
               {
                 n: '2',

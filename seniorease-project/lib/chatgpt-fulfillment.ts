@@ -11,6 +11,7 @@ import type { DownloadAsset, FulfillmentOrder } from '@/lib/lesmateriaal-fulfill
 import {
   CHATGPT_COMPLEET_PRIJS,
   CHATGPT_EEN_PRIJS,
+  CHATGPT_LESPAKKET_PRIJS,
   CHATGPT_ORG_PRIJS,
   type ChatgptReferenceId,
 } from '@/app/lesmateriaal/chatgpt/chatgpt-data';
@@ -99,6 +100,13 @@ export const CHATGPT_SKUS: readonly ChatgptSku[] = [
     zipFilename: 'SeniorEase-ChatGPT-Organisatiepakket-een-locatie.zip',
     label: 'Praktisch werken met ChatGPT — Organisatiepakket · één locatie',
     price: CHATGPT_ORG_PRIJS,
+  },
+  {
+    referenceId: 'chatgpt_lespakket',
+    fileId: 'chatgpt-lespakket',
+    zipFilename: 'SeniorEase-ChatGPT-Compleet-lespakket.zip',
+    label: 'Praktisch werken met ChatGPT — Compleet lespakket',
+    price: CHATGPT_LESPAKKET_PRIJS,
   },
 ] as const;
 

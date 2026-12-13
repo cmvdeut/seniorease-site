@@ -20,9 +20,9 @@ import { LesmateriaalLicentieBlok } from './LesmateriaalLicentieBlok';
 import { LesmateriaalVerwachting } from './LesmateriaalVerwachting';
 import { LesmateriaalDoeMiddag } from './LesmateriaalDoeMiddag';
 import { LesmateriaalDoeMiddagIdeeen } from './LesmateriaalDoeMiddagIdeeen';
-import { LesmateriaalChatgptHub } from './LesmateriaalChatgptHub';
 import { LESMATERIAAL_PAKKETTEN } from './lesmateriaal-data';
 import { ClipboardList, Users, Projector, Mail } from 'lucide-react';
+import NieuwsbriefBlok from '@/app/components/NieuwsbriefBlok';
 
 /** Stripe-env op runtime (Vercel), niet alleen bij build inbakken */
 export const dynamic = 'force-dynamic';
@@ -96,7 +96,7 @@ export default async function LesmateriaalPage({ searchParams }: HubProps) {
       <JsonLd data={collectionSchema} />
 
       <section className="bg-cream">
-        <div className="max-w-senior mx-auto px-5 sm:px-6 pt-14 md:pt-20 pb-10 md:pb-12">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-6 pt-14 md:pt-20 pb-10 md:pb-12">
           <Link
             href="/"
             className="text-gold hover:text-gold-light font-semibold mb-8 inline-flex text-senior-sm min-h-[44px] items-center"
@@ -149,8 +149,6 @@ export default async function LesmateriaalPage({ searchParams }: HubProps) {
           <LesmateriaalDoeMiddagIdeeen />
 
           <LesmateriaalVerwachting />
-
-          <LesmateriaalChatgptHub />
 
           <LesmateriaalPakketten bestelLos={bestelLos} />
 
@@ -213,6 +211,12 @@ export default async function LesmateriaalPage({ searchParams }: HubProps) {
               </p>
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-cream py-16 md:py-20">
+        <div className="max-w-senior mx-auto px-5 sm:px-6 flex justify-center">
+          <NieuwsbriefBlok />
         </div>
       </section>
     </main>

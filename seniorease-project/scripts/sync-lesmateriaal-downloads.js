@@ -162,6 +162,7 @@ function main() {
     'SeniorEase-ChatGPT-Een-praktische-uitleg-Les-8.zip',
     'SeniorEase-ChatGPT-Compleet-uitlegpakket.zip',
     'SeniorEase-ChatGPT-Organisatiepakket-een-locatie.zip',
+    'SeniorEase-ChatGPT-Compleet-lespakket.zip',
   ];
   let chatgptOk = 0;
   let chatgptMiss = 0;

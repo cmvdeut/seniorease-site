@@ -3,9 +3,8 @@
  * Apart van A–H (lib/lesmateriaal-checkout.ts).
  *
  * Env:
- *   NEXT_PUBLIC_STRIPE_CHATGPT_EEN
- *   NEXT_PUBLIC_STRIPE_CHATGPT_COMPLEET
- *   NEXT_PUBLIC_STRIPE_CHATGPT_ORG
+ *   NEXT_PUBLIC_STRIPE_CHATGPT_LESPAKKET   (huidige verkoop)
+ *   NEXT_PUBLIC_STRIPE_CHATGPT_EEN / _COMPLEET / _ORG  (historisch, niet in de shop)
  *
  * Success URL (Stripe Dashboard): …/lesmateriaal/bedankt?session_id={CHECKOUT_SESSION_ID}
  *
@@ -14,13 +13,14 @@
 
 import {
   CHATGPT_COMPLEET_REFERENCE,
+  CHATGPT_LESPAKKET_REFERENCE,
   CHATGPT_ORG_REFERENCE,
   type ChatgptReferenceId,
 } from '@/app/lesmateriaal/chatgpt/chatgpt-data';
 
 export type { ChatgptReferenceId };
 
-export type ChatgptPaymentLinkKind = 'een' | 'compleet' | 'organisatie';
+export type ChatgptPaymentLinkKind = 'een' | 'compleet' | 'organisatie' | 'lespakket';
 
 /**
  * Zelfde lichte check als A–H (`trim` + `@`), plus minimale structuur:
@@ -50,6 +50,7 @@ const VALID_REFS = new Set<string>([
   'chatgpt_a8',
   'chatgpt_b_compleet',
   'chatgpt_c_organisatie',
+  'chatgpt_lespakket',
 ]);
 
 function isValidChatgptReference(value: string): value is ChatgptReferenceId {
@@ -60,6 +61,7 @@ const ENV_BY_KIND: Record<ChatgptPaymentLinkKind, string> = {
   een: 'NEXT_PUBLIC_STRIPE_CHATGPT_EEN',
   compleet: 'NEXT_PUBLIC_STRIPE_CHATGPT_COMPLEET',
   organisatie: 'NEXT_PUBLIC_STRIPE_CHATGPT_ORG',
+  lespakket: 'NEXT_PUBLIC_STRIPE_CHATGPT_LESPAKKET',
 };
 
 function normalizePaymentLink(value: string | undefined): string | null {
@@ -71,6 +73,7 @@ function normalizePaymentLink(value: string | undefined): string | null {
 export function chatgptLinkKindForReference(
   referenceId: ChatgptReferenceId,
 ): ChatgptPaymentLinkKind {
+  if (referenceId === CHATGPT_LESPAKKET_REFERENCE) return 'lespakket';
   if (referenceId === CHATGPT_COMPLEET_REFERENCE) return 'compleet';
   if (referenceId === CHATGPT_ORG_REFERENCE) return 'organisatie';
   return 'een';

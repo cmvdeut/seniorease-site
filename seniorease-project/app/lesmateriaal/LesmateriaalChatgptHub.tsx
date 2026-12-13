@@ -1,11 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { formatPrijs } from './lesmateriaal-data';
-import {
-  CHATGPT_COMPLEET_PRIJS,
-  CHATGPT_EEN_PRIJS,
-  CHATGPT_ORG_PRIJS,
-} from './chatgpt/chatgpt-data';
+import { CHATGPT_LESPAKKET_PRIJS } from './chatgpt/chatgpt-data';
 
 /** Hub-only: hele euro’s zonder ,00 (bijv. € 149). */
 function formatHubPrijs(amount: number): string {
@@ -31,16 +27,9 @@ export function LesmateriaalChatgptHub() {
       className="mb-14 md:mb-16 scroll-mt-24"
     >
       <article className="relative rounded-xl border-2 border-gold/40 bg-paper p-5 sm:p-7 md:p-8 shadow-[0_6px_24px_rgba(139,94,60,0.08)]">
-        <span className="absolute -top-2.5 left-5 sm:left-7 rounded-full bg-gold px-3 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-white">
-          Nieuw
-        </span>
-
-        <p className="text-gold font-bold text-senior-xs uppercase tracking-[0.12em] mb-2 pt-1">
-          Apart programma
-        </p>
         <h2
           id="lesmateriaal-chatgpt-heading"
-          className="font-serif text-navy text-[1.45rem] sm:text-[1.75rem] font-semibold leading-tight mb-2 max-w-2xl"
+          className="font-serif text-navy text-[1.45rem] sm:text-[1.75rem] font-semibold leading-tight mb-2 max-w-2xl pt-1"
         >
           Praktisch werken met ChatGPT
         </h2>
@@ -55,11 +44,9 @@ export function LesmateriaalChatgptHub() {
           begeleider.
         </p>
 
-        <ul className="flex flex-col gap-2.5 mb-7 list-none p-0 m-0 min-w-0 lg:flex-row lg:flex-wrap lg:gap-x-5 lg:gap-y-2">
+        <ul className="flex flex-col gap-2.5 mb-7 list-none p-0 m-0 min-w-0">
           {[
-            { label: 'Eén praktische uitleg', price: CHATGPT_EEN_PRIJS },
-            { label: 'Alle 8 onderwerpen', price: CHATGPT_COMPLEET_PRIJS },
-            { label: 'Voor organisaties · één locatie', price: CHATGPT_ORG_PRIJS },
+            { label: 'Compleet lespakket · één locatie', price: CHATGPT_LESPAKKET_PRIJS },
           ].map((item) => (
             <li
               key={item.label}

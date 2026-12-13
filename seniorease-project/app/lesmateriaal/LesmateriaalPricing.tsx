@@ -16,7 +16,10 @@ type PricingTier = {
   tagline: string;
   features: string[];
   cta: { label: string; href: string };
+  /** Bruine bestelknop — alleen ChatGPT. */
   featured?: boolean;
+  /** Subtiele bruine rand. */
+  accent?: boolean;
   badge?: string;
 };
 
@@ -46,7 +49,6 @@ const TIERS: PricingTier[] = [
     price: PAKKET_PRIJS,
     priceNote: 'eenmalig',
     tagline: 'Volledig thema: cursus of meerdere Doe-Middagen.',
-    featured: true,
     badge: 'Meest gekozen',
     features: [
       'Alles uit losse les, vier keer',
@@ -72,6 +74,27 @@ const TIERS: PricingTier[] = [
       'Beamer-PDF waar beschikbaar',
     ],
     cta: { label: 'Direct bestellen', href: '#organisatie-bestellen' },
+  },
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    price: 199,
+    priceNote: 'eenmalig',
+    tagline: 'Compleet zelfstandig cursusprogramma.',
+    featured: true,
+    accent: true,
+    badge: 'Populair',
+    features: [
+      '8 complete lessen van 90 minuten',
+      '12 uur kant-en-klaar lesmateriaal',
+      '55 PDF-bestanden',
+      'Draaiboeken en beamerpresentaties',
+      'Deelnemersmateriaal en 5 geïllustreerde stappenkaarten',
+      'Geen specialistische technische voorkennis nodig',
+      'Locatielicentie inclusief printrechten',
+      'Onbeperkt hergebruik binnen één locatie',
+    ],
+    cta: { label: 'Bekijk lespakket', href: '/lesmateriaal/chatgpt' },
   },
 ];
 
@@ -114,12 +137,12 @@ export function LesmateriaalPricing() {
         — online betalen via Stripe kan ook.
       </p>
 
-      <ul className="grid lg:grid-cols-3 gap-3 lg:gap-4 items-stretch list-none p-0 m-0 max-w-4xl">
+      <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch list-none p-0 m-0">
         {TIERS.map((tier) => (
           <li key={tier.id} className="flex">
             <article
               className={`relative flex flex-col w-full rounded-xl border bg-paper p-4 sm:p-5 transition-shadow ${
-                tier.featured
+                tier.accent
                   ? 'border-gold border-2 shadow-[0_6px_24px_rgba(139,94,60,0.12)]'
                   : 'border-navy/10 hover:border-navy/20 hover:shadow-sm'
               }`}

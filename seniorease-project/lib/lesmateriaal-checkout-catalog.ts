@@ -18,7 +18,14 @@ export type CheckoutCatalogEntry = {
   /** Euro bedrag (documentatie/validatie); Stripe gebruikt price ID */
   amountEur: number;
   priceEnvKey: string;
-  kind: 'ah_pakket' | 'ah_los' | 'ah_compleet' | 'chatgpt_een' | 'chatgpt_compleet' | 'chatgpt_org';
+  kind:
+    | 'ah_pakket'
+    | 'ah_los'
+    | 'ah_compleet'
+    | 'chatgpt_een'
+    | 'chatgpt_compleet'
+    | 'chatgpt_org'
+    | 'chatgpt_lespakket';
 };
 
 /** Shop + legacy-compat slugs (zelfde bestelpanel op /lesmateriaal/[slug]). */
@@ -112,6 +119,17 @@ export function resolveCheckoutCatalogEntry(
       amountEur: 49.95,
       priceEnvKey: 'STRIPE_PRICE_CHATGPT_COMPLEET',
       kind: 'chatgpt_compleet',
+    };
+  }
+
+  if (ref === 'chatgpt_lespakket') {
+    return {
+      referenceId: ref,
+      productLabel: 'Praktisch werken met ChatGPT — Compleet lespakket',
+      buyerType: 'consumer',
+      amountEur: 199,
+      priceEnvKey: 'STRIPE_PRICE_CHATGPT_LESPAKKET',
+      kind: 'chatgpt_lespakket',
     };
   }
 
