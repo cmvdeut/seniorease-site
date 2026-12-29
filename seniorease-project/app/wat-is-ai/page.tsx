@@ -272,7 +272,7 @@ export default function WatIsAIPage() {
             Geeft u zelf een AI-les of -workshop aan een groep senioren? Bekijk het complete
             SeniorEase-lesmateriaal over AI in het dagelijks leven:{' '}
             <Link href="/lesmateriaal/pakket-h-ai" className="font-semibold text-primary hover:underline">
-              Pakket H — AI in het dagelijks leven
+              AI in het dagelijks leven
             </Link>
             .
           </p>

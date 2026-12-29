@@ -1,6 +1,7 @@
 import { buildPageMetadata } from '@/lib/seo';
 import LesmateriaalPakketPage from '../[slug]/page';
 import { getPakketBySlug, formatPrijs } from '../lesmateriaal-data';
+import { NAAM_COMPUTER_BASIS } from '../winkel-namen';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,7 +10,7 @@ export async function generateMetadata() {
   if (!pakket) return {};
   return buildPageMetadata({
     path: '/lesmateriaal/computer-laptop-basis',
-    title: `Pakket ${pakket.code}: ${pakket.title}`,
+    title: `${NAAM_COMPUTER_BASIS} · themapakket van vier lessen`,
     description: `${pakket.description} Digitaal lesboek: vier lessen à 90 minuten. ${formatPrijs(pakket.price)} per pakket.`,
     keywords: ['lesmateriaal', pakket.title, 'senioren', 'PDF', pakket.code],
   });

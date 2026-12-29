@@ -42,8 +42,8 @@ export function PakketBHeroBeelden() {
         </div>
       </div>
       <figcaption className="mt-4 text-navy/65 text-senior-sm leading-relaxed">
-        Voorbeelden uit het echte lesmateriaal: de deelnemerskaart van les B5, een stappenkaart en een
-        beamerdia.
+        Voorbeelden uit het echte lesmateriaal: de deelnemerskaart van les 5 over bestanden en
+        mappen, een stappenkaart over het toetsenbord en een beamerdia over Verkenner.
       </figcaption>
     </figure>
   );

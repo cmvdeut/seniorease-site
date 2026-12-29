@@ -12,19 +12,19 @@ export const LESMATERIAAL_LICENTIE_ITEMS = [
     text: 'Voor eigen gebruik of één lesgroep (bijv. met familie, vrienden of een kleine groep op locatie).',
   },
   {
-    title: 'Organisatie-licentie (Basisbundel A–G)',
-    text: 'Gebruik op één locatie (bibliotheek, buurthuis, wijkcentrum) voor meerdere lesgroepen. Printen voor deelnemers op die locatie is toegestaan. Inclusief Computer & laptop — basis. De achtlessencursus Digitale zelfredzaamheid is een aparte licentie.',
+    title: 'Organisatielicentie voor één locatie · Complete basisbundel (A–G)',
+    text: 'Gebruik op één locatie (bibliotheek, buurthuis, wijkcentrum) voor meerdere lesgroepen. Printen voor deelnemers op die locatie is toegestaan. Inclusief Computer & laptop – Basis. De achtlessencursus Digitale zelfredzaamheid – Computergebruik heeft een eigen licentie.',
   },
   {
     title: 'Eerdere aankopen A–H',
     text: 'Wie eerder het complete organisatiepakket A–H kocht, houdt die levering en rechten, inclusief Pakket H.',
   },
   {
-    title: 'Pakket B – Digitale zelfredzaamheid',
-    text: 'Lesmateriaal in het Nederlands: eenmalige organisatielicentie van €199 inclusief btw voor één locatie, met onbeperkt hergebruik en afdrukrechten voor eigen deelnemers. Levering als ZIP.',
+    title: 'Organisatielicentie voor één locatie · Digitale zelfredzaamheid – Computergebruik',
+    text: 'Nederlands €199, Arabisch + Nederlands €299 of beide uitvoeringen €399, eenmalig inclusief btw. Onbeperkt hergebruik en afdrukrechten voor eigen deelnemers op die locatie. Levering als ZIP; bij beide uitvoeringen twee ZIP-bestanden.',
   },
   {
-    title: 'ChatGPT — compleet lespakket',
+    title: 'Organisatielicentie voor één locatie · Praktisch werken met ChatGPT',
     text: 'Eenmalige aanschaf voor één locatie of vestiging. Onbeperkt hergebruik voor meerdere lesgroepen op die locatie. Eigen begeleiders en vrijwilligers mogen de draaiboeken en beamerpresentaties gebruiken. Printen voor eigen deelnemers is toegestaan. Geen doorverkoop en geen verspreiding van het digitale pakket buiten de eigen organisatie. Een andere locatie valt niet onder dezelfde licentie.',
   },
   {

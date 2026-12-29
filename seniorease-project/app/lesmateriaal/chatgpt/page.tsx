@@ -9,6 +9,8 @@ import {
   CHATGPT_LESPAKKET_REFERENCE,
 } from './chatgpt-data';
 import { ChatgptShop } from './ChatgptShop';
+import { WinkelTerugLink } from '@/app/lesmateriaal/WinkelTerugLink';
+import { TaalLabel } from '@/app/lesmateriaal/TaalMarkering';
 import { getChatgptPaymentLinkBase } from '@/lib/chatgpt-checkout';
 import {
   isSessionsCheckoutReady,
@@ -113,20 +115,15 @@ export default function LesmateriaalChatgptPage() {
       {/* 1. HERO */}
       <section className="bg-cream">
         <div className="max-w-senior mx-auto px-5 sm:px-6 pt-14 md:pt-20 pb-10 md:pb-12">
-          <Link
-            href="/lesmateriaal"
-            className="text-gold hover:text-gold-light font-semibold mb-8 inline-flex text-senior-sm min-h-[44px] items-center"
-          >
-            ← Terug naar lesmateriaal
-          </Link>
+          <WinkelTerugLink />
 
           <div className="grid lg:grid-cols-2 gap-10 items-start">
             <div>
               <h1 className="font-serif text-navy text-[1.85rem] sm:text-[2.35rem] font-semibold leading-tight mb-3">
                 Praktisch werken met ChatGPT
               </h1>
-              <p className="text-navy/75 text-senior-sm font-semibold mb-3">
-                Lesmateriaal in het Nederlands
+              <p className="mb-3">
+                <TaalLabel talen={['nl']} />
               </p>
               <p className="text-navy/80 text-senior-base font-semibold leading-relaxed mb-3">
                 Eenvoudige uitleg. Samen proberen. Zelf kunnen doen.

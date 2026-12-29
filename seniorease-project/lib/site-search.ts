@@ -1,5 +1,6 @@
 import { artikelen } from '@/app/digitale-hulp/artikelen';
 import { LESMATERIAAL_PAKKETTEN } from '@/app/lesmateriaal/lesmateriaal-data';
+import { NAAM_ZELFREDZAAMHEID, themapakketNaam } from '@/app/lesmateriaal/winkel-namen';
 
 export type SearchCategory =
   | 'Digitale hulp'
@@ -34,9 +35,16 @@ export const SITE_SEARCH_INDEX: SiteSearchItem[] = [
     category: 'Lesmateriaal',
     keywords: ['lesmateriaal', 'cursus', 'bibliotheek', 'buurthuis', 'PDF', 'les'],
   },
+  {
+    href: '/lesmateriaal/pakket-b',
+    title: NAAM_ZELFREDZAAMHEID,
+    description: 'Cursus van acht lessen computergebruik voor organisaties, in het Nederlands en in Arabisch + Nederlands.',
+    category: 'Lesmateriaal' as const,
+    keywords: ['zelfredzaamheid', 'computercursus', 'laptop', 'arabisch', 'tweetalig', 'cursus'],
+  },
   ...LESMATERIAAL_PAKKETTEN.map((p) => ({
-    href: `/lesmateriaal/${p.slug}`,
-    title: `Pakket ${p.code}: ${p.title}`,
+    href: p.slug === 'pakket-b' ? '/lesmateriaal/computer-laptop-basis' : `/lesmateriaal/${p.slug}`,
+    title: `Themapakket: ${themapakketNaam(p)}`,
     description: p.description,
     category: 'Lesmateriaal' as const,
     keywords: [p.code, p.title, 'les', 'senioren'],

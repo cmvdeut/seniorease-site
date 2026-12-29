@@ -34,7 +34,7 @@ export const LESMATERIAAL_SEO_OVERRIDES: Record<string, LesmateriaalSeoOverride>
       'Kant-en-klaar lesmateriaal waarmee uw organisatie zelf een DigiD-les of workshop over digitale overheid voor senioren kan geven.',
   },
   'pakket-h-ai': {
-    title: 'Pakket H — AI in het dagelijks leven — lesmateriaal voor organisaties',
+    title: 'AI in het dagelijks leven — lesmateriaal voor organisaties',
     description:
       'AI-lesmateriaal waarmee uw organisatie zelf een praktische AI-workshop voor senioren kan geven. Met Gemini als praktisch voorbeeld; ook toepasbaar bij andere AI-assistenten. Vier lessen, €19,95.',
     openingLead:

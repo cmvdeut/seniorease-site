@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { buildPageMetadata } from '@/lib/seo';
 import { LESMATERIAAL_PAKKETTEN } from '../lesmateriaal-data';
+import { themapakketNaam } from '../winkel-namen';
 import { PrintButton } from './PrintButton';
 
 export const metadata = buildPageMetadata({
@@ -13,7 +14,7 @@ export const metadata = buildPageMetadata({
 
 const THEMA_OPTIONS = LESMATERIAAL_PAKKETTEN.map((p) => ({
   code: p.code,
-  label: p.title,
+  label: themapakketNaam(p),
 }));
 
 function FieldLine({ label, wide }: { label: string; wide?: boolean }) {
@@ -82,7 +83,7 @@ export default function InteressepeilingPage() {
                       aria-hidden
                     />
                     <span>
-                      <strong className="text-navy">Pakket {code}</strong> — {label}
+                      <strong className="text-navy">{label}</strong>
                     </span>
                   </li>
                 ))}

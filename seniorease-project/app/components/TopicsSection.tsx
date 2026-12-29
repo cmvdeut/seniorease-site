@@ -54,13 +54,13 @@ const TOOLS = [
     illustrationBg: '#F5EBE4',
   },
   {
-    title: 'Wachtwoord manager',
+    title: 'Veilige wachtwoorden',
     href: '/uitleg/wachtwoorden',
     illustrationUrl: '/images/tools/wachtwoord.png',
     illustrationBg: '#F5F0E0',
   },
   {
-    title: 'Notities',
+    title: 'Afvinklijstjes',
     href: '/afvinken',
     illustrationUrl: '/images/tools/notities.png',
     illustrationBg: '#EEF3E6',
@@ -93,7 +93,7 @@ function Panel({
 
 export default function TopicsSection() {
   return (
-    <section className="bg-cream py-20 md:py-24">
+    <section className="bg-cream pt-10 pb-16 md:pt-12 md:pb-20">
       <div className="max-w-senior mx-auto px-5 sm:px-6 grid md:grid-cols-2 gap-8 lg:gap-10 items-stretch">
         <Panel title="Meest bekeken uitleg" ctaHref="/uitleg">
           {GUIDES.map((g) => (

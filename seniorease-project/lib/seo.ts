@@ -4,11 +4,11 @@ export const SITE_URL = 'https://www.seniorease.nl';
 export const SITE_NAME = 'SeniorEase';
 
 export const DEFAULT_DESCRIPTION =
-  'SeniorEase helpt senioren met technologie — gratis tools én rustige stap-voor-stap uitleg over smartphone, computer en internet. In gewone taal, in uw eigen tempo.';
+  'Digitale hulp voor senioren en iedereen die digitaal zelfstandiger wil worden: gratis stap-voor-stap uitleg en tools, plus lesmateriaal voor organisaties.';
 
 /** Organization JSON-LD only — niet gebruiken als page meta (los van DEFAULT_DESCRIPTION). */
 export const ORGANIZATION_DESCRIPTION =
-  'SeniorEase is een merk van EaseWorks. SeniorEase biedt digitale hulp voor senioren: gratis praktische uitleg en hulpmiddelen, én apart downloadbaar PDF-lesmateriaal (betaald) voor bibliotheken, buurthuizen en andere organisaties die zelf digitale lessen aan senioren geven.';
+  'SeniorEase is een merk van EaseWorks. SeniorEase biedt digitale hulp voor senioren en andere volwassenen die digitaal zelfstandiger willen worden: gratis praktische uitleg en hulpmiddelen, én apart downloadbaar PDF-lesmateriaal (betaald) voor bibliotheken, buurthuizen, inloophuizen en andere organisaties die zelf digitale lessen geven.';
 
 export const DEFAULT_OG_IMAGE = {
   url: '/opengraph-image',

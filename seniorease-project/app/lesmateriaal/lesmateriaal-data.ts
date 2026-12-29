@@ -201,7 +201,7 @@ export const LESMATERIAAL_PAKKETTEN: LesmateriaalPakket[] = [
     status: 'klaar',
     Icon: Globe,
     description:
-      'Internetvaardigheden op de pc: zoeken, websites en tabbladen, downloaden vanaf internet, formulieren. Pakket B = computer bedienen; dit pakket = internet gebruiken.',
+      'Internetvaardigheden op de pc: zoeken, websites en tabbladen, downloaden vanaf internet, formulieren. Computer & laptop – Basis = de computer bedienen; dit pakket = internet gebruiken.',
     lessons: [
       { code: 'Fc1', title: 'Zoeken op internet' },
       { code: 'Fc2', title: 'Websites en tabbladen gebruiken' },

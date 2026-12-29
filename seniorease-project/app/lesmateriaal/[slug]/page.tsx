@@ -13,6 +13,13 @@ import {
   LOSSE_LES_PRIJS,
 } from '../lesmateriaal-data';
 import { getLesmateriaalSeoOverride } from '../lesmateriaal-seo-overrides';
+import {
+  NAAM_ZELFREDZAAMHEID,
+  themapakketLabel,
+  themapakketNaam,
+} from '../winkel-namen';
+import { PAKKET_B_PATH } from '../pakket-b/pakket-b-data';
+import { TaalLabel } from '../TaalMarkering';
 import { getLesmateriaalPaymentLinkBase } from '@/lib/lesmateriaal-checkout';
 import {
   isSessionsCheckoutReady,
@@ -24,6 +31,8 @@ import {
 } from '@/lib/lesmateriaal-checkout-mode';
 import { Check } from 'lucide-react';
 import { LesmateriaalScrollToBestel } from '../LesmateriaalScrollToBestel';
+import { WinkelTerugLink } from '../WinkelTerugLink';
+import { themaPaginaDetails } from '../winkel-catalogus';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -51,7 +60,7 @@ export async function generateMetadata({ params }: Props) {
   const seo = getLesmateriaalSeoOverride(slug);
   return buildPageMetadata({
     path: pakketPublicPath(slug),
-    title: seo?.title ?? `Pakket ${pakket.code}: ${pakket.title}`,
+    title: seo?.title ?? `${themapakketNaam(pakket)} · ${themapakketLabel(pakket)} (vier lessen)`,
     description:
       seo?.description ??
       `${pakket.description} Digitaal lesboek: vier lessen à 90 minuten. ${formatPrijs(pakket.price)} per pakket.`,
@@ -99,11 +108,12 @@ export default async function LesmateriaalPakketPage({ params, searchParams }: P
   const losCheckoutEnabled = losChannel.checkoutEnabled;
   const Icon = pakket.Icon;
   const seo = getLesmateriaalSeoOverride(slug);
+  const details = themaPaginaDetails(slug);
 
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: `SeniorEase digitaal lesboek pakket ${pakket.code}`,
+    name: `SeniorEase themapakket ${themapakketNaam(pakket)}`,
     description: pakket.description,
     brand: { '@type': 'Brand', name: 'SeniorEase' },
     sku: pakket.slug,
@@ -123,12 +133,10 @@ export default async function LesmateriaalPakketPage({ params, searchParams }: P
       <LesmateriaalScrollToBestel targetId="bestellen-los" enabled={preferLos} />
 
       <div className="max-w-senior mx-auto px-5 sm:px-6 py-14 md:py-20">
-        <Link
-          href={preferLos ? '/lesmateriaal?bestel=los#themapakketten' : '/lesmateriaal'}
-          className="text-gold hover:text-gold-light font-semibold mb-8 inline-flex text-senior-sm min-h-[44px] items-center"
-        >
-          ← {preferLos ? 'Andere thema’s voor een losse les' : 'Alle pakketten'}
-        </Link>
+        <WinkelTerugLink
+          fallback={preferLos ? '/lesmateriaal?bestel=los&los=1#themapakketten' : '/lesmateriaal'}
+          label={preferLos ? 'Andere thema’s voor een losse les' : 'Terug naar lesmateriaal'}
+        />
 
         <div className="flex items-start gap-4 mb-6">
           <span className="shrink-0 w-14 h-14 rounded-xl bg-gold/15 text-gold flex items-center justify-center">
@@ -136,13 +144,25 @@ export default async function LesmateriaalPakketPage({ params, searchParams }: P
           </span>
           <div>
             <p className="text-gold font-bold text-senior-sm uppercase tracking-wide mb-1">
-              Pakket {pakket.code}
+              {themapakketLabel(pakket)}
               {preferLos ? ' · losse les' : ''}
             </p>
             <h1 className="font-serif text-navy text-[1.85rem] sm:text-[2.2rem] font-semibold leading-tight">
-              {pakket.title}
+              {themapakketNaam(pakket)}
             </h1>
-            <p className="text-navy/75 text-senior-sm font-semibold mt-2 mb-0">Nederlands</p>
+            <p className="mt-2 mb-0">
+              <TaalLabel talen={['nl']} />
+            </p>
+            {pakket.slug === 'pakket-b' ? (
+              <p className="text-navy/70 text-senior-sm leading-relaxed mt-2 mb-0 max-w-xl">
+                Vierlessenpakket. In de PDF&apos;s heten de lessen B1–B4. Zoekt u de uitgebreide
+                cursus van acht lessen? Kijk dan bij{' '}
+                <Link href={PAKKET_B_PATH} className="font-semibold text-gold underline underline-offset-2">
+                  {NAAM_ZELFREDZAAMHEID}
+                </Link>
+                .
+              </p>
+            ) : null}
           </div>
         </div>
 
@@ -153,7 +173,34 @@ export default async function LesmateriaalPakketPage({ params, searchParams }: P
             Dit materiaal is ook geschikt voor een gezellige Doe-Middag waarbij deelnemers
             samen oefenen en ontdekken.
           </p>
+          {details ? (
+            <>
+              <p>
+                <span className="font-semibold text-navy">Voor wie. </span>
+                {details.audience}
+              </p>
+              <p>
+                <span className="font-semibold text-navy">Apparaat. </span>
+                {details.deviceNote}
+              </p>
+            </>
+          ) : null}
         </div>
+        {details ? (
+          <figure className="mb-10 max-w-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={details.preview.src}
+              alt={details.preview.alt}
+              width={details.preview.width}
+              height={details.preview.height}
+              className="block w-full h-auto rounded-lg border border-navy/10 bg-paper"
+            />
+            <figcaption className="text-navy/70 text-senior-sm mt-2">
+              {details.preview.caption}
+            </figcaption>
+          </figure>
+        ) : null}
 
         {preferLos ? (
           <p className="mb-8 max-w-2xl rounded-senior border border-gold/30 bg-gold/10 px-5 py-4 text-navy text-senior-sm leading-relaxed">

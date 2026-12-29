@@ -59,7 +59,8 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-white/80 text-senior-xs leading-relaxed max-w-xs">
-              SeniorEase maakt technologie begrijpelijk — vertrouwd en in uw eigen tempo, voor senioren.
+              SeniorEase maakt technologie begrijpelijk — vertrouwd en in uw eigen tempo. Voor senioren
+              en iedereen die digitaal zelfstandiger wil worden.
             </p>
             <p className="mt-6 text-white/45 text-senior-xs leading-relaxed">
               © 2026 SeniorEase

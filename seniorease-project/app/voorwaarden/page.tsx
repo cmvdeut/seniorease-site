@@ -176,6 +176,33 @@ export default function VoorwaardenPage() {
                   PDF’s), met gebruiksrecht voor één locatie
                 </li>
               </ul>
+              <div className="rounded-senior border border-navy/10 bg-paper p-5">
+                <p className="font-semibold text-navy mb-2">Productnamen op de website</p>
+                <p className="mb-3">
+                  Op de website gebruiken wij duidelijkere namen voor bestaande producten. Het gaat
+                  om dezelfde producten, met dezelfde licentievoorwaarden en dezelfde rechten voor
+                  bestaande klanten. In betaalbewijzen, e-mails en bestanden kan nog de eerdere
+                  naam staan.
+                </p>
+                <ul className="list-disc list-inside ml-1 space-y-1">
+                  <li>
+                    <strong>Computer &amp; laptop – Basis</strong> = het themapakket van vier
+                    lessen dat eerder Pakket B: Computer &amp; laptop — basis heette (lessen B1–B4)
+                  </li>
+                  <li>
+                    <strong>Digitale zelfredzaamheid – Computergebruik</strong> = Pakket B –
+                    Digitale zelfredzaamheid, de achtlessencursus, in de uitvoeringen Nederlands,
+                    Arabisch + Nederlands of beide
+                  </li>
+                  <li>
+                    <strong>Complete basisbundel</strong> = Basisbundel A–G
+                  </li>
+                  <li>
+                    <strong>AI in het dagelijks leven</strong> = Pakket H — AI in het dagelijks
+                    leven
+                  </li>
+                </ul>
+              </div>
               <p>
                 U ontvangt <strong>digitale bestanden</strong> (PDF en/of ZIP, afhankelijk van het
                 product). Er is <strong>geen fysieke verzending</strong>.

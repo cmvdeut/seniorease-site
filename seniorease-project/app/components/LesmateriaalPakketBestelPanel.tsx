@@ -292,7 +292,7 @@ export default function LesmateriaalPakketBestelPanel({
               >
                 <div>
                   <h3 className="font-serif text-navy font-semibold text-senior-base mb-1">
-                    Heel pakket {pakketCode}
+                    Heel themapakket
                   </h3>
                   <p className="text-navy/65 text-senior-sm">
                     Alle 4 lessen + beamer-PDF (waar beschikbaar).
@@ -396,7 +396,7 @@ export default function LesmateriaalPakketBestelPanel({
 
       <div className="pt-2 border-t border-navy/10">
         <p className="text-navy/60 text-senior-sm mb-3">
-          Alle thema&apos;s voor uw organisatie? Bekijk het compleet pakket op de{' '}
+          Alle themapakketten voor uw organisatie? Bekijk de Complete basisbundel op de{' '}
           <Link href="/lesmateriaal" className="text-gold underline hover:text-gold-light">
             lesmateriaal-pagina
           </Link>

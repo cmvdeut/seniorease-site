@@ -3,6 +3,8 @@
  * De server blijft bepalend voor de verkoopstatus.
  */
 
+import type { LucideIcon } from 'lucide-react';
+import { Laptop, Layers, Sparkles } from 'lucide-react';
 import {
   LESMATERIAAL_PAKKETTEN,
   LOSSE_LES_PRIJS,
@@ -25,10 +27,26 @@ import {
 import { PAKKET_B_NL_PRIJS } from '@/lib/pakket-b-zelfredzaamheid';
 import { BASISBUNDEL_AG_PRIJS, BASISBUNDEL_AG_SLUGS } from '@/lib/lesmateriaal-bundle-slugs';
 import previewRecords from '@/app/lesmateriaal/winkel-voorbeelden.json';
+import {
+  LICENTIE_EIGEN_GEBRUIK,
+  LICENTIE_ORGANISATIE,
+  NAAM_AI_DAGELIJKS,
+  NAAM_BASISBUNDEL,
+  NAAM_COMPUTER_BASIS,
+  NAAM_ZELFREDZAAMHEID,
+  TAAL_LABEL,
+  extraTalen,
+  isMeertaligAanbod,
+  meertaligeMarkerTekst,
+  themapakketNaam,
+  taalLabelVoorTalen,
+  ARABISCH_SCHRIJFWIJZE,
+  type Taaluitvoering,
+} from '@/app/lesmateriaal/winkel-namen';
 
 export type WinkelKind = 'los' | 'thema' | 'cursus' | 'bundel';
 export type WinkelDevice = 'pc' | 'laptop' | 'tablet' | 'smartphone';
-export type WinkelLanguage = 'nl' | 'ar-nl';
+export type WinkelLanguage = Taaluitvoering;
 export type WinkelSystem = 'Windows' | 'Android' | 'iOS' | 'iPadOS' | 'macOS';
 export type WinkelCompatStatus =
   | 'getest'
@@ -62,12 +80,18 @@ export type WinkelProduct = {
   name: string;
   href: string;
   summary: string;
+  /** Korte winkeltekst, bedoeld voor twee regels zonder afkapping. */
+  shopSummary: string;
+  Icon: LucideIcon;
   lessonCount: number;
   durationLabel: string;
   audience: string;
   priceEur: number | null;
   license: string;
+  /** Weergavetekst bij "Taal". */
   language: string;
+  /** Taaluitvoeringen die de koper ontvangt. Bepaalt het taalfilter. */
+  languages: WinkelLanguage[];
   orderable: boolean;
   announced: boolean;
   topics: string[];
@@ -106,22 +130,9 @@ export const WINKEL_DEVICE_LABEL: Record<WinkelDevice, string> = {
 };
 
 export const WINKEL_LANGUAGE_COMPACT: Record<WinkelLanguage, string> = {
-  nl: 'Nederlands',
-  'ar-nl': 'Arabisch + Nederlands',
+  nl: TAAL_LABEL.nl,
+  'ar-nl': TAAL_LABEL.tweetalig,
 };
-
-export const WINKEL_LANGUAGE_FULL: Record<WinkelLanguage, string> = {
-  nl: 'Lesmateriaal in het Nederlands',
-  'ar-nl': 'Tweetalig lesmateriaal: Arabisch en Nederlands',
-};
-
-export function winkelLanguageCode(language: string): WinkelLanguage {
-  return language === WINKEL_LANGUAGE_COMPACT['ar-nl'] ? 'ar-nl' : 'nl';
-}
-
-export function winkelLanguageFull(language: string): string {
-  return WINKEL_LANGUAGE_FULL[winkelLanguageCode(language)];
-}
 
 export const WINKEL_TOPICS = [
   { id: 'telefoon', label: 'Telefoon en tablet' },
@@ -171,7 +182,7 @@ const THEME_META: Record<
       { device: 'tablet', system: 'Android', status: 'beschreven' },
       { device: 'tablet', system: 'iPadOS', status: 'beschreven' },
     ],
-    audience: 'Voor begeleiders van senioren die hun eigen telefoon of tablet gebruiken.',
+    audience: 'Voor begeleiders van senioren en andere beginners die hun eigen telefoon of tablet gebruiken.',
   },
   'pakket-b': {
     previewId: 'b-basis',
@@ -182,7 +193,7 @@ const THEME_META: Record<
       { device: 'pc', system: 'Windows', status: 'beschreven' },
       { device: 'laptop', system: 'Windows', status: 'beschreven' },
     ],
-    audience: 'Voor begeleiders van senioren die een Windows-computer of laptop gebruiken.',
+    audience: 'Voor begeleiders van senioren en andere beginners die een Windows-computer of laptop gebruiken.',
   },
   'pakket-c': {
     previewId: 'c',
@@ -193,7 +204,7 @@ const THEME_META: Record<
       { device: 'smartphone', system: 'Android', status: 'beschreven' },
       { device: 'smartphone', system: 'iOS', status: 'beschreven' },
     ],
-    audience: 'Voor begeleiders van senioren die WhatsApp op hun telefoon gebruiken.',
+    audience: 'Voor begeleiders van senioren en andere beginners die WhatsApp op hun telefoon gebruiken.',
   },
   'pakket-d': {
     previewId: 'd',
@@ -204,7 +215,7 @@ const THEME_META: Record<
       { device: 'smartphone', system: 'Android', status: 'beschreven' },
       { device: 'smartphone', system: 'iOS', status: 'beschreven' },
     ],
-    audience: 'Voor begeleiders van senioren die veiliger online willen zijn.',
+    audience: 'Voor begeleiders van senioren en andere deelnemers die veiliger online willen zijn.',
   },
   'pakket-e': {
     previewId: 'e',
@@ -215,7 +226,7 @@ const THEME_META: Record<
       { device: 'smartphone', system: 'Android', status: 'beschreven' },
       { device: 'smartphone', system: 'iOS', status: 'beschreven' },
     ],
-    audience: 'Voor begeleiders van senioren die DigiD en overheidszaken willen oefenen.',
+    audience: 'Voor begeleiders van senioren en andere deelnemers die DigiD en overheidszaken willen oefenen.',
   },
   'pakket-f-computer': {
     previewId: 'f',
@@ -226,7 +237,7 @@ const THEME_META: Record<
       { device: 'pc', system: 'Windows', status: 'beschreven' },
       { device: 'laptop', system: 'Windows', status: 'beschreven' },
     ],
-    audience: 'Voor begeleiders van senioren die internet op de computer gebruiken.',
+    audience: 'Voor begeleiders van senioren en andere beginners die internet op de computer gebruiken.',
   },
   'pakket-g-telefoon': {
     previewId: 'g',
@@ -239,41 +250,59 @@ const THEME_META: Record<
       { device: 'tablet', system: 'Android', status: 'beschreven' },
       { device: 'tablet', system: 'iPadOS', status: 'beschreven' },
     ],
-    audience: 'Voor begeleiders van senioren die internet op telefoon of tablet gebruiken.',
+    audience: 'Voor begeleiders van senioren en andere beginners die internet op telefoon of tablet gebruiken.',
   },
   'pakket-h-ai': {
     previewId: 'h',
     topics: ['ai'],
     devices: ['smartphone', 'tablet', 'pc', 'laptop'],
-    deviceNote: 'Telefoon, tablet of computer met een browser. Een besturingssysteem is niet apart vastgelegd.',
+    deviceNote: 'Telefoon, tablet of computer met een internetbrowser.',
     compatibility: [
       { device: 'smartphone', status: 'beschreven' },
       { device: 'tablet', status: 'beschreven' },
       { device: 'pc', status: 'beschreven' },
       { device: 'laptop', status: 'beschreven' },
     ],
-    audience: 'Voor begeleiders van senioren die AI in het dagelijks leven willen leren.',
+    audience: 'Voor begeleiders van senioren en andere deelnemers die AI in het dagelijks leven willen leren.',
   },
 };
 
+const THEMA_KORTE_OMSCHRIJVING: Record<string, string> = {
+  'pakket-a': 'Startscherm, apps, wifi en foto’s op het eigen toestel.',
+  'pakket-b': 'Muis, toetsenbord, vensters, bestanden en downloaden.',
+  'pakket-c': 'Berichten, foto’s, bellen en veilig WhatsApp gebruiken.',
+  'pakket-d': 'Verdachte berichten, links, bellers en veilig betalen.',
+  'pakket-e': 'DigiD, MijnOverheid en berichten van de overheid.',
+  'pakket-f-computer': 'Zoeken, websites, downloaden en formulieren op de computer.',
+  'pakket-g-telefoon': 'Zoeken, websites, QR-codes en formulieren op telefoon of tablet.',
+  'pakket-h-ai': 'AI gebruiken, betere vragen stellen en antwoorden beoordelen.',
+};
+
+const THEMA_VOLGORDE = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
+
+function themaVolgorde(pakket: LesmateriaalPakket): number {
+  const index = THEMA_VOLGORDE.indexOf(pakket.code);
+  return index === -1 ? THEMA_VOLGORDE.length : index;
+}
+
 function themeProducts(): WinkelProduct[] {
-  return LESMATERIAAL_PAKKETTEN.map((pakket) => {
+  return [...LESMATERIAAL_PAKKETTEN].sort((a, b) => themaVolgorde(a) - themaVolgorde(b)).map((pakket) => {
     const meta = THEME_META[pakket.slug];
     return {
       id: `pakket_${pakket.slug}`,
       kind: 'thema' as const,
-      name:
-        pakket.slug === 'pakket-b'
-          ? 'Computer & laptop — basis'
-          : `Pakket ${pakket.code}: ${pakket.title}`,
+      name: themapakketNaam(pakket),
       href: pakketPath(pakket),
       summary: pakket.description,
+      shopSummary: THEMA_KORTE_OMSCHRIJVING[pakket.slug] ?? pakket.description,
+      Icon: pakket.Icon,
       lessonCount: pakket.lessons.length,
       durationLabel: '4 lessen van ongeveer 90 minuten',
       audience: meta.audience,
       priceEur: PAKKET_PRIJS,
-      license: 'Voor eigen gebruik of één lesgroep.',
+      license: LICENTIE_EIGEN_GEBRUIK,
       language: WINKEL_LANGUAGE_COMPACT.nl,
+      languages: ['nl'],
       orderable: pakket.status === 'klaar',
       announced: false,
       topics: meta.topics,
@@ -294,13 +323,16 @@ function looseProducts(): WinkelProduct[] {
       kind: 'los' as const,
       name: `Losse les ${lessonDisplayCode(les)}: ${les.title}`,
       href: `${pakketPath(pakket)}?bestel=los&les=${encodeURIComponent(les.code)}`,
-      summary: `Eén les uit ${pakket.slug === 'pakket-b' ? 'Computer & laptop — basis' : pakket.title}. Het voorbeeld komt uit les ${meta.previewId === 'c' ? 'C2' : meta.previewId === 'a' ? 'A1' : previewById(meta.previewId).lesson} van hetzelfde pakket.`,
+      summary: `Eén les uit ${themapakketNaam(pakket)}. Het voorbeeld komt uit les ${meta.previewId === 'c' ? 'C2' : meta.previewId === 'a' ? 'A1' : previewById(meta.previewId).lesson} van hetzelfde pakket.`,
+      shopSummary: `Eén les uit ${themapakketNaam(pakket)}.`,
+      Icon: pakket.Icon,
       lessonCount: 1,
       durationLabel: 'Ongeveer 90 minuten',
       audience: meta.audience,
       priceEur: LOSSE_LES_PRIJS,
-      license: 'Voor eigen gebruik of één lesgroep.',
+      license: LICENTIE_EIGEN_GEBRUIK,
       language: WINKEL_LANGUAGE_COMPACT.nl,
+      languages: ['nl'],
       orderable: pakket.status === 'klaar',
       announced: false,
       topics: meta.topics,
@@ -320,16 +352,19 @@ export function listWinkelProducten(availability: WinkelAvailability): WinkelPro
   const pakketBNl: WinkelProduct = {
     id: 'pakket_b_zelfredzaamheid_nl',
     kind: 'cursus',
-    name: 'Pakket B – Digitale zelfredzaamheid',
+    name: NAAM_ZELFREDZAAMHEID,
     href: PAKKET_B_PATH,
-    summary:
-      'Acht lessen om een laptop zelfstandig te leren gebruiken. Dit is een andere cursus dan het vierlessenpakket Computer & laptop — basis.',
+    summary: `Acht lessen om zelfstandig een laptop te leren gebruiken, in het Nederlands. Een andere cursus dan het vierlessenpakket ${NAAM_COMPUTER_BASIS}.`,
+    shopSummary: 'Acht lessen om zelfstandig een laptop te leren gebruiken.',
+    Icon: Laptop,
     lessonCount: PAKKET_B_LESSEN.length,
     durationLabel: '8 lessen, samen 12 uur',
-    audience: 'Voor bibliotheken, buurthuizen, inloophuizen en andere organisaties.',
+    audience:
+      'Voor bibliotheken, buurthuizen, inloophuizen en andere organisaties die volwassenen zonder computerervaring begeleiden.',
     priceEur: PAKKET_B_NL_PRIJS,
-    license: 'Organisatielicentie voor één locatie.',
+    license: LICENTIE_ORGANISATIE,
     language: WINKEL_LANGUAGE_COMPACT.nl,
+    languages: ['nl'],
     orderable: availability.pakketBNlOrderable,
     announced: false,
     topics: ['computer'],
@@ -360,23 +395,27 @@ export function listWinkelProducten(availability: WinkelAvailability): WinkelPro
         height: beeld.height,
         caption: beeld.caption,
         alt: beeld.alt,
-        lesson: 'B1',
+        lesson: 'B5',
         kind: beeld.label,
       })),
     ],
-    languagePair: true,
     familyId: 'digitale-zelfredzaamheid',
   };
 
   const pakketBAr: WinkelProduct = {
     ...pakketBNl,
     id: 'pakket_b_zelfredzaamheid_ar_nl',
-    name: 'Pakket B – Digitale zelfredzaamheid',
-    href: PAKKET_B_PATH,
+    name: NAAM_ZELFREDZAAMHEID,
+    href: `${PAKKET_B_PATH}#bestellen-ar`,
     summary:
-      'Tweetalig lesmateriaal: Arabisch en Nederlands. Dezelfde acht lessen, met groot Arabisch en daaronder Nederlands.',
+      'Dezelfde acht lessen, tweetalig: groot Arabisch en daaronder Nederlands, met dezelfde afbeeldingen en stapnummers. Voor deelnemers die het Nederlands nog leren.',
+    shopSummary: 'Dezelfde acht lessen, met groot Arabisch en daaronder Nederlands.',
+    audience:
+      'Voor organisaties met Arabischsprekende deelnemers, zoals inloophuizen, taalhuizen en bibliotheken.',
     priceEur: 299,
     language: WINKEL_LANGUAGE_COMPACT['ar-nl'],
+    languages: ['ar-nl'],
+    languagePair: true,
     orderable: availability.pakketBArOrderable,
     announced: false,
     previews: PAKKET_B_AR_NL_VOORBEELDEN.map((beeld) => ({
@@ -385,7 +424,7 @@ export function listWinkelProducten(availability: WinkelAvailability): WinkelPro
       height: beeld.height,
       caption: beeld.caption,
       alt: beeld.alt,
-      lesson: beeld.id === 'ar-nl-b5' ? 'B5' : 'B1',
+      lesson: 'B5',
       kind: beeld.label,
     })),
   };
@@ -397,18 +436,21 @@ export function listWinkelProducten(availability: WinkelAvailability): WinkelPro
     href: '/lesmateriaal/chatgpt',
     summary:
       'Acht lessen om ChatGPT rustig te leren gebruiken. Compleet lespakket voor één locatie.',
+    shopSummary: 'Acht lessen om ChatGPT rustig te leren gebruiken.',
+    Icon: Sparkles,
     lessonCount: CHATGPT_LESSONS.length,
     durationLabel: '8 lessen van ongeveer 90 minuten',
-    audience: 'Voor organisaties die senioren ChatGPT willen laten oefenen.',
+    audience:
+      'Voor organisaties die deelnemers ChatGPT willen laten oefenen, ook senioren en anderen zonder ervaring.',
     priceEur: CHATGPT_LESPAKKET_PRIJS,
-    license: 'Organisatielicentie voor één locatie.',
+    license: LICENTIE_ORGANISATIE,
     language: WINKEL_LANGUAGE_COMPACT.nl,
+    languages: ['nl'],
     orderable: true,
     announced: false,
     topics: ['ai'],
     devices: ['pc', 'laptop', 'smartphone'],
-    deviceNote:
-      'Windows 11 met Chrome, Android-telefoon en iPhone met iOS zijn in de praktijk getest. Of de Windows-proef op een pc of laptop was, is niet apart vastgelegd.',
+    deviceNote: 'Getest op Windows 11 met Chrome, op Android-telefoons en op iPhones.',
     compatibility: [
       {
         device: 'pc',
@@ -416,7 +458,7 @@ export function listWinkelProducten(availability: WinkelAvailability): WinkelPro
         version: 'Windows 11',
         browserOrApp: 'Chrome',
         status: 'getest',
-        note: 'Windows 11 met Chrome is in de praktijk getest. Of de proef op een pc of laptop was, is niet apart vastgelegd.',
+        note: 'Getest op Windows 11 met Chrome.',
       },
       {
         device: 'laptop',
@@ -424,7 +466,7 @@ export function listWinkelProducten(availability: WinkelAvailability): WinkelPro
         version: 'Windows 11',
         browserOrApp: 'Chrome',
         status: 'getest',
-        note: 'Windows 11 met Chrome is in de praktijk getest. Of de proef op een pc of laptop was, is niet apart vastgelegd.',
+        note: 'Getest op Windows 11 met Chrome.',
       },
       {
         device: 'smartphone',
@@ -446,16 +488,18 @@ export function listWinkelProducten(availability: WinkelAvailability): WinkelPro
   const bundel: WinkelProduct = {
     id: 'basis_ag',
     kind: 'bundel',
-    name: 'Basisbundel A–G',
+    name: NAAM_BASISBUNDEL,
     href: '/lesmateriaal#organisatie-bestellen',
-    summary:
-      'De themapakketten A tot en met G, inclusief Computer & laptop — basis. De achtlessencursus Digitale zelfredzaamheid hoort hier niet bij.',
+    summary: `De zeven themapakketten A tot en met G, waaronder het vierlessenpakket ${NAAM_COMPUTER_BASIS}. Niet inbegrepen: de achtlessencursus ${NAAM_ZELFREDZAAMHEID} en ${NAAM_AI_DAGELIJKS}.`,
+    shopSummary: 'Zeven themapakketten A tot en met G voor één locatie.',
+    Icon: Layers,
     lessonCount: 28,
-    durationLabel: '7 themapakketten, elk 4 lessen',
+    durationLabel: '7 themapakketten (A–G), elk 4 lessen',
     audience: 'Voor organisaties met één locatie.',
     priceEur: BASISBUNDEL_AG_PRIJS,
-    license: 'Locatielicentie voor één vestiging.',
+    license: LICENTIE_ORGANISATIE,
     language: WINKEL_LANGUAGE_COMPACT.nl,
+    languages: ['nl'],
     orderable: availability.basisAgOrderable,
     announced: false,
     topics: ['telefoon', 'computer', 'whatsapp', 'veilig', 'digid', 'internet'],
@@ -470,18 +514,23 @@ export function listWinkelProducten(availability: WinkelAvailability): WinkelPro
   const pakketBCombinatie: WinkelProduct = {
     ...pakketBNl,
     id: 'pakket_b_zelfredzaamheid_combinatie',
-    name: 'Pakket B – Digitale zelfredzaamheid',
+    name: NAAM_ZELFREDZAAMHEID,
     href: `${PAKKET_B_PATH}#combinatie`,
     summary:
-      'Beide taaluitvoeringen samen: Nederlands en Arabisch + Nederlands. Eén organisatielicentie voor één locatie.',
+      'Twee complete uitvoeringen van dezelfde acht lessen: de Nederlandse en de Arabisch-Nederlandse. Handig voor gemengde groepen. Eén organisatielicentie voor één locatie.',
+    shopSummary: 'De Nederlandse en de tweetalige uitvoering, voor gemengde groepen.',
+    audience:
+      'Voor organisaties met zowel Nederlandstalige als Arabischsprekende deelnemers.',
     priceEur: 399,
-    language: WINKEL_LANGUAGE_COMPACT.nl,
+    language: TAAL_LABEL.beide,
+    languages: ['nl', 'ar-nl'],
     orderable: availability.pakketBCombinatieOrderable,
     announced: false,
     languagePair: true,
   };
 
-  return [...themes, pakketBNl, pakketBAr, pakketBCombinatie, chatgpt, bundel, ...looseProducts()];
+  // Volgorde: complete cursussen, bundel, themapakketten, losse lessen.
+  return [pakketBNl, pakketBAr, pakketBCombinatie, chatgpt, bundel, ...themes, ...looseProducts()];
 }
 
 export function productMatchesDevice(product: WinkelProduct, device: WinkelDevice): boolean {
@@ -506,6 +555,62 @@ export type WinkelFilter = {
   includeLoose?: boolean;
 };
 
+export function themaPaginaDetails(slug: string): {
+  audience: string;
+  deviceNote: string;
+  preview: WinkelPreview;
+} | null {
+  const meta = THEME_META[slug];
+  if (!meta) return null;
+  return {
+    audience: meta.audience,
+    deviceNote: meta.deviceNote,
+    preview: previewById(meta.previewId),
+  };
+}
+
+export function productIsMeertalig(product: WinkelProduct): boolean {
+  return isMeertaligAanbod(product.languages);
+}
+
+export function productTaalMarker(product: WinkelProduct): string | null {
+  return meertaligeMarkerTekst(product.languages);
+}
+
+export function topicHeeftMeertaligeUitvoering(
+  topicId: string,
+  products: WinkelProduct[],
+): boolean {
+  return products.some(
+    (product) => product.topics.includes(topicId) && extraTalen(product.languages).length > 0,
+  );
+}
+
+export function zoekWinkelProducten(products: WinkelProduct[], zoek: string): WinkelProduct[] {
+  const vraag = zoek.trim().toLowerCase();
+  if (!vraag) return products;
+  return products.filter((product) => {
+    const topicLabels = product.topics.map(
+      (id) => WINKEL_TOPICS.find((item) => item.id === id)?.label ?? id,
+    );
+    const tekst = [
+      product.name,
+      product.summary,
+      product.shopSummary,
+      product.language,
+      taalLabelVoorTalen(product.languages).tekst,
+      product.audience,
+      product.durationLabel,
+      productIsMeertalig(product) ? `tweetalig meertalig arabisch ${ARABISCH_SCHRIJFWIJZE}` : '',
+      ...product.topics,
+      ...topicLabels,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return tekst.includes(vraag);
+  });
+}
+
 export function filterWinkelProducten(
   products: WinkelProduct[],
   filter: WinkelFilter,
@@ -518,7 +623,7 @@ export function filterWinkelProducten(
     }
     if (filter.device && !productMatchesDevice(product, filter.device)) return false;
     if (filter.topic && !product.topics.includes(filter.topic)) return false;
-    if (filter.language && winkelLanguageCode(product.language) !== filter.language) return false;
+    if (filter.language && !product.languages.includes(filter.language)) return false;
     return true;
   });
 }

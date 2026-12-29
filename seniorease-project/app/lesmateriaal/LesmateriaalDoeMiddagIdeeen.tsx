@@ -41,7 +41,7 @@ const IDEEEN: Idee[] = [
     Icon: Sparkles,
     links: [
       { href: '/lesmateriaal/chatgpt', label: 'ChatGPT-lesmateriaal' },
-      { href: '/lesmateriaal/pakket-h-ai', label: 'Pakket H · AI' },
+      { href: '/lesmateriaal/pakket-h-ai', label: 'AI in het dagelijks leven' },
     ],
   },
   {

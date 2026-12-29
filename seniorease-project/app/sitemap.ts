@@ -76,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     entry('/', 1, LM.geoRound, 'weekly'),
-    entry('/en', 0.5, LM.seoGeoJuly, 'monthly'),
+    // '/en' staat bewust niet in de sitemap zolang die pagina alleen 'coming soon' toont.
     entry('/en/bibliotheek', 0.4, LM.seoGeoJuly, 'monthly'),
     entry('/uitleg', 0.9, LM.toolsGoLive, 'weekly'),
     ...uitlegUrls,

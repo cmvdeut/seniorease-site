@@ -104,6 +104,12 @@ export default function OverOnsPage() {
                 Zo is SeniorEase ontstaan — een plek waar technologie simpel wordt uitgelegd,
                 zonder gedoe.
               </p>
+              <p className="text-gray-700 leading-relaxed mt-4" style={{ fontSize: '1.15rem' }}>
+                SeniorEase begon bij senioren. Inmiddels gebruiken ook nieuwkomers en andere
+                volwassenen die digitaal zelfstandiger willen worden de uitleg en het lesmateriaal.
+                Daarom is de cursus Digitale zelfredzaamheid – Computergebruik ook verkrijgbaar in
+                Arabisch + Nederlands.
+              </p>
             </div>
             <div className="flex-shrink-0 w-full sm:w-40 order-1 sm:order-2 mx-auto sm:mx-0">
               <Image

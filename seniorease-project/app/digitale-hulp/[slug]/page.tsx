@@ -557,7 +557,7 @@ function ArtikelContent({ slug }: { slug: string }) {
           <p className="text-senior-sm text-gray-700 leading-relaxed border-t border-gray-200 pt-6">
             Organiseert u een AI-workshop voor senioren? Bekijk het complete SeniorEase-lesmateriaal:{' '}
             <Link href="/lesmateriaal/pakket-h-ai" className="font-semibold text-primary hover:underline">
-              Pakket H — AI in het dagelijks leven
+              AI in het dagelijks leven
             </Link>
             .
           </p>

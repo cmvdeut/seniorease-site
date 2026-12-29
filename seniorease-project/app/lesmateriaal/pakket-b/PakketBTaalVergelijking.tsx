@@ -5,10 +5,13 @@ import {
   PAKKET_B_B5_VOORBEELD,
   PAKKET_B_TWEETALIG_MELDING,
 } from './pakket-b-data';
+import { TaalLabel } from '@/app/lesmateriaal/TaalMarkering';
+import { TAAL_LABEL } from '@/app/lesmateriaal/winkel-namen';
 
 const VERGELIJKING = [
   {
-    label: 'Nederlands',
+    label: TAAL_LABEL.nl,
+    talen: ['nl'] as const,
     src: PAKKET_B_B5_VOORBEELD.src,
     width: PAKKET_B_B5_VOORBEELD.width,
     height: PAKKET_B_B5_VOORBEELD.height,
@@ -16,7 +19,8 @@ const VERGELIJKING = [
     caption: PAKKET_B_B5_VOORBEELD.caption,
   },
   {
-    label: 'Arabisch + Nederlands',
+    label: TAAL_LABEL.tweetalig,
+    talen: ['ar-nl'] as const,
     src: PAKKET_B_AR_NL_VOORBEELDEN[0].src,
     width: PAKKET_B_AR_NL_VOORBEELDEN[0].width,
     height: PAKKET_B_AR_NL_VOORBEELDEN[0].height,
@@ -29,16 +33,18 @@ export type PakketBVergelijkingPreview = (typeof VERGELIJKING)[number];
 
 export function PakketBTaalVergelijking({
   onPreview,
+  melding = PAKKET_B_TWEETALIG_MELDING,
 }: {
   onPreview: (preview: PakketBVergelijkingPreview) => void;
+  melding?: string;
 }) {
   return (
     <div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
         {VERGELIJKING.map((voorbeeld) => (
           <figure key={voorbeeld.label} className="m-0">
-            <figcaption className="text-navy text-senior-sm font-semibold mb-2">
-              {voorbeeld.label}
+            <figcaption className="mb-2 min-h-[3.2rem] flex items-start">
+              <TaalLabel talen={voorbeeld.talen} />
             </figcaption>
             <button
               type="button"
@@ -64,7 +70,7 @@ export function PakketBTaalVergelijking({
         ))}
       </div>
       <p className="text-navy/80 text-senior-sm leading-relaxed mt-4 mb-0">
-        {PAKKET_B_TWEETALIG_MELDING}
+        {melding}
       </p>
     </div>
   );

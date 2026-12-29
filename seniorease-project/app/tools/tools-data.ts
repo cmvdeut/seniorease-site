@@ -68,9 +68,9 @@ export const TOOLS: ToolItem[] = [
     Icon: CalendarDays,
   },
   {
-    title: 'Wachtwoord manager',
+    title: 'Veilige wachtwoorden',
     href: '/uitleg/wachtwoorden',
-    description: 'Sterke wachtwoorden bewaren.',
+    description: 'Uitleg: een sterk wachtwoord maken en veilig bewaren.',
     category: 'tools',
     Icon: KeyRound,
   },

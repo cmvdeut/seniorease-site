@@ -19,6 +19,12 @@ import { LesmateriaalFaq } from './LesmateriaalFaq';
 import { LesmateriaalFeedback } from './LesmateriaalFeedback';
 import { LesmateriaalLicentieBlok } from './LesmateriaalLicentieBlok';
 import { LESMATERIAAL_PAKKETTEN } from './lesmateriaal-data';
+import {
+  NAAM_BASISBUNDEL,
+  NAAM_COMPUTER_BASIS,
+  NAAM_ZELFREDZAAMHEID,
+  themapakketNaam,
+} from './winkel-namen';
 import { Users } from 'lucide-react';
 import NieuwsbriefBlok from '@/app/components/NieuwsbriefBlok';
 
@@ -27,9 +33,9 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = buildPageMetadata({
   path: '/lesmateriaal',
-  title: 'Lesmateriaal digitale vaardigheden voor senioren',
+  title: 'Lesmateriaal voor digitale vaardigheden · voor organisaties en begeleiders',
   description:
-    'Kant-en-klaar activiteiten- en lesmateriaal voor digitale vaardigheden van senioren. Voor bibliotheken, buurthuizen, inloophuizen en andere organisaties: Doe-Middag of cursus. PDF downloaden, printen en praktisch oefenen — geen online cursusplatform.',
+    'Kant-en-klaar lesmateriaal voor digitale vaardigheden van senioren, nieuwkomers en andere volwassenen. Voor bibliotheken, buurthuizen, inloophuizen en andere organisaties: Doe-Middag of cursus. PDF downloaden, printen en praktisch oefenen — geen online cursusplatform.',
   keywords: [
     'lesmateriaal digitale vaardigheden',
     'lesmateriaal senioren',
@@ -52,11 +58,11 @@ export const metadata = buildPageMetadata({
 /** Alleen koopbare producten in CollectionPage ItemList (geen supportpagina’s). */
 const hubProductItems = [
   ...LESMATERIAAL_PAKKETTEN.map((p) => ({
-    name: `Pakket ${p.code}: ${p.title}`,
+    name: themapakketNaam(p),
     path: p.slug === 'pakket-b' ? '/lesmateriaal/computer-laptop-basis' : `/lesmateriaal/${p.slug}`,
   })),
   {
-    name: 'Pakket B – Digitale zelfredzaamheid',
+    name: NAAM_ZELFREDZAAMHEID,
     path: '/lesmateriaal/pakket-b',
   },
   {
@@ -66,7 +72,7 @@ const hubProductItems = [
 ];
 
 const collectionSchema = buildCollectionPageSchema(
-  'Lesmateriaal digitale vaardigheden voor senioren',
+  'Lesmateriaal voor digitale vaardigheden',
   'Kant-en-klaar activiteiten- en lesmateriaal (PDF) voor bibliotheken, buurthuizen, inloophuizen en andere organisaties: digitale lessen of een Doe-Middag voor senioren, met draaiboek en praktische oefeningen.',
   '/lesmateriaal',
   hubProductItems,
@@ -97,7 +103,7 @@ export default async function LesmateriaalPage({ searchParams }: HubProps) {
       <JsonLd data={collectionSchema} />
 
       <section className="bg-cream">
-        <div className="max-w-senior mx-auto px-5 sm:px-6 pt-14 md:pt-20 pb-10 md:pb-12">
+        <div className="max-w-senior mx-auto px-5 sm:px-6 pt-8 md:pt-12 pb-10 md:pb-12">
           <Link
             href="/"
             className="text-gold hover:text-gold-light font-semibold mb-8 inline-flex text-senior-sm min-h-[44px] items-center"
@@ -106,11 +112,11 @@ export default async function LesmateriaalPage({ searchParams }: HubProps) {
           </Link>
 
           <h1 className="font-serif text-navy text-[1.85rem] sm:text-[2.35rem] font-semibold leading-tight mb-3 max-w-3xl">
-            Lesmateriaal digitale vaardigheden voor senioren
+            Lesmateriaal voor digitale vaardigheden
           </h1>
           <p className="text-navy/80 text-senior-base leading-relaxed max-w-2xl mb-8">
             Kant-en-klaar lesmateriaal voor bibliotheken, buurthuizen, inloophuizen en andere
-            organisaties. Kies rustig wat past bij het apparaat, het onderwerp of de soort les.
+            organisaties. Uw eigen begeleiders en vrijwilligers geven de lessen.
           </p>
 
           <Suspense fallback={<p className="text-navy/70 text-senior-sm">Het overzicht wordt geladen…</p>}>
@@ -138,12 +144,13 @@ export default async function LesmateriaalPage({ searchParams }: HubProps) {
       <section id="organisatie-bestellen" className="bg-slate scroll-mt-24 py-16 md:py-20">
         <div className="max-w-senior mx-auto px-5 sm:px-6">
           <h2 className="font-serif text-navy text-[1.5rem] sm:text-[1.75rem] font-semibold mb-3">
-            Basisbundel A–G bestellen
+            {NAAM_BASISBUNDEL} bestellen
           </h2>
           <p className="text-navy/80 text-senior-base leading-relaxed max-w-2xl mb-8">
-            Basisbundel A–G met locatie-licentie: één vestiging, meerdere lesgroepen. Inclusief het
-            vierlessenpakket Computer & laptop — basis. De nieuwe achtlessencursus Digitale
-            zelfredzaamheid hoort niet bij deze bundel.
+            De zeven themapakketten A tot en met G, met een organisatielicentie voor één locatie en
+            meerdere lesgroepen. Inclusief het oorspronkelijke vierlessenpakket {NAAM_COMPUTER_BASIS}.
+            Niet inbegrepen: de achtlessencursus {NAAM_ZELFREDZAAMHEID} en het themapakket AI in het
+            dagelijks leven.
           </p>
           <LesmateriaalOrganisatieBestel checkoutEnabled={basisAgOrderable} />
           <div className="flex flex-wrap gap-4 mt-8">

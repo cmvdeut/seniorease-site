@@ -16,7 +16,7 @@ type HeroProps = {
  */
 export default function Hero({
   headline = 'Vertrouwd raken met technologie in uw eigen tempo.',
-  subtext = 'Stap-voor-stap digitale hulp, gidsen en handige tools voor senioren.',
+  subtext = 'Stap-voor-stap digitale hulp, gidsen en handige tools. Ontstaan voor senioren, voor iedereen die digitaal zelfstandiger wil worden.',
   ctaLabel = 'Begin met leren',
   ctaHref = '/digitale-hulp',
   imageSrc = '/images/senior-vrouw-laptop.png',

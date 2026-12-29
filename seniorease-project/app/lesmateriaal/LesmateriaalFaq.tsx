@@ -11,7 +11,12 @@ export const LESMATERIAAL_FAQ = [
   {
     question: 'Voor welke organisaties is het lesmateriaal bedoeld?',
     answer:
-      'Voor bibliotheken, buurthuizen, inloophuizen en andere organisaties die digitale lessen of een Doe-Middag voor senioren willen aanbieden — met een eigen begeleider of vrijwilliger. U koopt kant-en-klaar activiteiten- en lesmateriaal (PDF) om te downloaden en te printen; geen online cursusplatform.',
+      'Voor bibliotheken, buurthuizen, inloophuizen en andere organisaties die digitale lessen of een Doe-Middag willen aanbieden aan senioren, nieuwkomers of andere volwassenen die digitaal zelfstandiger willen worden — met een eigen begeleider of vrijwilliger. U koopt kant-en-klaar activiteiten- en lesmateriaal (PDF) om te downloaden en te printen; geen online cursusplatform.',
+  },
+  {
+    question: 'In welke talen is het lesmateriaal verkrijgbaar?',
+    answer:
+      'Al het lesmateriaal is verkrijgbaar in het Nederlands. De cursus Digitale zelfredzaamheid – Computergebruik is daarnaast verkrijgbaar in Arabisch + Nederlands: groot Arabisch, met daaronder Nederlands. Nederlandstalig materiaal is niet alleen voor senioren: het is geschreven in eenvoudige taal, voor iedereen die rustig wil leren.',
   },
   {
     question: 'Wat is een Doe-Middag?',
@@ -25,7 +30,7 @@ export const LESMATERIAAL_FAQ = [
   },
   {
     question: 'Kan ik één middag doen, of moet het een hele cursus zijn?',
-    answer: `U kiest zelf. Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is handig voor één Doe-Middag. Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen — geschikt voor meerdere Doe-Middagen of een korte cursus. De Basisbundel A–G (${formatPrijs(ORG_COMPLEET_PRIJS)}) geeft de themapakketten A–G voor uw locatie, inclusief Computer & laptop — basis.`,
+    answer: `U kiest zelf. Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is handig voor één Doe-Middag. Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen — geschikt voor meerdere Doe-Middagen of een korte cursus. De Complete basisbundel (A–G) (${formatPrijs(ORG_COMPLEET_PRIJS)}) geeft de themapakketten A–G voor uw locatie, inclusief Computer & laptop – Basis.`,
   },
   {
     question: 'Kan een vrijwilliger de lessen of Doe-Middag geven?',
@@ -39,11 +44,11 @@ export const LESMATERIAAL_FAQ = [
   },
   {
     question: 'Wat zit er in een SeniorEase-lespakket?',
-    answer: `Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen van 90 minuten over één thema — kant-en-klaar activiteiten- en lesmateriaal als PDF. Vaak vindt u onder meer een draaiboek, oefentaken of deelnemerskaart, zaalchecklist en soms beamer-PDF — de precieze onderdelen verschillen per pakket. Bekijk daarom altijd de pakketpagina. Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is één lesmiddag; de Basisbundel A–G (${formatPrijs(ORG_COMPLEET_PRIJS)}) bevat de themapakketten A–G plus begeleidersgids.`,
+    answer: `Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen van 90 minuten over één thema — kant-en-klaar activiteiten- en lesmateriaal als PDF. Vaak vindt u onder meer een draaiboek, oefentaken of deelnemerskaart, zaalchecklist en soms beamer-PDF — de precieze onderdelen verschillen per pakket. Bekijk daarom altijd de pakketpagina. Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is één lesmiddag; de Complete basisbundel (A–G) (${formatPrijs(ORG_COMPLEET_PRIJS)}) bevat de themapakketten A–G plus begeleidersgids.`,
   },
   {
     question: 'Mag ik het lesmateriaal printen voor deelnemers?',
-    answer: `Ja, binnen de gebruikslicentie. Bij een themapakket of losse les: voor eigen gebruik of één lesgroep (bijv. met familie, vrienden of een kleine groep op locatie). Bij de Basisbundel A–G (${formatPrijs(ORG_COMPLEET_PRIJS)}): gebruik op één locatie voor meerdere lesgroepen; printen voor deelnemers op die locatie is toegestaan.`,
+    answer: `Ja, binnen de gebruikslicentie. Bij een themapakket of losse les: voor eigen gebruik of één lesgroep (bijv. met familie, vrienden of een kleine groep op locatie). Bij de Complete basisbundel (A–G) (${formatPrijs(ORG_COMPLEET_PRIJS)}): gebruik op één locatie voor meerdere lesgroepen; printen voor deelnemers op die locatie is toegestaan.`,
   },
   {
     question: 'Hoe ontvang ik het lesmateriaal na aankoop?',
@@ -51,8 +56,8 @@ export const LESMATERIAAL_FAQ = [
       'Na betaling ontvangt u automatisch per e-mail beveiligde downloadlinks naar de PDF-bestanden (geldig ongeveer 7 dagen — sla ze op). Op de bedanktpagina kunt u vaak ook direct downloaden. Geen mail? Controleer ongewenste e-mail of neem contact op — wij helpen binnen één werkdag.',
   },
   {
-    question: 'Wat is het verschil tussen losse les, themapakket en organisatiepakket?',
-    answer: `Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is één lesmiddag van 90 minuten — handig om te proberen. Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen over één thema (bijv. WhatsApp). De Basisbundel A–G (${formatPrijs(ORG_COMPLEET_PRIJS)}) geeft de thema's A–G, printrechten voor één locatie en de begeleidersgids.`,
+    question: 'Wat is het verschil tussen losse les, themapakket, bundel en cursus?',
+    answer: `Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is één lesmiddag van 90 minuten — handig om te proberen. Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen over één thema (bijv. WhatsApp). De Complete basisbundel (A–G) (${formatPrijs(ORG_COMPLEET_PRIJS)}) geeft de thema's A–G, printrechten voor één locatie en de begeleidersgids. De complete cursussen (Digitale zelfredzaamheid – Computergebruik en Praktisch werken met ChatGPT) hebben elk acht lessen en een eigen organisatielicentie voor één locatie.`,
   },
   {
     question: 'Is er een abonnement of maandelijkse kosten?',
@@ -65,9 +70,9 @@ export const LESMATERIAAL_FAQ = [
       'Nee. Print op tafel is de basis — deelnemers oefenen op hun eigen telefoon, tablet of computer. Heeft uw zaal een beamer? Dan kunt u optioneel een beamer-PDF gebruiken (inbegrepen bij aankoop, waar beschikbaar).',
   },
   {
-    question: 'Zit pakket H (AI) in de Basisbundel A–G?',
+    question: 'Wat zit er wel en niet in de Complete basisbundel?',
     answer:
-      'Nee. Nieuwe bundelbestellingen leveren A–G, inclusief Computer & laptop — basis en internet op telefoon/tablet (pakket G). Pakket H blijft apart te bestellen. Wie eerder het complete organisatiepakket A–H kocht, houdt die levering inclusief H.',
+      'De bundel bevat de zeven themapakketten A tot en met G, waaronder het oorspronkelijke vierlessenpakket Computer & laptop – Basis en Internet op telefoon/tablet (G). Niet inbegrepen: AI in het dagelijks leven (themapakket H) en de achtlessencursus Digitale zelfredzaamheid – Computergebruik. Die bestelt u apart. Wie eerder het complete organisatiepakket A–H kocht, houdt die levering inclusief H.',
   },
   {
     question: 'Is dit een online cursus?',
@@ -77,12 +82,12 @@ export const LESMATERIAAL_FAQ = [
   {
     question: 'Wat mag ik met het lesmateriaal doen?',
     answer:
-      'Themapakket of losse les: voor eigen gebruik of één lesgroep. Organisatie-licentie (Basisbundel A–G): gebruik op één locatie voor meerdere lesgroepen; printen voor deelnemers op die locatie is toegestaan. Doorverkoop, openbaar online delen of gebruik op andere locaties is niet toegestaan. Zie ook de gebruikslicentie op deze pagina.',
+      'Themapakket of losse les: voor eigen gebruik of één lesgroep. Organisatielicentie voor één locatie (Complete basisbundel en de complete cursussen): gebruik op die locatie voor meerdere lesgroepen; printen voor deelnemers op die locatie is toegestaan. Doorverkoop, openbaar online delen of gebruik op andere locaties is niet toegestaan. Zie ook de gebruikslicentie op deze pagina.',
   },
   {
     question: 'Zijn de prijzen inclusief BTW?',
     answer:
-      'Ja. Alle genoemde bedragen (losse les, themapakket en organisatiepakket) zijn inclusief BTW. Bij online betaling via Stripe ontvangt u een betalingsbewijs per e-mail.',
+      'Ja. Alle bedragen op deze site zijn inclusief btw. Bij online betaling via Stripe ontvangt u een betalingsbewijs per e-mail.',
   },
   {
     question: 'Kan ik een factuur krijgen?',
@@ -116,21 +121,29 @@ export function LesmateriaalFaq() {
 
       <ol className="space-y-0 divide-y divide-navy/10 border-t border-navy/10 list-none p-0 m-0 max-w-3xl">
         {LESMATERIAAL_FAQ.map((item, index) => (
-          <li key={item.question} className="py-6 first:pt-6">
-            <article>
-              <h3 className="font-serif text-navy text-senior-base sm:text-[1.3rem] font-semibold leading-snug mb-3 flex gap-4">
-                <span
-                  className="text-gold/70 font-mono text-senior-sm tabular-nums shrink-0 pt-0.5"
-                  aria-hidden
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span>{item.question}</span>
-              </h3>
-              <p className="text-navy/75 text-senior-sm leading-relaxed pl-0 sm:pl-10">
+          <li key={item.question} className="py-2">
+            <details className="group">
+              <summary className="cursor-pointer list-none py-3 min-h-[44px]">
+                <h3 className="font-serif text-navy text-senior-base sm:text-[1.3rem] font-semibold leading-snug m-0 flex items-start gap-4">
+                  <span
+                    className="text-gold/70 font-mono text-senior-sm tabular-nums shrink-0 pt-0.5"
+                    aria-hidden
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="flex-1">{item.question}</span>
+                  <span
+                    className="text-gold text-2xl leading-none shrink-0 group-open:rotate-45 transition-transform"
+                    aria-hidden
+                  >
+                    +
+                  </span>
+                </h3>
+              </summary>
+              <p className="text-navy/75 text-senior-sm leading-relaxed pl-0 sm:pl-10 pb-3 m-0">
                 {item.answer}
               </p>
-            </article>
+            </details>
           </li>
         ))}
       </ol>

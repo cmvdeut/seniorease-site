@@ -5,19 +5,18 @@ import { seniorBtnPrimary, seniorBtnSecondary } from '@/app/components/SeniorBut
 import { brandSellerSchema, buildFAQSchema, buildPageMetadata, SITE_URL } from '@/lib/seo';
 import { Check } from 'lucide-react';
 import { PakketBHeroBeelden } from './PakketBHeroBeelden';
+import { WinkelTerugLink } from '@/app/lesmateriaal/WinkelTerugLink';
+import { TaalLabel } from '@/app/lesmateriaal/TaalMarkering';
 import { PakketBInkijk } from './PakketBInkijk';
 import { PakketBProductVergelijking } from './PakketBProductVergelijking';
 import ProductSpecificCheckout from '@/app/components/ProductSpecificCheckout';
 import {
-  PAKKET_B_AR_NL_LABEL,
   PAKKET_B_AR_NL_PRICE_ENV,
   PAKKET_B_AR_NL_PRIJS,
   PAKKET_B_AR_NL_REFERENCE,
-  PAKKET_B_COMBINATIE_LABEL,
   PAKKET_B_COMBINATIE_PRICE_ENV,
   PAKKET_B_COMBINATIE_PRIJS,
   PAKKET_B_COMBINATIE_REFERENCE,
-  PAKKET_B_NL_LABEL,
   PAKKET_B_NL_PRICE_ENV,
   PAKKET_B_NL_REFERENCE,
   isPakketBArNlSalesEnabled,
@@ -25,6 +24,11 @@ import {
   isPakketBNlSalesEnabled,
 } from '@/lib/pakket-b-zelfredzaamheid';
 import { isProductSpecificTestCheckoutReady } from '@/lib/lesmateriaal-checkout-catalog';
+import {
+  NAAM_BASISBUNDEL,
+  NAAM_COMPUTER_BASIS,
+  NAAM_ZELFREDZAAMHEID,
+} from '@/app/lesmateriaal/winkel-namen';
 import {
   PAKKET_B_BASIS_PATH,
   getPakketBFaq,
@@ -40,9 +44,9 @@ export const dynamic = 'force-dynamic';
 
 export const metadata = buildPageMetadata({
   path: PAKKET_B_PATH,
-  title: 'Pakket B – Digitale zelfredzaamheid — van eerste muisklik naar zelfstandig computergebruik',
+  title: 'Digitale zelfredzaamheid – Computergebruik · cursus van acht lessen, Nederlands of Arabisch + Nederlands',
   description:
-    'Van eerste muisklik naar zelfstandig computergebruik. Complete cursus van acht lessen voor bibliotheken, buurthuizen, inloophuizen en andere organisaties. Eenmalig €199 incl. btw, één locatie. Gratis inkijkexemplaar.',
+    'Van eerste muisklik naar zelfstandig computergebruik. Complete cursus van acht lessen voor bibliotheken, buurthuizen, inloophuizen en andere organisaties. Nederlands €199, tweetalig Arabisch + Nederlands €299, beide €399. Incl. btw, één locatie. Gratis inkijkexemplaar.',
   keywords: [
     'digitale zelfredzaamheid',
     'computerles senioren',
@@ -51,31 +55,37 @@ export const metadata = buildPageMetadata({
     'lesmateriaal buurthuis',
     'inloophuis computerles',
     'Windows 11 lesmateriaal',
+    'computerles Arabisch Nederlands',
+    'tweetalig lesmateriaal',
     'SeniorEase Pakket B',
   ],
 });
 
 const PAGE_URL = `${SITE_URL}${PAKKET_B_PATH}`;
 
-function productSchema(orderable: boolean) {
+function productSchema(orderable: boolean, arOrderable: boolean, combinatieOrderable: boolean) {
+  const offer = (name: string, price: number, available: boolean, anchor: string) => ({
+    '@type': 'Offer',
+    name,
+    price: price.toFixed(2),
+    priceCurrency: 'EUR',
+    availability: available ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    url: `${PAGE_URL}${anchor}`,
+    seller: brandSellerSchema,
+  });
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: 'SeniorEase Pakket B – Digitale zelfredzaamheid',
+    name: `SeniorEase ${NAAM_ZELFREDZAAMHEID}`,
     description:
-      'Complete, kant-en-klare cursus van acht begeleide lessen van 90 minuten. Van eerste muisklik naar zelfstandig computergebruik. Organisatielicentie voor één locatie.',
+      'Complete, kant-en-klare cursus van acht begeleide lessen van 90 minuten. Van eerste muisklik naar zelfstandig computergebruik. Verkrijgbaar in het Nederlands en in Arabisch + Nederlands. Organisatielicentie voor één locatie.',
     brand: { '@type': 'Brand', name: 'SeniorEase' },
     sku: 'pakket-b-digitale-zelfredzaamheid-nl',
-    offers: {
-      '@type': 'Offer',
-      price: PAKKET_B_PRIJS.toFixed(2),
-      priceCurrency: 'EUR',
-      availability: orderable
-        ? 'https://schema.org/InStock'
-        : 'https://schema.org/OutOfStock',
-      url: PAGE_URL,
-      seller: brandSellerSchema,
-    },
+    offers: [
+      offer('Nederlands', PAKKET_B_PRIJS, orderable, '#bestellen'),
+      offer('Arabisch + Nederlands', PAKKET_B_AR_NL_PRIJS, arOrderable, '#bestellen-ar'),
+      offer('Beide taaluitvoeringen', PAKKET_B_COMBINATIE_PRIJS, combinatieOrderable, '#combinatie'),
+    ],
   };
 }
 
@@ -84,7 +94,7 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Lesmateriaal', item: `${SITE_URL}/lesmateriaal` },
-    { '@type': 'ListItem', position: 2, name: 'Pakket B – Digitale zelfredzaamheid', item: PAGE_URL },
+    { '@type': 'ListItem', position: 2, name: NAAM_ZELFREDZAAMHEID, item: PAGE_URL },
   ],
 };
 
@@ -121,57 +131,97 @@ export default async function PakketBPage({ searchParams }: Props) {
 
   return (
     <main className="min-h-screen bg-cream">
-      <JsonLd data={[productSchema(orderable), breadcrumbSchema, buildFAQSchema([...faq])]} />
+      <JsonLd data={[productSchema(orderable, arOrderable, combinatieOrderable), breadcrumbSchema, buildFAQSchema([...faq])]} />
 
       <section className="bg-cream">
-        <div className="max-w-senior mx-auto px-5 sm:px-6 pt-14 md:pt-20 pb-10 md:pb-14">
-          <Link
-            href="/lesmateriaal"
-            className="text-gold hover:text-gold-light font-semibold mb-8 inline-flex text-senior-sm min-h-[44px] items-center"
-          >
-            ← Terug naar lesmateriaal
-          </Link>
+        <div className="max-w-senior mx-auto px-5 sm:px-6 pt-8 md:pt-20 pb-10 md:pb-14">
+          <WinkelTerugLink />
 
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-12 items-start">
             <div>
               <p className="text-gold font-bold text-senior-sm uppercase tracking-wide mb-2">
-                Pakket B · organisatielicentie
+                Complete cursus · organisatielicentie
               </p>
-              <p className="text-navy/75 text-senior-sm font-semibold mb-2">
-                Lesmateriaal in het Nederlands
-              </p>
-              <h1 className="font-serif text-navy text-[1.85rem] sm:text-[2.35rem] font-semibold leading-tight mb-3">
-                Digitale zelfredzaamheid
+              <h1 className="font-serif text-navy text-[1.75rem] sm:text-[2.35rem] font-semibold leading-tight mb-3">
+                {NAAM_ZELFREDZAAMHEID}
               </h1>
-              <p className="text-navy/80 text-senior-base font-semibold leading-relaxed mb-4">
-                Van eerste muisklik naar zelfstandig computergebruik.
+              <div className="flex flex-wrap gap-2 mb-4">
+                <TaalLabel talen={['nl']} />
+                <TaalLabel talen={['ar-nl']} />
+                <TaalLabel talen={['nl', 'ar-nl']} />
+              </div>
+              <p className="text-navy/80 text-senior-base font-semibold leading-relaxed mb-5">
+                Van eerste muisklik naar zelfstandig computergebruik. Acht lessen van 90 minuten.
               </p>
+              <div
+                aria-labelledby="pakket-b-uitvoeringen"
+                className="rounded-xl border-2 border-gold/50 bg-paper p-4 sm:p-5 mb-5"
+              >
+                <h2 id="pakket-b-uitvoeringen" className="text-navy text-senior-sm font-semibold mb-3">
+                  Kies uw taaluitvoering
+                </h2>
+                <ul className="list-none p-0 m-0 space-y-2.5">
+                  {[
+                    {
+                      href: '#bestellen',
+                      talen: ['nl'] as const,
+                      prijs: `€${PAKKET_B_PRIJS}`,
+                      uitleg: 'Alles in het Nederlands.',
+                      beschikbaar: orderable,
+                    },
+                    {
+                      href: '#bestellen-ar',
+                      talen: ['ar-nl'] as const,
+                      prijs: `€${PAKKET_B_AR_NL_PRIJS}`,
+                      uitleg: 'Groot Arabisch, daaronder Nederlands.',
+                      beschikbaar: arOrderable,
+                    },
+                    {
+                      href: '#combinatie',
+                      talen: ['nl', 'ar-nl'] as const,
+                      prijs: `€${PAKKET_B_COMBINATIE_PRIJS}`,
+                      uitleg: 'Twee complete uitvoeringen: beide hierboven.',
+                      beschikbaar: combinatieOrderable,
+                    },
+                  ].map((optie) => (
+                    <li key={optie.href}>
+                      <a
+                        href={optie.href}
+                        className="flex items-center justify-between gap-3 rounded-lg border border-navy/15 bg-cream hover:border-gold px-4 py-3 min-h-[56px]"
+                      >
+                        <span className="min-w-0">
+                          <TaalLabel talen={optie.talen} />
+                          <span className="block text-navy/70 text-senior-xs leading-snug mt-1.5">
+                            {optie.beschikbaar ? optie.uitleg : 'Nu niet te bestellen.'}
+                          </span>
+                        </span>
+                        <span className="shrink-0 font-semibold text-navy text-senior-base">
+                          {optie.prijs} <span aria-hidden>→</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-navy/70 text-senior-xs leading-relaxed mt-3 mb-0">
+                  Eenmalig, inclusief btw, voor één locatie. Onbeperkt hergebruik en afdrukrechten.
+                </p>
+              </div>
               <p className="text-navy/75 text-senior-base leading-relaxed mb-5">
                 Een complete, kant-en-klare cursus waarmee bibliotheken, buurthuizen,
                 inloophuizen en andere organisaties volwassenen zonder computerervaring
-                begeleiden.
-              </p>
-              <p className="text-navy text-senior-base font-semibold leading-relaxed mb-6">
-                Eenmalig €199 incl. btw voor één locatie.
+                begeleiden: senioren, nieuwkomers en iedereen die digitaal zelfstandiger wil worden.
               </p>
               <div className="flex flex-col sm:flex-row sm:items-center flex-wrap gap-3">
-                {orderable ? (
-                  <a href="#bestellen" className={seniorBtnPrimary}>
-                    Bestel de cursus
-                  </a>
-                ) : (
-                  <a href={PAKKET_B_INKIJK_PDF} target="_blank" rel="noopener noreferrer" className={seniorBtnPrimary}>
-                    Bekijk de inkijk
-                  </a>
-                )}
+                <a href={PAKKET_B_INKIJK_PDF} target="_blank" rel="noopener noreferrer" className={seniorBtnSecondary}>
+                  Bekijk de gratis inkijk
+                </a>
                 <a href={PAKKET_B_INKIJK_PDF} download={PAKKET_B_INKIJK_BESTAND} className={seniorBtnSecondary}>
                   Download de inkijk
                 </a>
               </div>
               <p className="mt-4 text-navy/70 text-senior-sm leading-relaxed mb-0">
-                {orderable
-                  ? 'Het inkijkexemplaar is gratis. Lesmateriaal in het Nederlands is te bestellen voor één locatie.'
-                  : 'Het inkijkexemplaar is gratis. Bestellen is nog niet geopend.'}
+                Het inkijkexemplaar is gratis en in het Nederlands. Voorbeelden van de tweetalige
+                uitvoering ziet u verderop op deze pagina.
               </p>
             </div>
             <PakketBHeroBeelden />
@@ -229,6 +279,7 @@ export default async function PakketBPage({ searchParams }: Props) {
               'Bibliotheken kunnen een vaste laptopreeks aanbieden, les na les.',
               'Buurthuizen kunnen dezelfde lessen opnieuw gebruiken voor een volgende groep.',
               'Inloophuizen krijgen eenvoudige taal, grote stappen en tijd om te oefenen.',
+              'Taalhuizen en inloophuizen met Arabischsprekende deelnemers gebruiken de tweetalige uitvoering.',
               'Andere organisaties gebruiken het materiaal op één locatie, met meerdere begeleiders.',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2 text-navy/80 text-senior-sm leading-relaxed">
@@ -370,8 +421,16 @@ export default async function PakketBPage({ searchParams }: Props) {
           <h2 id="pakket-b-licentie" className="font-serif text-navy text-[1.45rem] sm:text-[1.65rem] font-semibold leading-tight mb-4">
             Licentie en prijs
           </h2>
+          <div className="flex flex-wrap items-center gap-3 mb-3">
+            <TaalLabel talen={['nl']} />
+            <span className="text-navy text-senior-base font-semibold">€{PAKKET_B_PRIJS}</span>
+            <TaalLabel talen={['ar-nl']} />
+            <span className="text-navy text-senior-base font-semibold">€{PAKKET_B_AR_NL_PRIJS}</span>
+            <TaalLabel talen={['nl', 'ar-nl']} />
+            <span className="text-navy text-senior-base font-semibold">€{PAKKET_B_COMBINATIE_PRIJS}</span>
+          </div>
           <p className="text-navy text-senior-base font-semibold mb-4">
-            Eenmalig €199 inclusief btw voor één locatie.
+            Eenmalig inclusief btw, voor één locatie.
           </p>
           <ul className="space-y-2 list-none p-0 m-0 max-w-3xl mb-6">
             {[
@@ -388,9 +447,12 @@ export default async function PakketBPage({ searchParams }: Props) {
             ))}
           </ul>
           <div id="bestellen" className="rounded-xl bg-paper border border-navy/8 px-5 py-5 max-w-2xl scroll-mt-24">
+            <p className="mb-2">
+              <TaalLabel talen={['nl']} />
+            </p>
             <p className="text-navy text-senior-sm font-semibold mb-2">
               {orderable
-                ? 'Lesmateriaal in het Nederlands bestellen'
+                ? 'Nederlandse uitvoering bestellen'
                 : 'Het lespakket is binnenkort te bestellen'}
             </p>
             <p className="text-navy/75 text-senior-sm leading-relaxed mb-4">
@@ -402,10 +464,10 @@ export default async function PakketBPage({ searchParams }: Props) {
               checkoutEnabled={orderable}
               referenceId={PAKKET_B_NL_REFERENCE}
               price={PAKKET_B_PRIJS}
-              productLabel={PAKKET_B_NL_LABEL}
+              productLabel={`${NAAM_ZELFREDZAAMHEID} — Nederlands`}
               emailFieldId="pakket-b-nl-email"
               consentFieldId="pakket-b-nl-consent"
-              submitLabel="Bestel lesmateriaal in het Nederlands — €199"
+              submitLabel="Bestel de Nederlandse uitvoering — €199"
               unavailableText="Online bestellen is tijdelijk niet beschikbaar. Neem contact op via support@seniorease.nl."
             />
             <p className="text-navy/75 text-senior-sm leading-relaxed mt-4 mb-4">
@@ -418,47 +480,15 @@ export default async function PakketBPage({ searchParams }: Props) {
         </div>
       </section>
 
-      <section aria-labelledby="pakket-b-verschil" className="bg-cream py-12 md:py-14">
-        <div className="max-w-senior mx-auto px-5 sm:px-6">
-          <h2 id="pakket-b-verschil" className="font-serif text-navy text-[1.45rem] sm:text-[1.65rem] font-semibold leading-tight mb-6">
-            Twee verschillende pakketten
-          </h2>
-          <div className="grid md:grid-cols-2 gap-4">
-            <article className="rounded-xl border-2 border-gold/40 bg-paper px-5 py-6">
-              <p className="text-gold font-bold text-senior-xs uppercase tracking-wide mb-2">Nieuwe cursus</p>
-              <h3 className="font-serif text-navy text-senior-base font-semibold mb-3">
-                Pakket B – Digitale zelfredzaamheid
-              </h3>
-              <p className="text-navy/75 text-senior-sm leading-relaxed mb-0">
-                Acht volledig voorbereide lessen van 90 minuten, met uitgebreide visuele lesmaterialen, draaiboeken, beamerpresentaties en praktische oefeningen. Inclusief organisatielicentie voor onbeperkt hergebruik op één locatie.
-              </p>
-            </article>
-            <article className="rounded-xl border border-navy/10 bg-paper px-5 py-6">
-              <p className="text-gold font-bold text-senior-xs uppercase tracking-wide mb-2">Bestaand themapakket</p>
-              <h3 className="font-serif text-navy text-senior-base font-semibold mb-3">
-                Computer & laptop — basis
-              </h3>
-              <p className="text-navy/75 text-senior-sm leading-relaxed mb-4">
-                Vier lessen van 90 minuten. €19,95 voor eigen gebruik of één lesgroep. Losse lessen
-                blijven €6,95.
-              </p>
-              <Link
-                href={PAKKET_B_BASIS_PATH}
-                className="text-gold hover:text-gold-light font-semibold text-senior-sm min-h-[44px] inline-flex items-center"
-              >
-                Bekijk het vierlessenpakket →
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <section aria-labelledby="pakket-b-arabisch" className="bg-paper border-y border-navy/10 py-12 md:py-16">
         <div className="max-w-senior mx-auto px-5 sm:px-6">
-          <p className="text-gold font-bold text-senior-sm uppercase tracking-wide mb-2">Tweetalig</p>
-          <h2 id="pakket-b-arabisch" className="font-serif text-navy text-[1.45rem] sm:text-[1.75rem] font-semibold leading-tight mb-4">
-            Tweetalig lesmateriaal: Arabisch en Nederlands
+          <p className="text-gold font-bold text-senior-sm uppercase tracking-wide mb-2">Tweetalige uitvoering</p>
+          <h2 id="pakket-b-arabisch" className="font-serif text-navy text-[1.45rem] sm:text-[1.75rem] font-semibold leading-tight mb-3">
+            Tweetalig: Arabisch + Nederlands
           </h2>
+          <p className="mb-4">
+            <TaalLabel talen={['ar-nl']} />
+          </p>
           <p className="text-navy/80 text-senior-base leading-relaxed max-w-3xl mb-4">
             Dezelfde acht lessen, met groot Arabisch en daaronder Nederlands.
           </p>
@@ -472,9 +502,12 @@ export default async function PakketBPage({ searchParams }: Props) {
           </p>
           <PakketBProductVergelijking />
           <div id="bestellen-ar" className="rounded-xl bg-cream border border-navy/8 px-5 py-5 max-w-2xl scroll-mt-24 mt-8">
+            <p className="mb-2">
+              <TaalLabel talen={['ar-nl']} />
+            </p>
             <p className="text-navy text-senior-sm font-semibold mb-2">
               {arOrderable
-                ? 'Tweetalig lesmateriaal bestellen'
+                ? 'Tweetalige uitvoering bestellen'
                 : 'Tweetalig bestellen is nu niet beschikbaar'}
             </p>
             <p className="text-navy/75 text-senior-sm leading-relaxed mb-4">
@@ -486,14 +519,17 @@ export default async function PakketBPage({ searchParams }: Props) {
               checkoutEnabled={arOrderable}
               referenceId={PAKKET_B_AR_NL_REFERENCE}
               price={PAKKET_B_AR_NL_PRIJS}
-              productLabel={PAKKET_B_AR_NL_LABEL}
+              productLabel={`${NAAM_ZELFREDZAAMHEID} — Arabisch + Nederlands`}
               emailFieldId="pakket-b-ar-email"
               consentFieldId="pakket-b-ar-consent"
-              submitLabel="Bestel tweetalig lesmateriaal — €299"
+              submitLabel="Bestel de tweetalige uitvoering — €299"
               unavailableText="Online bestellen is tijdelijk niet beschikbaar. Neem contact op via support@seniorease.nl."
             />
           </div>
           <div id="combinatie" className="rounded-xl bg-cream border border-navy/8 px-5 py-5 max-w-2xl scroll-mt-24 mt-6">
+            <p className="mb-2">
+              <TaalLabel talen={['nl', 'ar-nl']} />
+            </p>
             <p className="text-navy text-senior-sm font-semibold mb-2">
               {combinatieOrderable
                 ? 'Beide taaluitvoeringen bestellen'
@@ -501,19 +537,54 @@ export default async function PakketBPage({ searchParams }: Props) {
             </p>
             <p className="text-navy/75 text-senior-sm leading-relaxed mb-4">
               {combinatieOrderable
-                ? 'Eenmalig €399 inclusief btw. Na betaling ontvangt u de Nederlandse ZIP en de Arabisch-Nederlandse ZIP.'
+                ? 'U ontvangt twee complete uitvoeringen van alle acht lessen: de Nederlandse en de Arabisch-Nederlandse, elk als eigen ZIP. Eenmalig €399 inclusief btw voor één locatie.'
                 : 'De combinatie opent zodra de prijsconfiguratie beschikbaar is.'}
             </p>
             <ProductSpecificCheckout
               checkoutEnabled={combinatieOrderable}
               referenceId={PAKKET_B_COMBINATIE_REFERENCE}
               price={PAKKET_B_COMBINATIE_PRIJS}
-              productLabel={PAKKET_B_COMBINATIE_LABEL}
+              productLabel={`${NAAM_ZELFREDZAAMHEID} — beide taaluitvoeringen`}
               emailFieldId="pakket-b-combinatie-email"
               consentFieldId="pakket-b-combinatie-consent"
               submitLabel="Bestel beide taaluitvoeringen — €399"
               unavailableText="Online bestellen is tijdelijk niet beschikbaar. Neem contact op via support@seniorease.nl."
             />
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="pakket-b-verschil" className="bg-cream py-12 md:py-14">
+        <div className="max-w-senior mx-auto px-5 sm:px-6">
+          <h2 id="pakket-b-verschil" className="font-serif text-navy text-[1.45rem] sm:text-[1.65rem] font-semibold leading-tight mb-6">
+            Niet te verwarren met {NAAM_COMPUTER_BASIS}
+          </h2>
+          <div className="grid md:grid-cols-2 gap-4">
+            <article className="rounded-xl border-2 border-gold/40 bg-paper px-5 py-6">
+              <p className="text-gold font-bold text-senior-xs uppercase tracking-wide mb-2">Nieuwe cursus</p>
+              <h3 className="font-serif text-navy text-senior-base font-semibold mb-3">
+                {NAAM_ZELFREDZAAMHEID}
+              </h3>
+              <p className="text-navy/75 text-senior-sm leading-relaxed mb-0">
+                Acht volledig voorbereide lessen van 90 minuten, met uitgebreide visuele lesmaterialen, draaiboeken, beamerpresentaties en praktische oefeningen. Inclusief organisatielicentie voor onbeperkt hergebruik op één locatie.
+              </p>
+            </article>
+            <article className="rounded-xl border border-navy/10 bg-paper px-5 py-6">
+              <p className="text-gold font-bold text-senior-xs uppercase tracking-wide mb-2">Bestaand themapakket</p>
+              <h3 className="font-serif text-navy text-senior-base font-semibold mb-3">
+                {NAAM_COMPUTER_BASIS}
+              </h3>
+              <p className="text-navy/75 text-senior-sm leading-relaxed mb-4">
+                Vier lessen van 90 minuten. €19,95 voor eigen gebruik of één lesgroep. Losse lessen
+                blijven €6,95. Ook onderdeel van de {NAAM_BASISBUNDEL}.
+              </p>
+              <Link
+                href={PAKKET_B_BASIS_PATH}
+                className="text-gold hover:text-gold-light font-semibold text-senior-sm min-h-[44px] inline-flex items-center"
+              >
+                Bekijk het vierlessenpakket →
+              </Link>
+            </article>
           </div>
         </div>
       </section>
