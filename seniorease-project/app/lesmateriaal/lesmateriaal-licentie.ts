@@ -13,15 +13,15 @@ export const LESMATERIAAL_LICENTIE_ITEMS = [
   },
   {
     title: 'Organisatielicentie voor één locatie · Complete basisbundel (A–G)',
-    text: 'Gebruik op één locatie (bibliotheek, buurthuis, wijkcentrum) voor meerdere lesgroepen. Printen voor deelnemers op die locatie is toegestaan. Inclusief Computer & laptop – Basis. De achtlessencursus Digitale zelfredzaamheid – Computergebruik heeft een eigen licentie.',
+    text: 'Gebruik op één locatie (bibliotheek, buurthuis, wijkcentrum) voor meerdere lesgroepen. Printen voor deelnemers op die locatie is toegestaan. Inclusief Computer & laptop – basis. De achtlessencursus Digitale zelfredzaamheid – Computergebruik heeft een eigen licentie.',
   },
   {
     title: 'Eerdere aankopen A–H',
-    text: 'Wie eerder het complete organisatiepakket A–H kocht, houdt die levering en rechten, inclusief Pakket H.',
+    text: 'Wie eerder het complete organisatiepakket A–H kocht, houdt die levering en rechten, inclusief AI in het dagelijks leven (H).',
   },
   {
     title: 'Organisatielicentie voor één locatie · Digitale zelfredzaamheid – Computergebruik',
-    text: 'Nederlands €199, Arabisch + Nederlands €299 of beide uitvoeringen €399, eenmalig inclusief btw. Onbeperkt hergebruik en afdrukrechten voor eigen deelnemers op die locatie. Levering als ZIP; bij beide uitvoeringen twee ZIP-bestanden.',
+    text: 'Nederlands € 199, Arabisch + Nederlands € 299 of beide uitvoeringen € 399, eenmalig inclusief btw. Onbeperkt hergebruik en afdrukrechten voor eigen deelnemers op die locatie. Levering als ZIP; bij beide uitvoeringen twee ZIP-bestanden.',
   },
   {
     title: 'Organisatielicentie voor één locatie · Praktisch werken met ChatGPT',

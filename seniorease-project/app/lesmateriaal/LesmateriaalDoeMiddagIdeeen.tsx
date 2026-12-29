@@ -49,8 +49,8 @@ const IDEEEN: Idee[] = [
     text: 'Basisvaardigheden op het eigen toestel — telefoon/tablet of computer/laptop.',
     Icon: Smartphone,
     links: [
-      { href: '/lesmateriaal/pakket-a', label: 'Pakket A · Telefoon' },
-      { href: '/lesmateriaal/computer-laptop-basis', label: 'Pakket B · Computer & laptop — basis' },
+      { href: '/lesmateriaal/pakket-a', label: 'Telefoon & tablet – basis' },
+      { href: '/lesmateriaal/computer-laptop-basis', label: 'Computer & laptop – basis' },
     ],
   },
 ];

@@ -39,7 +39,7 @@ export default function VoorwaardenPage() {
 
           {/* 1 */}
           <section aria-labelledby="vw-1">
-            <h2 id="vw-1" className="font-serif font-semibold text-navy mb-6 text-senior-xl leading-tight">
+            <h2 id="vw-1" className="font-serif font-semibold text-navy mb-6 text-[1.4rem] sm:text-senior-xl leading-tight hyphens-auto [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
               1. Gebruik van de website en gratis hulpmiddelen
             </h2>
             <div className="space-y-6 text-navy/85 text-senior-sm leading-relaxed">
@@ -91,7 +91,7 @@ export default function VoorwaardenPage() {
 
           {/* 2 */}
           <section aria-labelledby="vw-2">
-            <h2 id="vw-2" className="font-serif font-semibold text-navy mb-6 text-senior-xl leading-tight">
+            <h2 id="vw-2" className="font-serif font-semibold text-navy mb-6 text-[1.4rem] sm:text-senior-xl leading-tight hyphens-auto [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
               2. Mijn Bibliotheek — app en webversie
             </h2>
             <div className="space-y-6 text-navy/85 text-senior-sm leading-relaxed">
@@ -147,7 +147,7 @@ export default function VoorwaardenPage() {
 
           {/* 3 */}
           <section aria-labelledby="vw-3">
-            <h2 id="vw-3" className="font-serif font-semibold text-navy mb-6 text-senior-xl leading-tight">
+            <h2 id="vw-3" className="font-serif font-semibold text-navy mb-6 text-[1.4rem] sm:text-senior-xl leading-tight hyphens-auto [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
               3. Digitale lesmaterialen en downloads
             </h2>
             <div className="space-y-6 text-navy/85 text-senior-sm leading-relaxed">
@@ -186,7 +186,7 @@ export default function VoorwaardenPage() {
                 </p>
                 <ul className="list-disc list-inside ml-1 space-y-1">
                   <li>
-                    <strong>Computer &amp; laptop – Basis</strong> = het themapakket van vier
+                    <strong>Computer &amp; laptop – basis</strong> = het themapakket van vier
                     lessen dat eerder Pakket B: Computer &amp; laptop — basis heette (lessen B1–B4)
                   </li>
                   <li>
@@ -244,7 +244,7 @@ export default function VoorwaardenPage() {
 
           {/* 4 */}
           <section aria-labelledby="vw-4">
-            <h2 id="vw-4" className="font-serif font-semibold text-navy mb-6 text-senior-xl leading-tight">
+            <h2 id="vw-4" className="font-serif font-semibold text-navy mb-6 text-[1.4rem] sm:text-senior-xl leading-tight hyphens-auto [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
               4. Organisatielicenties en toegestaan gebruik
             </h2>
             <div className="space-y-6 text-navy/85 text-senior-sm leading-relaxed">
@@ -332,7 +332,7 @@ export default function VoorwaardenPage() {
 
           {/* 5 */}
           <section aria-labelledby="vw-5">
-            <h2 id="vw-5" className="font-serif font-semibold text-navy mb-6 text-senior-xl leading-tight">
+            <h2 id="vw-5" className="font-serif font-semibold text-navy mb-6 text-[1.4rem] sm:text-senior-xl leading-tight hyphens-auto [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
               5. Betaling, levering en downloadondersteuning
             </h2>
             <div className="space-y-6 text-navy/85 text-senior-sm leading-relaxed">
@@ -383,7 +383,7 @@ export default function VoorwaardenPage() {
 
           {/* 6 */}
           <section aria-labelledby="vw-6">
-            <h2 id="vw-6" className="font-serif font-semibold text-navy mb-6 text-senior-xl leading-tight">
+            <h2 id="vw-6" className="font-serif font-semibold text-navy mb-6 text-[1.4rem] sm:text-senior-xl leading-tight hyphens-auto [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
               6. Herroepingsrecht en wettelijke consumentenrechten
             </h2>
             <div className="space-y-6 text-navy/85 text-senior-sm leading-relaxed">
@@ -443,7 +443,7 @@ export default function VoorwaardenPage() {
 
           {/* 7 */}
           <section aria-labelledby="vw-7">
-            <h2 id="vw-7" className="font-serif font-semibold text-navy mb-6 text-senior-xl leading-tight">
+            <h2 id="vw-7" className="font-serif font-semibold text-navy mb-6 text-[1.4rem] sm:text-senior-xl leading-tight hyphens-auto [overflow-wrap:anywhere] sm:[overflow-wrap:normal]">
               7. Contactgegevens en klachten
             </h2>
             <div className="space-y-4 text-navy/85 text-senior-sm leading-relaxed">

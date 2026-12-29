@@ -155,7 +155,7 @@ export default async function LesmateriaalPakketPage({ params, searchParams }: P
             </p>
             {pakket.slug === 'pakket-b' ? (
               <p className="text-navy/70 text-senior-sm leading-relaxed mt-2 mb-0 max-w-xl">
-                Vierlessenpakket. In de PDF&apos;s heten de lessen B1–B4. Zoekt u de uitgebreide
+                Vierlessenpakket. In de PDF&apos;s heten de lessen B1–B4. Zoekt u de complete
                 cursus van acht lessen? Kijk dan bij{' '}
                 <Link href={PAKKET_B_PATH} className="font-semibold text-gold underline underline-offset-2">
                   {NAAM_ZELFREDZAAMHEID}

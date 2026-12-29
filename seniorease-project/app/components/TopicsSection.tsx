@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Calculator, CalendarHeart, KeyRound, ListChecks } from 'lucide-react';
 import TopicCard from './TopicCard';
 import SeniorButton from './SeniorButton';
 import {
@@ -44,26 +45,22 @@ const TOOLS = [
   {
     title: 'Rekenmachine',
     href: '/rekenmachine',
-    illustrationUrl: '/images/tools/rekenmachine.png',
-    illustrationBg: '#F3EDE4',
+    Icon: Calculator,
   },
   {
     title: 'Verjaardagskalender',
     href: '/kalender',
-    illustrationUrl: '/images/tools/kalender.png',
-    illustrationBg: '#F5EBE4',
+    Icon: CalendarHeart,
   },
   {
     title: 'Veilige wachtwoorden',
     href: '/uitleg/wachtwoorden',
-    illustrationUrl: '/images/tools/wachtwoord.png',
-    illustrationBg: '#F5F0E0',
+    Icon: KeyRound,
   },
   {
     title: 'Afvinklijstjes',
     href: '/afvinken',
-    illustrationUrl: '/images/tools/notities.png',
-    illustrationBg: '#EEF3E6',
+    Icon: ListChecks,
   },
 ] as const;
 
@@ -113,8 +110,8 @@ export default function TopicsSection() {
               key={t.href}
               title={t.title}
               href={t.href}
-              illustrationUrl={t.illustrationUrl}
-              illustrationBg={t.illustrationBg}
+              Icon={t.Icon}
+              iconGold
             />
           ))}
         </Panel>

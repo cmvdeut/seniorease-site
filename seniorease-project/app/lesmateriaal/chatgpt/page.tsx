@@ -25,7 +25,7 @@ export const metadata = buildPageMetadata({
   path: '/lesmateriaal/chatgpt',
   title: 'Praktisch werken met ChatGPT — lesmateriaal',
   description:
-    'Praktisch werken met ChatGPT — compleet lespakket: 8 lessen van 90 minuten, 12 uur materiaal, 55 PDF’s. €199 inclusief btw, eenmalig, één locatie.',
+    'Praktisch werken met ChatGPT — compleet lespakket: 8 lessen van 90 minuten, 12 uur materiaal, 55 PDF’s. € 199 inclusief btw, eenmalig, één locatie.',
   keywords: [
     'ChatGPT lesmateriaal',
     'ChatGPT senioren',

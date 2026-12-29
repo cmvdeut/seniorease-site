@@ -30,7 +30,7 @@ export const LESMATERIAAL_FAQ = [
   },
   {
     question: 'Kan ik één middag doen, of moet het een hele cursus zijn?',
-    answer: `U kiest zelf. Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is handig voor één Doe-Middag. Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen — geschikt voor meerdere Doe-Middagen of een korte cursus. De Complete basisbundel (A–G) (${formatPrijs(ORG_COMPLEET_PRIJS)}) geeft de themapakketten A–G voor uw locatie, inclusief Computer & laptop – Basis.`,
+    answer: `U kiest zelf. Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is handig voor één Doe-Middag. Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen — geschikt voor meerdere Doe-Middagen of een korte cursus. De Complete basisbundel (A–G) (${formatPrijs(ORG_COMPLEET_PRIJS)}) geeft de themapakketten A–G voor uw locatie, inclusief Computer & laptop – basis.`,
   },
   {
     question: 'Kan een vrijwilliger de lessen of Doe-Middag geven?',
@@ -72,7 +72,7 @@ export const LESMATERIAAL_FAQ = [
   {
     question: 'Wat zit er wel en niet in de Complete basisbundel?',
     answer:
-      'De bundel bevat de zeven themapakketten A tot en met G, waaronder het oorspronkelijke vierlessenpakket Computer & laptop – Basis en Internet op telefoon/tablet (G). Niet inbegrepen: AI in het dagelijks leven (themapakket H) en de achtlessencursus Digitale zelfredzaamheid – Computergebruik. Die bestelt u apart. Wie eerder het complete organisatiepakket A–H kocht, houdt die levering inclusief H.',
+      'De bundel bevat de zeven themapakketten A tot en met G, waaronder het oorspronkelijke vierlessenpakket Computer & laptop – basis en Internet op telefoon/tablet (G). Niet inbegrepen: AI in het dagelijks leven (themapakket H) en de achtlessencursus Digitale zelfredzaamheid – Computergebruik. Die bestelt u apart. Wie eerder het complete organisatiepakket A–H kocht, houdt die levering inclusief H.',
   },
   {
     question: 'Is dit een online cursus?',
@@ -119,34 +119,28 @@ export function LesmateriaalFaq() {
         Goed om te weten.
       </h2>
 
-      <ol className="space-y-0 divide-y divide-navy/10 border-t border-navy/10 list-none p-0 m-0 max-w-3xl">
-        {LESMATERIAAL_FAQ.map((item, index) => (
-          <li key={item.question} className="py-2">
-            <details className="group">
-              <summary className="cursor-pointer list-none py-3 min-h-[44px]">
-                <h3 className="font-serif text-navy text-senior-base sm:text-[1.3rem] font-semibold leading-snug m-0 flex items-start gap-4">
-                  <span
-                    className="text-gold/70 font-mono text-senior-sm tabular-nums shrink-0 pt-0.5"
-                    aria-hidden
-                  >
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+      <ul className="space-y-3 list-none p-0 m-0 max-w-3xl">
+        {LESMATERIAAL_FAQ.map((item) => (
+          <li key={item.question}>
+            <details className="group rounded-xl bg-paper border border-navy/10 px-5 py-4">
+              <summary className="cursor-pointer list-none min-h-[44px] flex items-center [&::-webkit-details-marker]:hidden">
+                <h3 className="text-navy text-senior-sm font-semibold leading-snug m-0 flex items-center justify-between gap-3 w-full">
                   <span className="flex-1">{item.question}</span>
                   <span
-                    className="text-gold text-2xl leading-none shrink-0 group-open:rotate-45 transition-transform"
+                    className="text-gold text-xl leading-none shrink-0 group-open:rotate-45 transition-transform"
                     aria-hidden
                   >
                     +
                   </span>
                 </h3>
               </summary>
-              <p className="text-navy/75 text-senior-sm leading-relaxed pl-0 sm:pl-10 pb-3 m-0">
+              <p className="text-navy/80 text-senior-sm leading-relaxed mt-3 mb-1">
                 {item.answer}
               </p>
             </details>
           </li>
         ))}
-      </ol>
+      </ul>
     </section>
   );
 }

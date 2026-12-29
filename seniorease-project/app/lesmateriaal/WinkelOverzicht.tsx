@@ -3,9 +3,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Laptop, Monitor, Search, Smartphone, Tablet } from 'lucide-react';
+import { Laptop, Monitor, Smartphone, Tablet } from 'lucide-react';
+
+/** Compacte optieknop: op mobiel drie naast elkaar (tekst mag over twee regels), vanaf tablet op één regel. */
+const OPTIE_KNOP =
+  'inline-flex items-center justify-center text-center min-h-[52px] px-2 sm:px-5 py-2 text-[0.95rem] sm:text-senior-sm leading-tight font-semibold sm:whitespace-nowrap bg-paper rounded-2xl sm:rounded-full border-2';
 import { formatPrijs } from '@/app/lesmateriaal/lesmateriaal-data';
-import { NAAM_ZELFREDZAAMHEID } from '@/app/lesmateriaal/winkel-namen';
+import {
+  ARABISCH_SCHRIJFWIJZE,
+  NAAM_ZELFREDZAAMHEID,
+  taalLabelVoorTalen,
+} from '@/app/lesmateriaal/winkel-namen';
 import { TaalLabel } from '@/app/lesmateriaal/TaalMarkering';
 import { WINKEL_QUERY_KEY } from '@/app/lesmateriaal/WinkelTerugLink';
 import {
@@ -70,8 +78,8 @@ export function WinkelOverzicht({
   const kind = (firstParam(searchParams.get('soort')) as WinkelKind | '') || (bestelLos ? 'los' : '');
   const language = firstParam(searchParams.get('taal')) as WinkelLanguage | '';
   const zoek = firstParam(searchParams.get('zoek'));
-  const [zoekVeld, setZoekVeld] = useState(zoek);
-  const zoekActief = zoekVeld.trim();
+  /** Geen zoekveld meer in het overzicht; een oude link met ?zoek= filtert nog wel. */
+  const zoekActief = zoek.trim();
   const toonLos = searchParams.get('los') === '1' || kind === 'los' || Boolean(zoekActief);
   const helpOpen = searchParams.get('hulp') === '1';
   const filtersOpen = searchParams.get('filters') === '1';
@@ -113,90 +121,48 @@ export function WinkelOverzicht({
   const hasActiveChoice = Boolean(device || topic || kind || language || zoekActief);
 
   useEffect(() => {
-    setZoekVeld(zoek);
-  }, [zoek]);
-
-  function voerZoekUit() {
-    const waarde = zoekVeld.trim();
-    updateQuery({ zoek: waarde || null, hulp: null, los: waarde ? '1' : searchParams.get('los') });
-  }
-
-  useEffect(() => {
     sessionStorage.setItem(WINKEL_QUERY_KEY, searchParams.toString());
   }, [searchParams]);
 
   return (
     <section aria-labelledby="winkel-heading" className="mb-14 md:mb-16">
-      <h2 id="winkel-heading" className="font-serif text-navy text-[1.5rem] sm:text-[1.75rem] font-semibold mb-3">
+      <h2 id="winkel-heading" className="font-serif text-navy text-[1.4rem] sm:text-[1.75rem] font-semibold mb-3 sm:mb-2">
         Het aanbod
       </h2>
-      <p className="text-navy/75 text-senior-base leading-relaxed max-w-2xl mb-6">
-        Kies hieronder een product. Zoeken of filteren is optioneel.
+      <p className="hidden sm:block text-navy/75 text-senior-base leading-relaxed max-w-2xl mb-5">
+        Kies hieronder een product, of laat u helpen kiezen.
       </p>
 
-      <label htmlFor="winkel-zoek" className="block text-navy text-senior-sm font-semibold mb-2">
-        Zoeken in het lesmateriaal
-      </label>
-      <div className="flex flex-col sm:flex-row gap-3 mb-4">
-        <div className="relative flex-1">
-          <Search
-            className="absolute left-4 top-1/2 -translate-y-1/2 text-gold pointer-events-none"
-            size={22}
-            strokeWidth={2}
-            aria-hidden
-          />
-          <input
-            id="winkel-zoek"
-            type="search"
-            value={zoekVeld}
-            onChange={(event) => setZoekVeld(event.target.value)}
-            placeholder="Bijvoorbeeld WhatsApp, ChatGPT of een losse les"
-            className="w-full min-h-[52px] pl-12 pr-4 py-3 rounded-xl border-2 border-navy/15 bg-paper text-navy text-senior-sm placeholder:text-navy/45 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25"
-            onKeyDown={(event) => {
-              if (event.key !== 'Enter') return;
-              event.preventDefault();
-              voerZoekUit();
-            }}
-            onBlur={() => {
-              if (zoekVeld.trim() === zoek) return;
-              voerZoekUit();
-            }}
-          />
-        </div>
-        <button
-          type="button"
-          onClick={voerZoekUit}
-          className="inline-flex items-center justify-center min-h-[52px] px-5 font-semibold text-white bg-gold rounded-full border-2 border-navy/25"
-        >
-          Zoeken
-        </button>
-      </div>
-
-      <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-5">
+      {/* Drie compacte opties op één rij, ook op mobiel. */}
+      <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3 mb-5">
         <button
           type="button"
           onClick={() => updateQuery({ filters: filtersOpen ? null : '1' })}
-          className="inline-flex items-center justify-center min-h-[48px] px-5 py-3 font-semibold text-navy bg-paper rounded-full border-2 border-navy/20"
+          className={`${OPTIE_KNOP} text-navy border-navy/20`}
           aria-expanded={filtersOpen}
         >
-          {filtersOpen ? 'Filters verbergen' : 'Filteren (optioneel)'}
+          {filtersOpen ? 'Filters sluiten' : 'Filteren'}
         </button>
         <button
           type="button"
           onClick={() => updateQuery({ hulp: helpOpen ? null : '1' })}
-          className="inline-flex items-center justify-center min-h-[48px] px-5 py-3 font-semibold text-gold"
+          className={`${OPTIE_KNOP} text-gold border-gold/60`}
+          aria-expanded={helpOpen}
         >
           Help mij kiezen
         </button>
-        {!toonLos && !kind ? (
-          <button
-            type="button"
-            onClick={() => updateQuery({ los: '1' })}
-            className="inline-flex items-center justify-center min-h-[48px] px-5 py-3 font-semibold text-navy"
-          >
-            Toon de losse lessen
-          </button>
-        ) : null}
+        <button
+          type="button"
+          onClick={() =>
+            toonLos
+              ? updateQuery({ los: null, soort: kind === 'los' ? null : kind || null })
+              : updateQuery({ los: '1' })
+          }
+          className={`${OPTIE_KNOP} text-navy border-navy/20`}
+          aria-pressed={toonLos}
+        >
+          {toonLos ? 'Zonder losse lessen' : 'Bekijk losse lessen'}
+        </button>
       </div>
 
       {filtersOpen ? (
@@ -587,11 +553,9 @@ function ProductList({
   );
 }
 
-function kaartKnopLabel(kind: WinkelKind): string {
-  if (kind === 'thema') return 'Bekijk pakket';
-  if (kind === 'cursus') return 'Bekijk cursus';
-  if (kind === 'bundel') return 'Bekijk bundel';
-  return 'Bekijk les';
+/** Eén vaste knoptekst op alle productkaarten. */
+function kaartKnopLabel(_kind: WinkelKind): string {
+  return 'Bekijk lesmateriaal';
 }
 
 function lessenLabel(product: WinkelProduct): string {
@@ -609,11 +573,14 @@ function ProductCard({ product }: { product: WinkelProduct }) {
       ? 'Nog niet te bestellen'
       : `${formatPrijs(product.priceEur)} inclusief btw`;
   const knop = kaartKnopLabel(product.kind);
+  /** De cursus heeft drie kaarten met dezelfde naam: de taaluitvoering staat dan in de titel zelf. */
+  const variantTaal =
+    product.name === NAAM_ZELFREDZAAMHEID ? taalLabelVoorTalen(product.languages) : null;
 
   return (
     <Link
       href={product.href}
-      aria-label={`${knop}: ${product.name}`}
+      aria-label={`${knop}: ${product.name}${variantTaal ? ` – ${variantTaal.tekst}` : ''}`}
       className={`h-full flex flex-col rounded-xl p-4 no-underline focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
         tweetalig
           ? 'border-2 border-gold bg-gold/[0.07]'
@@ -633,6 +600,21 @@ function ProductCard({ product }: { product: WinkelProduct }) {
           </p>
           <h3 className="font-serif text-navy font-semibold leading-snug text-[1.15rem] m-0">
             {product.name}
+            {variantTaal ? (
+              <span className="block font-sans text-gold text-senior-sm font-semibold leading-snug mt-1">
+                {variantTaal.tekst}
+                {variantTaal.toonArabisch ? (
+                  <span
+                    lang="ar"
+                    dir="rtl"
+                    className="inline-block ml-2"
+                    style={{ fontFamily: '"Segoe UI", "Noto Naskh Arabic", "Arial", sans-serif' }}
+                  >
+                    {ARABISCH_SCHRIJFWIJZE}
+                  </span>
+                ) : null}
+              </span>
+            ) : null}
           </h3>
         </div>
       </div>
@@ -640,9 +622,11 @@ function ProductCard({ product }: { product: WinkelProduct }) {
         {product.shopSummary}
       </p>
       <p className="text-navy/80 text-senior-sm m-0 mb-2">{lessenLabel(product)}</p>
-      <p className="mb-2">
-        <TaalLabel talen={product.languages} />
-      </p>
+      {variantTaal ? null : (
+        <p className="mb-2">
+          <TaalLabel talen={product.languages} />
+        </p>
+      )}
       <p className="text-navy font-semibold text-senior-sm m-0 mb-3">{prijsLabel}</p>
       <span className="mt-auto inline-flex items-center justify-center min-h-[48px] px-5 font-semibold text-white bg-gold rounded-full border-2 border-navy/25 self-start">
         {knop}

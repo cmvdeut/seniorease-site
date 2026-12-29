@@ -20,7 +20,7 @@ import SeniorButton from './SeniorButton';
 const NAV_LINKS: { href: string; label: string; Icon: LucideIcon; accent?: 'lesmateriaal' }[] = [
   { href: '/digitale-hulp', label: 'Digitale hulp', Icon: Smartphone },
   { href: '/uitleg', label: 'Uitleg', Icon: BookOpen },
-  { href: '/lesmateriaal', label: 'Lesmateriaal', Icon: ClipboardList, accent: 'lesmateriaal' },
+  { href: '/lesmateriaal', label: 'Lesmateriaal', Icon: ClipboardList },
   { href: '/tools', label: 'Tools', Icon: Wrench },
   { href: '/over-ons', label: 'Over mij', Icon: User },
 ];

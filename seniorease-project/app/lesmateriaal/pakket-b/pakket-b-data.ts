@@ -136,21 +136,21 @@ export function getPakketBFaq(
     question: 'Kan ik de cursus nu al bestellen?',
     answer: orderable
       ? (arOrderable && combinatieOrderable
-          ? 'Ja, alle drie de uitvoeringen: Nederlands €199, Arabisch + Nederlands €299 en beide samen €399, eenmalig inclusief btw voor één locatie. '
-          : 'Ja. De Nederlandse uitvoering kost eenmalig €199 inclusief btw voor één locatie. ') +
+          ? 'Ja, alle drie de uitvoeringen: Nederlands € 199, Arabisch + Nederlands € 299 en beide samen € 399, eenmalig inclusief btw voor één locatie. '
+          : 'Ja. De Nederlandse uitvoering kost eenmalig € 199 inclusief btw voor één locatie. ') +
         'U vult uw e-mailadres in, geeft aan of u als organisatie of als consument koopt, en bevestigt de toestemming voor directe digitale levering. Daarna betaalt u via Stripe. Na geslaagde betaling ontvangt u een bevestigingsmail. De download start u zelf via die mail of op de bedanktpagina. Pak het ZIP-bestand uit en open eerst Start hier. Voor meer dan één locatie vraagt u een offerte aan.'
       : 'Lesmateriaal in het Nederlands is binnenkort te bestellen. U kunt het gratis inkijkexemplaar alvast bekijken. Voor meer dan één locatie kunt u nu al een offerte aanvragen.',
   },
   {
     question: 'Is de tweetalige uitvoering (Arabisch + Nederlands) te bestellen?',
     answer: arOrderable
-      ? 'Ja. De tweetalige uitvoering kost eenmalig €299 inclusief btw voor één locatie. Op elke pagina staat groot Arabisch met daaronder Nederlands, met dezelfde afbeeldingen en stapnummers. Beide taaluitvoeringen samen kosten €399 inclusief btw.'
+      ? 'Ja. De tweetalige uitvoering kost eenmalig € 299 inclusief btw voor één locatie. Op elke pagina staat groot Arabisch met daaronder Nederlands, met dezelfde afbeeldingen en stapnummers. Beide taaluitvoeringen samen kosten € 399 inclusief btw.'
       : 'De tweetalige uitvoering is nu niet te bestellen. Op elke pagina staat groot Arabisch met daaronder Nederlands, met dezelfde afbeeldingen en stapnummers.',
   },
   {
     question: 'Kan ik beide taaluitvoeringen samen bestellen?',
     answer: combinatieOrderable
-      ? 'Ja. U ontvangt dan twee complete uitvoeringen van alle acht lessen: de Nederlandse en de Arabisch-Nederlandse, elk als eigen ZIP. Samen eenmalig €399 inclusief btw voor één locatie.'
+      ? 'Ja. U ontvangt dan twee complete uitvoeringen van alle acht lessen: de Nederlandse en de Arabisch-Nederlandse, elk als eigen ZIP. Samen eenmalig € 399 inclusief btw voor één locatie.'
       : 'Beide taaluitvoeringen samen zijn nu niet te bestellen.',
   },
 ] as const;
@@ -163,9 +163,9 @@ const PAKKET_B_FAQ_BASE = [
       'Digitale zelfredzaamheid – Computergebruik is een cursus van acht begeleide lessen van 90 minuten, verkrijgbaar in het Nederlands en in Arabisch + Nederlands. Samen is dat twaalf uur lesprogramma. Elke les heeft 75 minuten kernles en 15 minuten reserve. Deelnemers oefenen op een laptop met Windows 11 in het Nederlands.',
   },
   {
-    question: 'Wat is het verschil met Computer & laptop – Basis?',
+    question: 'Wat is het verschil met Computer & laptop – basis?',
     answer:
-      'Computer & laptop – Basis is het bestaande themapakket van vier lessen, voor €19,95 en eigen gebruik of één lesgroep. Het zit ook in de Complete basisbundel. Digitale zelfredzaamheid – Computergebruik is de nieuwe cursus van acht lessen, met draaiboeken, beamer, deelnemersmateriaal, oefenbestanden, Start hier en Mijn Ik-kan-kaart. Die cursus heeft een eigen organisatielicentie voor één locatie en zit niet in de bundel.',
+      'Computer & laptop – basis is het bestaande themapakket van vier lessen, voor € 19,95 en eigen gebruik of één lesgroep. Het zit ook in de Complete basisbundel. Digitale zelfredzaamheid – Computergebruik is de nieuwe cursus van acht lessen, met draaiboeken, beamer, deelnemersmateriaal, oefenbestanden, Start hier en Mijn Ik-kan-kaart. Die cursus heeft een eigen organisatielicentie voor één locatie en zit niet in de bundel.',
   },
   {
     question: 'Voor wie is deze cursus bedoeld?',
@@ -175,7 +175,7 @@ const PAKKET_B_FAQ_BASE = [
   {
     question: 'Wat kost de cursus?',
     answer:
-      'De Nederlandse uitvoering kost eenmalig €199, de tweetalige uitvoering (Arabisch + Nederlands) €299 en beide uitvoeringen samen €399, inclusief btw. De licentie geldt voor één locatie, met onbeperkt hergebruik op die locatie en afdrukrechten voor de eigen deelnemers. Er is geen abonnement en geen bedrag per deelnemer. Voor meerdere locaties vraagt u een offerte aan.',
+      'De Nederlandse uitvoering kost eenmalig € 199, de tweetalige uitvoering (Arabisch + Nederlands) € 299 en beide uitvoeringen samen € 399, inclusief btw. De licentie geldt voor één locatie, met onbeperkt hergebruik op die locatie en afdrukrechten voor de eigen deelnemers. Er is geen abonnement en geen bedrag per deelnemer. Voor meerdere locaties vraagt u een offerte aan.',
   },
   {
     question: 'Kan ik het materiaal eerst bekijken?',

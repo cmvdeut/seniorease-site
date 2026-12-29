@@ -158,7 +158,7 @@ export const CHATGPT_FAQ = [
   {
     question: 'Wat kost het lespakket?',
     answer:
-      '€ 199,00 inclusief btw, eenmalig. Er is één compleet lespakket. Geen losse lessen en geen apart organisatiepakket.',
+      '€ 199 inclusief btw, eenmalig. Er is één compleet lespakket. Geen losse lessen en geen apart organisatiepakket.',
   },
   {
     question: 'Mag ik het op meerdere locaties gebruiken?',
@@ -166,9 +166,9 @@ export const CHATGPT_FAQ = [
       'Nee. De licentie geldt voor één locatie of vestiging, met onbeperkt hergebruik voor meerdere lesgroepen op die locatie. Een andere locatie valt niet onder dezelfde licentie.',
   },
   {
-    question: 'Is Pakket H nodig voordat we hiermee beginnen?',
+    question: 'Is het themapakket ‘AI in het dagelijks leven’ nodig voordat we hiermee beginnen?',
     answer:
-      'Nee. Pakket H of andere eerdere AI-lessen zijn geen vereiste voorkennis.',
+      'Nee. Het themapakket ‘AI in het dagelijks leven’ of andere eerdere AI-lessen zijn geen vereiste voorkennis.',
   },
   {
     question: 'Mag ik het materiaal doorsturen naar een andere vestiging?',

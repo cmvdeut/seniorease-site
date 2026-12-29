@@ -103,18 +103,11 @@ export default async function LesmateriaalPage({ searchParams }: HubProps) {
       <JsonLd data={collectionSchema} />
 
       <section className="bg-cream">
-        <div className="max-w-senior mx-auto px-5 sm:px-6 pt-8 md:pt-12 pb-10 md:pb-12">
-          <Link
-            href="/"
-            className="text-gold hover:text-gold-light font-semibold mb-8 inline-flex text-senior-sm min-h-[44px] items-center"
-          >
-            ← Terug naar home
-          </Link>
-
+        <div className="max-w-senior mx-auto px-5 sm:px-6 pt-6 md:pt-12 pb-10 md:pb-12">
           <h1 className="font-serif text-navy text-[1.85rem] sm:text-[2.35rem] font-semibold leading-tight mb-3 max-w-3xl">
             Lesmateriaal voor digitale vaardigheden
           </h1>
-          <p className="text-navy/80 text-senior-base leading-relaxed max-w-2xl mb-8">
+          <p className="text-navy/80 text-senior-base leading-relaxed max-w-2xl mb-5 sm:mb-7">
             Kant-en-klaar lesmateriaal voor bibliotheken, buurthuizen, inloophuizen en andere
             organisaties. Uw eigen begeleiders en vrijwilligers geven de lessen.
           </p>

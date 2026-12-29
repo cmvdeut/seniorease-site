@@ -21,7 +21,7 @@ function YoutubeIcon() {
 const navCol = [
   { href: '/digitale-hulp', label: 'Digitale hulp' },
   { href: '/uitleg', label: 'Uitleg' },
-  { href: '/lesmateriaal', label: 'Lesmateriaal', accent: 'lesmateriaal' as const },
+  { href: '/lesmateriaal', label: 'Lesmateriaal' },
   { href: '/tools', label: 'Tools' },
   { href: '/over-ons', label: 'Over mij' },
 ];
@@ -62,7 +62,7 @@ export default function Footer() {
               SeniorEase maakt technologie begrijpelijk — vertrouwd en in uw eigen tempo. Voor senioren
               en iedereen die digitaal zelfstandiger wil worden.
             </p>
-            <p className="mt-6 text-white/45 text-senior-xs leading-relaxed">
+            <p className="mt-6 text-white/75 text-senior-xs leading-relaxed">
               © 2026 SeniorEase
               <br />
               {companyFooterLine()}
@@ -70,17 +70,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-serif text-senior-sm font-semibold text-gold mb-4">Navigatie</h2>
+            <h2 className="font-serif text-senior-sm font-semibold text-slate mb-4">Navigatie</h2>
             <ul className="space-y-3">
               {navCol.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={
-                      item.accent === 'lesmateriaal'
-                        ? 'text-senior-xs italic text-gold hover:text-gold-light transition-colors'
-                        : 'text-senior-xs text-gold/90 hover:text-gold-light transition-colors'
-                    }
+                    className="text-senior-xs text-white/90 underline-offset-4 hover:text-white hover:underline transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -90,13 +86,13 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="font-serif text-senior-sm font-semibold text-gold mb-4">Contact</h2>
+            <h2 className="font-serif text-senior-sm font-semibold text-slate mb-4">Contact</h2>
             <ul className="space-y-3">
               {contactCol.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-senior-xs text-gold/90 hover:text-gold-light transition-colors"
+                    className="text-senior-xs text-white/90 underline-offset-4 hover:text-white hover:underline transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -106,7 +102,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:justify-self-end">
-            <h2 className="font-serif text-senior-sm font-semibold text-gold mb-4 lg:text-right">
+            <h2 className="font-serif text-senior-sm font-semibold text-slate mb-4 lg:text-right">
               Volg ons
             </h2>
             <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -116,7 +112,7 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 rounded-full bg-gold/20 hover:bg-gold text-gold hover:text-navy flex items-center justify-center transition-colors"
+                  className="w-12 h-12 rounded-full bg-white/15 hover:bg-white text-white hover:text-navy flex items-center justify-center transition-colors"
                   aria-label={label}
                 >
                   <Icon />

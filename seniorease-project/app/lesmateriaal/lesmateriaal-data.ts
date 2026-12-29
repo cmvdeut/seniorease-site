@@ -201,7 +201,7 @@ export const LESMATERIAAL_PAKKETTEN: LesmateriaalPakket[] = [
     status: 'klaar',
     Icon: Globe,
     description:
-      'Internetvaardigheden op de pc: zoeken, websites en tabbladen, downloaden vanaf internet, formulieren. Computer & laptop – Basis = de computer bedienen; dit pakket = internet gebruiken.',
+      'Internetvaardigheden op de pc: zoeken, websites en tabbladen, downloaden vanaf internet, formulieren. Computer & laptop – basis = de computer bedienen; dit pakket = internet gebruiken.',
     lessons: [
       { code: 'Fc1', title: 'Zoeken op internet' },
       { code: 'Fc2', title: 'Websites en tabbladen gebruiken' },
@@ -328,9 +328,13 @@ export function getPakketBySlug(slug: string): LesmateriaalPakket | undefined {
   return listRoutablePakketten().find((p) => p.slug === slug);
 }
 
+/** Weergaveprijs: hele euro’s zonder ,00 (€ 199), anders met centen (€ 19,95). Alleen voor de website. */
 export function formatPrijs(amount: number): string {
+  const heel = Number.isInteger(amount);
   return new Intl.NumberFormat('nl-NL', {
     style: 'currency',
     currency: 'EUR',
+    minimumFractionDigits: heel ? 0 : 2,
+    maximumFractionDigits: heel ? 0 : 2,
   }).format(amount);
 }

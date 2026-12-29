@@ -28,7 +28,9 @@ import {
   NAAM_BASISBUNDEL,
   NAAM_COMPUTER_BASIS,
   NAAM_ZELFREDZAAMHEID,
+  TAAL_LABEL,
 } from '@/app/lesmateriaal/winkel-namen';
+import { formatPrijs } from '@/app/lesmateriaal/lesmateriaal-data';
 import {
   PAKKET_B_BASIS_PATH,
   getPakketBFaq,
@@ -46,7 +48,7 @@ export const metadata = buildPageMetadata({
   path: PAKKET_B_PATH,
   title: 'Digitale zelfredzaamheid – Computergebruik · cursus van acht lessen, Nederlands of Arabisch + Nederlands',
   description:
-    'Van eerste muisklik naar zelfstandig computergebruik. Complete cursus van acht lessen voor bibliotheken, buurthuizen, inloophuizen en andere organisaties. Nederlands €199, tweetalig Arabisch + Nederlands €299, beide €399. Incl. btw, één locatie. Gratis inkijkexemplaar.',
+    'Van eerste muisklik naar zelfstandig computergebruik. Complete cursus van acht lessen voor bibliotheken, buurthuizen, inloophuizen en andere organisaties. Nederlands € 199, tweetalig Arabisch + Nederlands € 299, beide € 399. Incl. btw, één locatie. Gratis inkijkexemplaar.',
   keywords: [
     'digitale zelfredzaamheid',
     'computerles senioren',
@@ -145,11 +147,6 @@ export default async function PakketBPage({ searchParams }: Props) {
               <h1 className="font-serif text-navy text-[1.75rem] sm:text-[2.35rem] font-semibold leading-tight mb-3">
                 {NAAM_ZELFREDZAAMHEID}
               </h1>
-              <div className="flex flex-wrap gap-2 mb-4">
-                <TaalLabel talen={['nl']} />
-                <TaalLabel talen={['ar-nl']} />
-                <TaalLabel talen={['nl', 'ar-nl']} />
-              </div>
               <p className="text-navy/80 text-senior-base font-semibold leading-relaxed mb-5">
                 Van eerste muisklik naar zelfstandig computergebruik. Acht lessen van 90 minuten.
               </p>
@@ -165,21 +162,21 @@ export default async function PakketBPage({ searchParams }: Props) {
                     {
                       href: '#bestellen',
                       talen: ['nl'] as const,
-                      prijs: `€${PAKKET_B_PRIJS}`,
+                      prijs: formatPrijs(PAKKET_B_PRIJS),
                       uitleg: 'Alles in het Nederlands.',
                       beschikbaar: orderable,
                     },
                     {
                       href: '#bestellen-ar',
                       talen: ['ar-nl'] as const,
-                      prijs: `€${PAKKET_B_AR_NL_PRIJS}`,
+                      prijs: formatPrijs(PAKKET_B_AR_NL_PRIJS),
                       uitleg: 'Groot Arabisch, daaronder Nederlands.',
                       beschikbaar: arOrderable,
                     },
                     {
                       href: '#combinatie',
                       talen: ['nl', 'ar-nl'] as const,
-                      prijs: `€${PAKKET_B_COMBINATIE_PRIJS}`,
+                      prijs: formatPrijs(PAKKET_B_COMBINATIE_PRIJS),
                       uitleg: 'Twee complete uitvoeringen: beide hierboven.',
                       beschikbaar: combinatieOrderable,
                     },
@@ -423,11 +420,11 @@ export default async function PakketBPage({ searchParams }: Props) {
           </h2>
           <div className="flex flex-wrap items-center gap-3 mb-3">
             <TaalLabel talen={['nl']} />
-            <span className="text-navy text-senior-base font-semibold">€{PAKKET_B_PRIJS}</span>
+            <span className="text-navy text-senior-base font-semibold">{formatPrijs(PAKKET_B_PRIJS)}</span>
             <TaalLabel talen={['ar-nl']} />
-            <span className="text-navy text-senior-base font-semibold">€{PAKKET_B_AR_NL_PRIJS}</span>
+            <span className="text-navy text-senior-base font-semibold">{formatPrijs(PAKKET_B_AR_NL_PRIJS)}</span>
             <TaalLabel talen={['nl', 'ar-nl']} />
-            <span className="text-navy text-senior-base font-semibold">€{PAKKET_B_COMBINATIE_PRIJS}</span>
+            <span className="text-navy text-senior-base font-semibold">{formatPrijs(PAKKET_B_COMBINATIE_PRIJS)}</span>
           </div>
           <p className="text-navy text-senior-base font-semibold mb-4">
             Eenmalig inclusief btw, voor één locatie.
@@ -457,7 +454,7 @@ export default async function PakketBPage({ searchParams }: Props) {
             </p>
             <p className="text-navy/75 text-senior-sm leading-relaxed mb-4">
               {orderable
-                ? 'Eenmalig €199 inclusief btw. Na betaling ontvangt u de ZIP per e-mail. Pak het bestand uit en open eerst Start hier.'
+                ? 'Eenmalig € 199 inclusief btw. Na betaling ontvangt u de ZIP per e-mail. Pak het bestand uit en open eerst Start hier.'
                 : 'Bekijk alvast het gratis inkijkexemplaar om te zien hoe de lessen zijn opgebouwd.'}
             </p>
             <ProductSpecificCheckout
@@ -467,7 +464,7 @@ export default async function PakketBPage({ searchParams }: Props) {
               productLabel={`${NAAM_ZELFREDZAAMHEID} — Nederlands`}
               emailFieldId="pakket-b-nl-email"
               consentFieldId="pakket-b-nl-consent"
-              submitLabel="Bestel de Nederlandse uitvoering — €199"
+              submitLabel="Bestel de Nederlandse uitvoering — € 199"
               unavailableText="Online bestellen is tijdelijk niet beschikbaar. Neem contact op via support@seniorease.nl."
             />
             <p className="text-navy/75 text-senior-sm leading-relaxed mt-4 mb-4">
@@ -484,11 +481,8 @@ export default async function PakketBPage({ searchParams }: Props) {
         <div className="max-w-senior mx-auto px-5 sm:px-6">
           <p className="text-gold font-bold text-senior-sm uppercase tracking-wide mb-2">Tweetalige uitvoering</p>
           <h2 id="pakket-b-arabisch" className="font-serif text-navy text-[1.45rem] sm:text-[1.75rem] font-semibold leading-tight mb-3">
-            Tweetalig: Arabisch + Nederlands
+            {TAAL_LABEL.tweetalig}
           </h2>
-          <p className="mb-4">
-            <TaalLabel talen={['ar-nl']} />
-          </p>
           <p className="text-navy/80 text-senior-base leading-relaxed max-w-3xl mb-4">
             Dezelfde acht lessen, met groot Arabisch en daaronder Nederlands.
           </p>
@@ -498,7 +492,7 @@ export default async function PakketBPage({ searchParams }: Props) {
             nog aan het leren is.
           </p>
           <p className="text-navy text-senior-base font-semibold leading-relaxed max-w-3xl mb-6">
-            Eenmalig €{PAKKET_B_AR_NL_PRIJS} inclusief btw voor één locatie.
+            Eenmalig {formatPrijs(PAKKET_B_AR_NL_PRIJS)} inclusief btw voor één locatie.
           </p>
           <PakketBProductVergelijking />
           <div id="bestellen-ar" className="rounded-xl bg-cream border border-navy/8 px-5 py-5 max-w-2xl scroll-mt-24 mt-8">
@@ -512,7 +506,7 @@ export default async function PakketBPage({ searchParams }: Props) {
             </p>
             <p className="text-navy/75 text-senior-sm leading-relaxed mb-4">
               {arOrderable
-                ? 'Eenmalig €299 inclusief btw. Na betaling ontvangt u de ZIP per e-mail. Pak het bestand uit en open eerst Start hier.'
+                ? 'Eenmalig € 299 inclusief btw. Na betaling ontvangt u de ZIP per e-mail. Pak het bestand uit en open eerst Start hier.'
                 : 'De bestelling opent zodra de prijsconfiguratie voor deze uitvoering beschikbaar is.'}
             </p>
             <ProductSpecificCheckout
@@ -522,7 +516,7 @@ export default async function PakketBPage({ searchParams }: Props) {
               productLabel={`${NAAM_ZELFREDZAAMHEID} — Arabisch + Nederlands`}
               emailFieldId="pakket-b-ar-email"
               consentFieldId="pakket-b-ar-consent"
-              submitLabel="Bestel de tweetalige uitvoering — €299"
+              submitLabel="Bestel de tweetalige uitvoering — € 299"
               unavailableText="Online bestellen is tijdelijk niet beschikbaar. Neem contact op via support@seniorease.nl."
             />
           </div>
@@ -537,7 +531,7 @@ export default async function PakketBPage({ searchParams }: Props) {
             </p>
             <p className="text-navy/75 text-senior-sm leading-relaxed mb-4">
               {combinatieOrderable
-                ? 'U ontvangt twee complete uitvoeringen van alle acht lessen: de Nederlandse en de Arabisch-Nederlandse, elk als eigen ZIP. Eenmalig €399 inclusief btw voor één locatie.'
+                ? 'U ontvangt twee complete uitvoeringen van alle acht lessen: de Nederlandse en de Arabisch-Nederlandse, elk als eigen ZIP. Eenmalig € 399 inclusief btw voor één locatie.'
                 : 'De combinatie opent zodra de prijsconfiguratie beschikbaar is.'}
             </p>
             <ProductSpecificCheckout
@@ -547,7 +541,7 @@ export default async function PakketBPage({ searchParams }: Props) {
               productLabel={`${NAAM_ZELFREDZAAMHEID} — beide taaluitvoeringen`}
               emailFieldId="pakket-b-combinatie-email"
               consentFieldId="pakket-b-combinatie-consent"
-              submitLabel="Bestel beide taaluitvoeringen — €399"
+              submitLabel="Bestel beide taaluitvoeringen — € 399"
               unavailableText="Online bestellen is tijdelijk niet beschikbaar. Neem contact op via support@seniorease.nl."
             />
           </div>
@@ -575,8 +569,8 @@ export default async function PakketBPage({ searchParams }: Props) {
                 {NAAM_COMPUTER_BASIS}
               </h3>
               <p className="text-navy/75 text-senior-sm leading-relaxed mb-4">
-                Vier lessen van 90 minuten. €19,95 voor eigen gebruik of één lesgroep. Losse lessen
-                blijven €6,95. Ook onderdeel van de {NAAM_BASISBUNDEL}.
+                Vier lessen van 90 minuten. € 19,95 voor eigen gebruik of één lesgroep. Losse lessen
+                blijven € 6,95. Ook onderdeel van de {NAAM_BASISBUNDEL}.
               </p>
               <Link
                 href={PAKKET_B_BASIS_PATH}

@@ -65,7 +65,7 @@ const DIGITALE_HULP_FAQ_ITEMS = DIGITALE_HULP_FAQ.map((item) => {
           href="/lesmateriaal"
           className="font-semibold text-gold underline underline-offset-2 hover:text-gold-light"
         >
-          Bekijk het lesmateriaal
+          Bekijk lesmateriaal
         </Link>
       </>
     ),

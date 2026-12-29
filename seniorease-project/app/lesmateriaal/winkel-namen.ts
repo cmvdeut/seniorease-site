@@ -5,7 +5,8 @@
  * levermails en bestandsnamen blijven ongewijzigd in hun eigen modules.
  */
 
-export const NAAM_COMPUTER_BASIS = 'Computer & laptop – Basis';
+export const NAAM_COMPUTER_BASIS = 'Computer & laptop – basis';
+export const NAAM_TELEFOON_BASIS = 'Telefoon & tablet – basis';
 export const NAAM_ZELFREDZAAMHEID = 'Digitale zelfredzaamheid – Computergebruik';
 export const NAAM_BASISBUNDEL = 'Complete basisbundel';
 export const NAAM_AI_DAGELIJKS = 'AI in het dagelijks leven';
@@ -22,7 +23,7 @@ export const TAALUITVOERINGEN = {
   nl: { kort: 'Nederlands', lang: 'Lesmateriaal in het Nederlands' },
   'ar-nl': {
     kort: 'Arabisch + Nederlands',
-    lang: 'Tweetalig: groot Arabisch, daaronder Nederlands',
+    lang: 'Tweetalig – groot Arabisch, daaronder Nederlands',
   },
 } as const;
 
@@ -33,7 +34,7 @@ export const TAALUITVOERING_VOLGORDE: Taaluitvoering[] = ['nl', 'ar-nl'];
 /** Publieke taallabels op kaarten en productpagina’s. De producttitel blijft zonder taal. */
 export const TAAL_LABEL = {
   nl: 'Nederlands',
-  tweetalig: 'Tweetalig: Arabisch + Nederlands',
+  tweetalig: 'Tweetalig – Arabisch + Nederlands',
   beide: 'Beide taaluitvoeringen',
 } as const;
 
@@ -68,7 +69,8 @@ export function taalLabelVoorTalen(talen: readonly Taaluitvoering[]): TaalLabelG
   return {
     soort,
     tekst: TAAL_LABEL[soort],
-    toonArabisch: soort !== 'nl',
+    // Alleen bij de tweetalige uitvoering; bij "Beide" zou Arabisch alleen misleiden.
+    toonArabisch: soort === 'tweetalig',
   };
 }
 
@@ -77,11 +79,15 @@ export function meertaligeMarkerTekst(talen: readonly Taaluitvoering[]): string 
   return taalLabelVoorTalen(talen).tekst;
 }
 
-/** Weergavenaam van een themapakket, zonder dubbele letter. */
+/**
+ * Weergavenaam van een themapakket, zonder dubbele letter.
+ * Op de website steeds een kort streepje (–); de interne titel in lesmateriaal-data blijft ongewijzigd.
+ */
 export function themapakketNaam(pakket: { slug: string; title: string }): string {
+  if (pakket.slug === 'pakket-a') return NAAM_TELEFOON_BASIS;
   if (pakket.slug === 'pakket-b') return NAAM_COMPUTER_BASIS;
   if (pakket.slug === 'pakket-h-ai') return NAAM_AI_DAGELIJKS;
-  return pakket.title;
+  return pakket.title.replace(/ — /g, ' – ');
 }
 
 /** Korte aanduiding boven de naam. Het vierlessenpakket krijgt geen letter, om verwarring met de achtlessencursus te voorkomen. */

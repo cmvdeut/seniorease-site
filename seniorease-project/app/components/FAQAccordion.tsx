@@ -2,7 +2,6 @@
 
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { ChevronDown } from 'lucide-react';
 
 export type FAQItem = {
   question: string;
@@ -26,7 +25,7 @@ const DEFAULT_FAQ: FAQItem[] = [
         in-app-aankoop voor onbeperkt aantal items). Digitaal lesmateriaal voor bibliotheken,
         buurthuizen en andere organisaties is apart en betaald.{' '}
         <Link href="/lesmateriaal" className={linkClass}>
-          Bekijk het lesmateriaal
+          Bekijk lesmateriaal
         </Link>
       </>
     ),
@@ -78,26 +77,23 @@ export default function FAQAccordion({
         <h2 className="font-serif text-center text-navy text-[1.65rem] sm:text-[1.9rem] mb-10 font-semibold">
           {title}
         </h2>
-        <div className="space-y-4">
+        <div className="space-y-3">
           {items.map((item) => (
             <details
               key={item.question}
               name={groupName}
-              className="group rounded-senior overflow-hidden open:shadow-sm"
+              className="group rounded-xl bg-paper border border-navy/10 px-5 py-4"
             >
-              <summary
-                className="flex w-full cursor-pointer list-none items-center justify-between gap-4 min-h-touch px-6 py-4 font-semibold text-senior-sm text-left text-white transition-colors hover:opacity-90 rounded-senior group-open:rounded-t-senior group-open:rounded-b-none [&::-webkit-details-marker]:hidden"
-                style={{ backgroundColor: '#A07654' }}
-              >
+              <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-3 min-h-[44px] font-semibold text-navy text-senior-sm text-left [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
-                <ChevronDown
-                  size={22}
-                  strokeWidth={2.5}
-                  className="shrink-0 transition-transform group-open:rotate-180"
+                <span
+                  className="text-gold text-xl leading-none shrink-0 group-open:rotate-45 transition-transform"
                   aria-hidden
-                />
+                >
+                  +
+                </span>
               </summary>
-              <div className="px-6 py-5 bg-paper text-navy/85 text-senior-sm leading-relaxed rounded-b-senior border border-t-0 border-navy/10">
+              <div className="mt-3 mb-1 text-navy/80 text-senior-sm leading-relaxed">
                 {item.answer}
               </div>
             </details>

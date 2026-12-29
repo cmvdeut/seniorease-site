@@ -114,7 +114,7 @@ export type WinkelAvailability = {
 const KIND_LABEL: Record<WinkelKind, string> = {
   los: 'Losse les',
   thema: 'Themapakket',
-  cursus: 'Uitgebreide cursus',
+  cursus: 'Complete cursus',
   bundel: 'Bundel voor organisaties',
 };
 

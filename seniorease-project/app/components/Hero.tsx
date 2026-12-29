@@ -6,6 +6,9 @@ type HeroProps = {
   subtext?: string;
   ctaLabel?: string;
   ctaHref?: string;
+  /** Tweede, rustige knop. Leeg laten om hem weg te laten. */
+  secondaryLabel?: string;
+  secondaryHref?: string;
   imageSrc?: string;
   imageAlt?: string;
 };
@@ -16,9 +19,11 @@ type HeroProps = {
  */
 export default function Hero({
   headline = 'Vertrouwd raken met technologie in uw eigen tempo.',
-  subtext = 'Stap-voor-stap digitale hulp, gidsen en handige tools. Ontstaan voor senioren, voor iedereen die digitaal zelfstandiger wil worden.',
+  subtext = 'Stap-voor-stap digitale hulp, gidsen en handige tools. Ontstaan voor senioren, en bedoeld voor iedereen die digitaal zelfstandiger wil worden.',
   ctaLabel = 'Begin met leren',
   ctaHref = '/digitale-hulp',
+  secondaryLabel = 'Bekijk lesmateriaal',
+  secondaryHref = '/lesmateriaal',
   imageSrc = '/images/senior-vrouw-laptop.png',
   imageAlt = 'Senior vrouw gebruikt laptop thuis',
 }: HeroProps) {
@@ -59,7 +64,14 @@ export default function Hero({
           <p className="text-navy/85 text-senior-lg mb-8 leading-relaxed max-w-md">
             {subtext}
           </p>
-          <SeniorButton href={ctaHref}>{ctaLabel}</SeniorButton>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+            <SeniorButton href={ctaHref}>{ctaLabel}</SeniorButton>
+            {secondaryLabel && secondaryHref ? (
+              <SeniorButton href={secondaryHref} variant="secondary">
+                {secondaryLabel}
+              </SeniorButton>
+            ) : null}
+          </div>
         </div>
 
         {/* Mobiel: foto onder de tekst */}
