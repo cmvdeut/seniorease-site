@@ -8,6 +8,16 @@ import {
   lessonDisplayCode,
   listRoutablePakketten,
 } from '@/app/lesmateriaal/lesmateriaal-data';
+import {
+  BASISBUNDEL_AG_LABEL,
+  BASISBUNDEL_AG_PRICE_ENV,
+  BASISBUNDEL_AG_PRIJS,
+  BASISBUNDEL_AG_REFERENCE,
+} from '@/lib/lesmateriaal-bundle-slugs';
+import {
+  isPakketBCheckoutBlocked,
+  resolvePakketBFulfillmentCatalog,
+} from '@/lib/pakket-b-zelfredzaamheid';
 
 export type CatalogBuyerType = 'consumer' | 'organization';
 
@@ -25,7 +35,11 @@ export type CheckoutCatalogEntry = {
     | 'chatgpt_een'
     | 'chatgpt_compleet'
     | 'chatgpt_org'
-    | 'chatgpt_lespakket';
+    | 'chatgpt_lespakket'
+    | 'ah_basis_ag'
+    | 'pakket_b_nl'
+    | 'pakket_b_ar_nl'
+    | 'pakket_b_combinatie';
 };
 
 /** Shop + legacy-compat slugs (zelfde bestelpanel op /lesmateriaal/[slug]). */
@@ -59,6 +73,66 @@ export function resolveCheckoutCatalogEntry(
 ): CheckoutCatalogEntry | null {
   const ref = referenceId.trim();
   if (!ref) return null;
+  if (isPakketBCheckoutBlocked(ref)) return null;
+
+  const pakketB = resolvePakketBFulfillmentCatalog(ref);
+  if (pakketB) {
+    return {
+      referenceId: pakketB.referenceId,
+      productLabel: pakketB.productLabel,
+      buyerType: 'organization',
+      amountEur: pakketB.amountEur,
+      priceEnvKey: pakketB.priceEnvKey,
+      kind: pakketB.kind,
+    };
+  }
+
+  if (ref === BASISBUNDEL_AG_REFERENCE) {
+    return {
+      referenceId: ref,
+      productLabel: BASISBUNDEL_AG_LABEL,
+      buyerType: 'organization',
+      amountEur: BASISBUNDEL_AG_PRIJS,
+      priceEnvKey: BASISBUNDEL_AG_PRICE_ENV,
+      kind: 'ah_basis_ag',
+    };
+  }
+
+  return resolveFulfillmentCatalogEntry(ref);
+}
+
+/**
+ * Prijscontrole voor reeds betaalde bestellingen.
+ * Nieuwe verkoop mag dicht staan; levering blijft de productprijs kennen.
+ */
+export function resolveFulfillmentCatalogEntry(
+  referenceId: string,
+): CheckoutCatalogEntry | null {
+  const ref = referenceId.trim();
+  if (!ref) return null;
+
+  const pakketB = resolvePakketBFulfillmentCatalog(ref);
+  if (pakketB) {
+    return {
+      referenceId: pakketB.referenceId,
+      productLabel: pakketB.productLabel,
+      buyerType: 'organization',
+      amountEur: pakketB.amountEur,
+      priceEnvKey: pakketB.priceEnvKey,
+      kind: pakketB.kind,
+    };
+  }
+
+  if (ref === BASISBUNDEL_AG_REFERENCE) {
+    return {
+      referenceId: ref,
+      productLabel: BASISBUNDEL_AG_LABEL,
+      buyerType: 'organization',
+      amountEur: BASISBUNDEL_AG_PRIJS,
+      priceEnvKey: BASISBUNDEL_AG_PRICE_ENV,
+      kind: 'ah_basis_ag',
+    };
+  }
 
   if (ref === 'compleet_org') {
     return {
@@ -169,4 +243,23 @@ export function isSessionsCheckoutReady(): boolean {
   );
   const secret = Boolean(process.env.STRIPE_SECRET_KEY?.trim());
   return neon && secret;
+}
+
+export function isStripeTestSecretConfigured(): boolean {
+  const secret = process.env.STRIPE_SECRET_KEY?.trim() ?? '';
+  return secret.startsWith('sk_test_');
+}
+
+export function isStripeLiveSecretConfigured(): boolean {
+  const secret = process.env.STRIPE_SECRET_KEY?.trim() ?? '';
+  return secret.startsWith('sk_live_');
+}
+
+/** Nieuwe producten zijn bestelbaar zodra Neon, Stripe en de productprijs gezet zijn. */
+export function isProductSpecificTestCheckoutReady(priceEnvKey: string): boolean {
+  return (
+    isSessionsCheckoutReady() &&
+    (isStripeTestSecretConfigured() || isStripeLiveSecretConfigured()) &&
+    isStripePriceConfigured(priceEnvKey)
+  );
 }

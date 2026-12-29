@@ -68,6 +68,14 @@ export async function POST(request: NextRequest) {
   const email = typeof data.email === 'string' ? data.email.trim().toLowerCase() : '';
   const referenceId = typeof data.referenceId === 'string' ? data.referenceId.trim() : '';
   const consented = data.consented === true;
+
+  // Release 1: bestaande winkel blijft. Nieuwe A–G- en cursusverkoop blijft dicht.
+  if (
+    referenceId === 'basis_ag' ||
+    referenceId.toLowerCase().includes('zelfredzaamheid')
+  ) {
+    return NextResponse.json({ ok: false, error: 'Onbekend product' }, { status: 400 });
+  }
   const clientVersion =
     typeof data.consentVersion === 'string' ? data.consentVersion.trim() : '';
 

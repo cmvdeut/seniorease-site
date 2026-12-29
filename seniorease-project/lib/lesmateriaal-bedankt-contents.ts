@@ -6,6 +6,10 @@
 export type BedanktContentsKind =
   | 'chatgpt'
   | 'compleet'
+  | 'basis_ag'
+  | 'pakket_b_nl'
+  | 'pakket_b_ar_nl'
+  | 'pakket_b_combinatie'
   | 'los'
   | 'pakket'
   | 'unknown';
@@ -20,6 +24,10 @@ export type BedanktContentsInput = {
 const KNOWN_KINDS = new Set<BedanktContentsKind>([
   'chatgpt',
   'compleet',
+  'basis_ag',
+  'pakket_b_nl',
+  'pakket_b_ar_nl',
+  'pakket_b_combinatie',
   'los',
   'pakket',
 ]);
@@ -61,6 +69,30 @@ export function bedanktContentsBullets(
         'Alle themapakketten A–H (draaiboeken + oefentaken)',
         'Begeleidersgids en printrechten voor uw organisatie',
         'Beamer-PDF waar beschikbaar',
+      ];
+    case 'basis_ag':
+      return [
+        'Themapakketten A–G, inclusief Computer & laptop — basis',
+        'Locatielicentie en printrechten voor uw organisatie',
+        'De nieuwe achtlessencursus Digitale zelfredzaamheid zit niet in deze bundel',
+      ];
+    case 'pakket_b_nl':
+      return [
+        'De Nederlandse cursus Digitale zelfredzaamheid (ZIP, NL-P1.0)',
+        'Acht lessen: Start hier, draaiboeken, beamer en deelnemersmateriaal',
+        'Open na het uitpakken eerst Start hier',
+      ];
+    case 'pakket_b_ar_nl':
+      return [
+        'De Arabisch-Nederlandse cursus Digitale zelfredzaamheid (ZIP, AR-NL-P1.0)',
+        'Acht lessen: Start hier, draaiboeken, beamer en deelnemersmateriaal',
+        'Open na het uitpakken eerst Start hier',
+      ];
+    case 'pakket_b_combinatie':
+      return [
+        'Beide taaluitvoeringen van Digitale zelfredzaamheid (ZIP NL-P1.0 en ZIP AR-NL-P1.0)',
+        'Acht lessen in het Nederlands en dezelfde acht lessen tweetalig',
+        'Open na het uitpakken in elke map eerst Start hier',
       ];
     case 'los': {
       const label = options?.lessonLabel?.trim();

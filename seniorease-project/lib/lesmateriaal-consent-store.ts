@@ -1,8 +1,8 @@
 import { randomUUID, createHash } from 'crypto';
 import { getNeonSql } from '@/lib/db/neon';
 import {
-  DIGITAL_CONSENT_CHECKBOX_LABEL,
   DIGITAL_CONSENT_VERSION,
+  consentTextForBuyerType,
 } from '@/lib/digital-delivery-consent-text';
 import type { CatalogBuyerType } from '@/lib/lesmateriaal-checkout-catalog';
 
@@ -165,7 +165,7 @@ export async function insertConsentRecord(params: {
   checkoutSource?: ConsentCheckoutSource | null;
 }): Promise<ConsentRow> {
   const consentId = randomUUID();
-  const consentText = DIGITAL_CONSENT_CHECKBOX_LABEL;
+  const consentText = consentTextForBuyerType(params.buyerType);
   const consentVersion = DIGITAL_CONSENT_VERSION;
   const consentTextHash = hashConsentText(consentText, consentVersion);
   const email = params.email.trim().toLowerCase();
@@ -379,7 +379,8 @@ async function claimNonTerminalFulfillmentRow(params: {
   consentId: string | null;
   consentVerified: boolean;
   existing: FulfillmentRow;
-}): Promise<{ action: 'retry' | 'skip'; row: FulfillmentRow }> {
+  exclusive?: boolean;
+}): Promise<{ action: 'retry' | 'skip' | 'busy'; row: FulfillmentRow }> {
   const sql = getNeonSql();
   if (isFulfillmentTerminal(params.existing.status)) {
     return { action: 'skip', row: params.existing };
@@ -399,6 +400,11 @@ async function claimNonTerminalFulfillmentRow(params: {
         consent_id = COALESCE(${params.consentId}, consent_id)
     WHERE stripe_session_id = ${params.stripeSessionId}
       AND status IN ('pending', 'mail_failed')
+      AND (
+        NOT ${params.exclusive ?? false}
+        OR status = 'mail_failed'
+        OR updated_at <= now() - INTERVAL '15 minutes'
+      )
     RETURNING *
   `;
 
@@ -422,6 +428,10 @@ async function claimNonTerminalFulfillmentRow(params: {
   if (isFulfillmentTerminal(row.status)) {
     return { action: 'skip', row };
   }
+  if (params.exclusive) {
+    // Een andere webhook bezit de verse claim. Laat Stripe later opnieuw proberen.
+    return { action: 'busy', row };
+  }
   // Nog steeds non-terminal maar update matchte niet — geef gemergede flag voor mail zonder rewind.
   return {
     action: 'retry',
@@ -441,7 +451,9 @@ export async function claimFulfillment(params: {
   referenceId: string;
   email: string;
   consentVerified: boolean;
-}): Promise<{ action: 'process' | 'retry' | 'skip'; row: FulfillmentRow }> {
+  /** Nieuwe cursusproducten mogen per sessie slechts één actieve verzendclaim hebben. */
+  exclusive?: boolean;
+}): Promise<{ action: 'process' | 'retry' | 'skip' | 'busy'; row: FulfillmentRow }> {
   const sql = getNeonSql();
   const email = params.email.trim().toLowerCase();
 
@@ -457,6 +469,7 @@ export async function claimFulfillment(params: {
       consentId: params.consentId,
       consentVerified: params.consentVerified,
       existing: mapFulfillment(existing[0] as Record<string, unknown>),
+      exclusive: params.exclusive,
     });
   }
 
@@ -492,6 +505,7 @@ export async function claimFulfillment(params: {
     consentId: params.consentId,
     consentVerified: params.consentVerified,
     existing: mapFulfillment(again[0] as Record<string, unknown>),
+    exclusive: params.exclusive,
   });
 }
 

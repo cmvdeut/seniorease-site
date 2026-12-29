@@ -17,10 +17,24 @@ import {
   PAKKET_PRIJS,
   type LesmateriaalPakket,
 } from '@/app/lesmateriaal/lesmateriaal-data';
+import {
+  BASISBUNDEL_AG_LABEL,
+  BASISBUNDEL_AG_PRIJS,
+  BASISBUNDEL_AG_SLUGS,
+  HISTORICAL_COMPLEET_AH_SLUGS,
+} from '@/lib/lesmateriaal-bundle-slugs';
 
 export const DOWNLOAD_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 dagen
 
-export type FulfillmentKind = 'pakket' | 'los' | 'compleet' | 'chatgpt';
+export type FulfillmentKind =
+  | 'pakket'
+  | 'los'
+  | 'compleet'
+  | 'chatgpt'
+  | 'basis_ag'
+  | 'pakket_b_nl'
+  | 'pakket_b_ar_nl'
+  | 'pakket_b_combinatie';
 
 /** Interne product-entitlements (ATOMIC A). Alleen MOBILE_G / AI_H zijn dual-mapped. */
 export type LesmateriaalEntitlement = 'MOBILE_G' | 'AI_H';
@@ -417,27 +431,39 @@ export function assetsForSlug(slug: string): DownloadAsset[] {
 }
 
 /** Speciale fileId’s voor ZIP-bundels (niet als los PDF in de catalogus). */
+export function assetsForPackageSlugs(slugs: readonly string[]): DownloadAsset[] {
+  const seenStorage = new Set<string>();
+  const assets: DownloadAsset[] = [];
+  for (const slug of slugs) {
+    const storage = resolveStoragePackageSlug(slug);
+    if (seenStorage.has(storage)) continue;
+    seenStorage.add(storage);
+    assets.push(...assetsForSlug(slug));
+  }
+  return assets;
+}
+
 export function zipFileIdForOrder(order: Pick<FulfillmentOrder, 'kind' | 'slug'>): string | null {
   if (order.kind === 'compleet') return 'zip-compleet';
+  if (order.kind === 'basis_ag') return 'zip-basis-ag';
   if (order.kind === 'pakket' && order.slug) return `zip-${order.slug}`;
   return null;
 }
 
 export function isZipBundleFileId(fileId: string): boolean {
-  return fileId === 'zip-compleet' || /^zip-pakket-[a-z0-9-]+$/i.test(fileId);
+  return (
+    fileId === 'zip-compleet' ||
+    fileId === 'zip-basis-ag' ||
+    /^zip-pakket-[a-z0-9-]+$/i.test(fileId)
+  );
 }
 
 export function assetsForZipBundle(fileId: string): DownloadAsset[] {
   if (fileId === 'zip-compleet') {
-    const seenStorage = new Set<string>();
-    const assets: DownloadAsset[] = [];
-    for (const p of LESMATERIAAL_PAKKETTEN) {
-      const storage = resolveStoragePackageSlug(p.slug);
-      if (seenStorage.has(storage)) continue;
-      seenStorage.add(storage);
-      assets.push(...assetsForSlug(p.slug));
-    }
-    return assets;
+    return assetsForPackageSlugs(HISTORICAL_COMPLEET_AH_SLUGS);
+  }
+  if (fileId === 'zip-basis-ag') {
+    return assetsForPackageSlugs(BASISBUNDEL_AG_SLUGS);
   }
   const m = /^zip-(pakket-[a-z0-9-]+)$/i.exec(fileId);
   if (m) return assetsForSlug(m[1].toLowerCase());
@@ -446,6 +472,7 @@ export function assetsForZipBundle(fileId: string): DownloadAsset[] {
 
 export function zipBundleLabel(fileId: string): string {
   if (fileId === 'zip-compleet') return 'Alles downloaden (ZIP) — compleet A–H';
+  if (fileId === 'zip-basis-ag') return 'Alles downloaden (ZIP) — Basisbundel A–G';
   const m = /^zip-(pakket-[a-z0-9-]+)$/i.exec(fileId);
   if (m) {
     const slug = m[1].toLowerCase();
@@ -457,6 +484,7 @@ export function zipBundleLabel(fileId: string): string {
 
 export function zipDownloadFilename(fileId: string): string {
   if (fileId === 'zip-compleet') return 'SeniorEase-lesmateriaal-compleet-A-H.zip';
+  if (fileId === 'zip-basis-ag') return 'SeniorEase-lesmateriaal-basisbundel-A-G.zip';
   const m = /^zip-(pakket-[a-z0-9-]+)$/i.exec(fileId);
   if (m) {
     const slug = m[1].toLowerCase();
@@ -596,21 +624,25 @@ export function resolveFulfillmentOrder(ref: ParsedReference): FulfillmentOrder 
   }
 
   if (ref.kind === 'compleet') {
-    // Dedup op storage-slug: canonical shop-entries mogen nooit dubbele assets geven
-    // als ze ooit in LESMATERIAAL_PAKKETTEN zouden belanden.
-    const seenStorage = new Set<string>();
-    const assets: DownloadAsset[] = [];
-    for (const p of LESMATERIAAL_PAKKETTEN) {
-      const storage = resolveStoragePackageSlug(p.slug);
-      if (seenStorage.has(storage)) continue;
-      seenStorage.add(storage);
-      assets.push(...assetsForSlug(p.slug));
-    }
+    // Historische A–H-levering blijft bevroren, inclusief Pakket H.
+    const assets = assetsForPackageSlugs(HISTORICAL_COMPLEET_AH_SLUGS);
     return {
       kind: 'compleet',
       email: ref.email,
       label: 'Compleet organisatiepakket (A–H)',
       price: ORG_COMPLEET_PRIJS,
+      assets,
+    };
+  }
+
+  if (ref.kind === 'basis_ag') {
+    const assets = assetsForPackageSlugs(BASISBUNDEL_AG_SLUGS);
+    if (assets.length === 0) return null;
+    return {
+      kind: 'basis_ag',
+      email: ref.email,
+      label: BASISBUNDEL_AG_LABEL,
+      price: BASISBUNDEL_AG_PRIJS,
       assets,
     };
   }
@@ -703,6 +735,35 @@ export function buildDownloadUrl(
 
 export function buildChatgptDownloadUrl(baseUrl: string, token: string): string {
   return buildDownloadUrl(baseUrl, token, '/api/lesmateriaal/chatgpt-download');
+}
+
+export function buildPakketBNlDownloadUrl(baseUrl: string, token: string): string {
+  return buildDownloadUrl(baseUrl, token, '/api/lesmateriaal/pakket-b-nl-download');
+}
+
+export function buildPakketBArNlDownloadUrl(baseUrl: string, token: string): string {
+  return buildDownloadUrl(baseUrl, token, '/api/lesmateriaal/pakket-b-ar-nl-download');
+}
+
+export function downloadUrlForOrderAsset(
+  baseUrl: string,
+  token: string,
+  kind: FulfillmentKind,
+  fileId?: string,
+): string {
+  if (kind === 'chatgpt') return buildChatgptDownloadUrl(baseUrl, token);
+  if (fileId === 'pakket-b-zelfredzaamheid-ar-nl') {
+    return buildPakketBArNlDownloadUrl(baseUrl, token);
+  }
+  if (
+    fileId === 'pakket-b-zelfredzaamheid-nl' ||
+    kind === 'pakket_b_nl' ||
+    kind === 'pakket_b_combinatie'
+  ) {
+    return buildPakketBNlDownloadUrl(baseUrl, token);
+  }
+  if (kind === 'pakket_b_ar_nl') return buildPakketBArNlDownloadUrl(baseUrl, token);
+  return buildDownloadUrl(baseUrl, token);
 }
 
 export type { SiteBaseUrlEnv } from '@/lib/site-base-url';

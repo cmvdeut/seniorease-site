@@ -4,15 +4,22 @@
  */
 
 import { createHmac, timingSafeEqual } from 'crypto';
+import {
+  DIGITAL_CONSENT_VERSION,
+  consentTextForBuyerType,
+  type ConsentBuyerType,
+} from '@/lib/digital-delivery-consent-text';
 
 export {
   DIGITAL_CONSENT_VERSION,
   DIGITAL_CONSENT_CHECKBOX_LABEL,
   DIGITAL_CONSENT_ORG_NOTE,
   DIGITAL_CONSENT_EMAIL_CONFIRMATION,
+  consentTextForBuyerType,
+  consentEmailConfirmationForBuyerType,
 } from '@/lib/digital-delivery-consent-text';
 
-export type DigitalConsentBuyerType = 'consumer' | 'organization';
+export type DigitalConsentBuyerType = ConsentBuyerType;
 
 export type DigitalConsentRecord = {
   consentId: string;
@@ -98,4 +105,20 @@ export const STRIPE_CONSENT_META = {
   ref: 'se_digital_consent_ref',
   version: 'se_digital_consent_version',
   buyer: 'se_digital_consent_buyer',
+  text: 'se_digital_consent_text',
+  neon: 'se_digital_consent_neon',
 } as const;
+
+/** Bevestigingstekst alleen uit vastgelegde of versiegebonden bron. Geen aanname. */
+export function consentTextForVerifiedPaymentLink(params: {
+  version: string;
+  buyerType: DigitalConsentBuyerType;
+  storedText?: string | null;
+}): string | null {
+  const stored = params.storedText?.trim();
+  if (stored) return stored;
+  if (params.version === DIGITAL_CONSENT_VERSION) {
+    return consentTextForBuyerType(params.buyerType);
+  }
+  return null;
+}

@@ -33,6 +33,12 @@ const nextConfig = {
     '/api/lesmateriaal/chatgpt-download': [
       './private/lesmateriaal-downloads/chatgpt/**',
     ],
+    '/api/lesmateriaal/pakket-b-nl-download': [
+      './private/lesmateriaal-downloads/pakket-b-zelfredzaamheid/**',
+    ],
+    '/api/lesmateriaal/pakket-b-ar-nl-download': [
+      './private/lesmateriaal-downloads/pakket-b-zelfredzaamheid/**',
+    ],
   },
   poweredByHeader: false,
   images: {

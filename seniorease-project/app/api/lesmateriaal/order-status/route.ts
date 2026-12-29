@@ -1,14 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import {
-  buildChatgptDownloadUrl,
-  buildDownloadUrl,
   createDownloadToken,
+  downloadUrlForOrderAsset,
   zipBundleLabel,
   zipFileIdForOrder,
+  buildDownloadUrl,
 } from '@/lib/lesmateriaal-fulfillment';
 import { resolveOrderFromClientReferenceId } from '@/lib/lesmateriaal-order-resolve';
 import { getSiteBaseUrl } from '@/lib/site-base-url';
+import { isProductSpecificSessionsReference } from '@/lib/pakket-b-zelfredzaamheid';
+import {
+  getConsentByStripeSessionId,
+  getFulfillmentByStripeSessionId,
+  verifyConsentForOrder,
+} from '@/lib/lesmateriaal-consent-store';
+import { isNeonConfigured } from '@/lib/db/neon';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -41,7 +48,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Sessie niet gevonden' }, { status: 404 });
   }
 
-  if (session.payment_status !== 'paid' && session.status !== 'complete') {
+  const referenceId = session.client_reference_id || '';
+  const productSpecific = isProductSpecificSessionsReference(referenceId);
+  if (session.payment_status !== 'paid') {
     return NextResponse.json({
       status: 'pending',
       message: 'Betaling is nog niet afgerond.',
@@ -75,6 +84,58 @@ export async function GET(request: NextRequest) {
     });
   }
 
+  if (productSpecific) {
+    if (!isNeonConfigured()) {
+      return NextResponse.json({
+        status: 'paid',
+        email,
+        label: order.label,
+        kind: order.kind,
+        price: order.price,
+        message:
+          'Betaling ontvangen. De download volgt nadat de toestemming en de bevestigingsmail zijn gecontroleerd.',
+        downloads: [],
+      });
+    }
+    try {
+      const consent = await getConsentByStripeSessionId(session.id);
+      const consentOk = consent
+        ? verifyConsentForOrder({
+            consent,
+            email,
+            referenceId,
+            stripeSessionId: session.id,
+          })
+        : false;
+      const fulfillment = await getFulfillmentByStripeSessionId(session.id);
+      const mailSent = fulfillment?.status === 'completed' || fulfillment?.status === 'mail_sent';
+      if (!consentOk || !mailSent) {
+        return NextResponse.json({
+          status: 'paid',
+          email,
+          label: order.label,
+          kind: order.kind,
+          price: order.price,
+          message:
+            'Betaling ontvangen. De bevestiging en downloadlinks volgen per e-mail. Daarna kunt u hier downloaden.',
+          downloads: [],
+        });
+      }
+    } catch (err) {
+      console.error('order-status consent/fulfillment check failed:', err);
+      return NextResponse.json({
+        status: 'paid',
+        email,
+        label: order.label,
+        kind: order.kind,
+        price: order.price,
+        message:
+          'Betaling ontvangen. De downloadlinks volgen per e-mail. Controleer ook ongewenste e-mail.',
+        downloads: [],
+      });
+    }
+  }
+
   const baseUrl = getSiteBaseUrl();
   let downloads: {
     label: string;
@@ -100,7 +161,11 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    const chatgptPrimary = order.kind === 'chatgpt';
+    const courseOrder =
+      order.kind === 'pakket_b_nl' ||
+      order.kind === 'pakket_b_ar_nl' ||
+      order.kind === 'pakket_b_combinatie';
+    const zipPrimary = order.kind === 'chatgpt' || courseOrder;
     downloads.push(
       ...order.assets.map((asset) => {
         const token = createDownloadToken({
@@ -109,12 +174,11 @@ export async function GET(request: NextRequest) {
           email: order.email,
         });
         return {
-          label: chatgptPrimary ? 'Download ZIP' : asset.label,
-          url: chatgptPrimary
-            ? buildChatgptDownloadUrl(baseUrl, token)
-            : buildDownloadUrl(baseUrl, token),
+          label:
+            zipPrimary && order.assets.length === 1 ? 'Download ZIP' : asset.label,
+          url: downloadUrlForOrderAsset(baseUrl, token, order.kind, asset.fileId),
           available: true,
-          primary: chatgptPrimary,
+          primary: zipPrimary,
         };
       }),
     );

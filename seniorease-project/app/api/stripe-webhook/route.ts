@@ -6,6 +6,7 @@ import {
   isCheckoutSessionsMode,
 } from '@/lib/lesmateriaal-checkout-mode';
 import {
+  bindConsentToStripeSession,
   claimFulfillment,
   decideWebhookFulfillmentGate,
   getConsentById,
@@ -18,7 +19,19 @@ import {
   resolveConsentVerifiedForClaim,
   verifyConsentForOrder,
 } from '@/lib/lesmateriaal-consent-store';
+import {
+  STRIPE_CONSENT_META,
+  consentTextForVerifiedPaymentLink,
+  verifyConsentId,
+  type DigitalConsentBuyerType,
+} from '@/lib/digital-delivery-consent';
 import { resolveOrderFromClientReferenceId } from '@/lib/lesmateriaal-order-resolve';
+import {
+  resolveFulfillmentCatalogEntry,
+  isStripeLiveSecretConfigured,
+  isStripeTestSecretConfigured,
+} from '@/lib/lesmateriaal-checkout-catalog';
+import { isProductSpecificSessionsReference } from '@/lib/pakket-b-zelfredzaamheid';
 import { sendLesmateriaalFulfillmentEmail } from '@/lib/lesmateriaal-fulfillment-email';
 import { evaluateLesmateriaalMailAllowlist } from '@/lib/lesmateriaal-preview-mail-guard';
 import { COMPANY } from '@/lib/company';
@@ -41,6 +54,102 @@ function getStripe(): Stripe {
   const key = process.env.STRIPE_SECRET_KEY?.trim();
   if (!key) throw new Error('STRIPE_SECRET_KEY ontbreekt');
   return new Stripe(key);
+}
+
+async function resolvePaymentLinkConsent(params: {
+  session: Stripe.Checkout.Session;
+  email: string;
+  referenceId: string;
+}): Promise<{
+  consentId: string;
+  buyerType: DigitalConsentBuyerType;
+  consentText: string;
+  neonConsentId: string | null;
+} | null> {
+  const email = params.email.trim().toLowerCase();
+  const referenceId = params.referenceId.trim();
+  if (!email || !referenceId) return null;
+
+  try {
+    const stripe = getStripe();
+    let customer: Stripe.Customer | null = null;
+    const customerId =
+      typeof params.session.customer === 'string'
+        ? params.session.customer
+        : params.session.customer && !params.session.customer.deleted
+          ? params.session.customer.id
+          : null;
+    if (customerId) {
+      const retrieved = await stripe.customers.retrieve(customerId);
+      if (!retrieved.deleted) customer = retrieved;
+    }
+    if (!customer) {
+      const listed = await stripe.customers.list({ email, limit: 5 });
+      customer =
+        listed.data.find(
+          (item) =>
+            item.email?.trim().toLowerCase() === email &&
+            item.metadata?.[STRIPE_CONSENT_META.ref] === referenceId,
+        ) ?? null;
+    }
+    if (!customer) return null;
+
+    const meta = customer.metadata ?? {};
+    const consentId = meta[STRIPE_CONSENT_META.id]?.trim() || '';
+    const consentedAt = meta[STRIPE_CONSENT_META.at]?.trim() || '';
+    const version = meta[STRIPE_CONSENT_META.version]?.trim() || '';
+    const storedRef = meta[STRIPE_CONSENT_META.ref]?.trim() || '';
+    const buyerRaw = meta[STRIPE_CONSENT_META.buyer]?.trim() || '';
+    const buyerType: DigitalConsentBuyerType | null =
+      buyerRaw === 'organization' || buyerRaw === 'consumer' ? buyerRaw : null;
+    if (!consentId || !consentedAt || !version || !buyerType) return null;
+    if (storedRef !== referenceId) return null;
+    if (customer.email && customer.email.trim().toLowerCase() !== email) return null;
+
+    const hmacOk = verifyConsentId({
+      consentId,
+      email,
+      referenceId,
+      productLabel: '',
+      buyerType,
+      version,
+      consentedAt,
+      label: '',
+    });
+    if (!hmacOk) return null;
+
+    let neonConsentId = meta[STRIPE_CONSENT_META.neon]?.trim() || null;
+    let storedText = meta[STRIPE_CONSENT_META.text]?.trim() || null;
+    if (neonConsentId && isNeonConfigured()) {
+      try {
+        const stored = await getConsentById(neonConsentId);
+        if (
+          stored &&
+          stored.email === email &&
+          stored.referenceId === referenceId &&
+          stored.buyerType === buyerType
+        ) {
+          storedText = stored.consentText;
+        } else {
+          neonConsentId = null;
+        }
+      } catch (err) {
+        console.error('Lesmateriaal Payment Link Neon-toestemming niet gelezen:', err);
+      }
+    }
+
+    const consentText = consentTextForVerifiedPaymentLink({
+      version,
+      buyerType,
+      storedText,
+    });
+    if (!consentText) return null;
+
+    return { consentId, buyerType, consentText, neonConsentId };
+  } catch (err) {
+    console.error('Lesmateriaal Payment Link-toestemming niet geverifieerd:', err);
+    return null;
+  }
 }
 
 async function alertSupportMissingConsent(params: {
@@ -126,14 +235,21 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
   }
 
-  if (event.type !== 'checkout.session.completed') {
+  const isDelayedSuccess = event.type === 'checkout.session.async_payment_succeeded';
+  const isDelayedFailed = event.type === 'checkout.session.async_payment_failed';
+  if (isDelayedFailed) {
+    return NextResponse.json({ received: true, skipped: 'payment_failed' });
+  }
+  if (event.type !== 'checkout.session.completed' && !isDelayedSuccess) {
     return NextResponse.json({ received: true });
   }
 
   const session = event.data.object as Stripe.Checkout.Session;
   const orderId = session.id;
+  const referenceId = session.client_reference_id || '';
+  const productSpecific = isProductSpecificSessionsReference(referenceId);
 
-  if (session.payment_status !== 'paid' && session.status !== 'complete') {
+  if (session.payment_status !== 'paid') {
     return NextResponse.json({ received: true, skipped: 'not_paid' });
   }
 
@@ -167,9 +283,30 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ received: true, skipped: 'bad_reference' });
   }
 
-  const referenceId = session.client_reference_id || '';
+  if (productSpecific) {
+    const catalog = resolveFulfillmentCatalogEntry(referenceId);
+    const expectedAmount = catalog ? Math.round(catalog.amountEur * 100) : null;
+    const amountOk =
+      session.currency === 'eur' &&
+      expectedAmount !== null &&
+      session.amount_total === expectedAmount;
+    const modeOk =
+      (isStripeLiveSecretConfigured() && session.livemode === true) ||
+      (isStripeTestSecretConfigured() && session.livemode === false);
+    if (!modeOk || !amountOk) {
+      console.error('Lesmateriaal fulfillment: product-specifieke prijs/valuta/testmodus klopt niet', {
+        orderId,
+        referenceId,
+        currency: session.currency,
+        amountTotal: session.amount_total,
+      });
+      return NextResponse.json({ received: true, skipped: 'price_mismatch' });
+    }
+  }
   let consentVerified = false;
   let consentId: string | null = session.metadata?.consent_id?.trim() || null;
+  let consentBuyerType: 'consumer' | 'organization' | null = null;
+  let consentStoredText: string | null = null;
 
   const neonConfigured = isNeonConfigured();
   const checkoutMode = getLesmateriaalCheckoutMode();
@@ -227,7 +364,16 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  const useSessionsNeonFlow = sessionsMode || (liveTest.ok && neonConfigured);
+  if (productSpecific && !neonConfigured) {
+    console.error('Lesmateriaal fulfillment: Neon ontbreekt voor product-specifieke checkout', {
+      orderId,
+      referenceId,
+    });
+    return NextResponse.json({ error: 'Consentopslag niet beschikbaar' }, { status: 500 });
+  }
+
+  const useSessionsNeonFlow =
+    sessionsMode || (liveTest.ok && neonConfigured) || productSpecific;
 
   const gate = decideWebhookFulfillmentGate({
     checkoutMode: useSessionsNeonFlow ? 'sessions' : checkoutMode,
@@ -307,6 +453,8 @@ export async function POST(request: NextRequest) {
             consent.referenceId === liveTest.referenceId;
         }
         if (consentVerified) {
+          consentBuyerType = consent.buyerType;
+          consentStoredText = consent.consentText;
           await markConsentPaid(consent.consentId);
         }
       }
@@ -327,6 +475,42 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  if (!consentVerified && !productSpecific && !useSessionsNeonFlow) {
+    const linksConsent = await resolvePaymentLinkConsent({
+      session,
+      email,
+      referenceId,
+    });
+    if (linksConsent) {
+      consentVerified = true;
+      consentBuyerType = linksConsent.buyerType;
+      consentStoredText = linksConsent.consentText;
+      consentId = linksConsent.neonConsentId || linksConsent.consentId;
+      if (linksConsent.neonConsentId && isNeonConfigured()) {
+        try {
+          const bound = await bindConsentToStripeSession(linksConsent.neonConsentId, orderId);
+          const stored = bound ?? (await getConsentById(linksConsent.neonConsentId));
+          if (stored?.stripeSessionId === orderId) {
+            await markConsentPaid(linksConsent.neonConsentId);
+          }
+        } catch (err) {
+          console.error('Lesmateriaal Payment Link-toestemming niet gekoppeld:', err);
+        }
+      }
+    }
+  }
+
+  if (productSpecific && !consentVerified) {
+    console.error('Lesmateriaal fulfillment geweigerd: geen geverifieerde toestemming', {
+      orderId,
+      referenceId,
+    });
+    return NextResponse.json(
+      { error: 'Toestemming ontbreekt of is niet geverifieerd' },
+      { status: 500 },
+    );
+  }
+
   if (gate.action === 'sessions_claim' || gate.action === 'links_retry') {
     const consentVerifiedBeforeClaim = consentVerified;
     try {
@@ -336,7 +520,12 @@ export async function POST(request: NextRequest) {
         referenceId,
         email,
         consentVerified,
+        exclusive: true,
       });
+
+      if (claim.action === 'busy') {
+        return NextResponse.json({ retry: 'fulfillment_in_progress' }, { status: 503 });
+      }
 
       if (claim.action === 'skip') {
         processedSessions.add(orderId);
@@ -360,15 +549,40 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  /** Consentbevestiging in mail: Sessions/live-test-verificatie of behouden flag bij links_retry. */
-  const includeConsentConfirmation =
-    useSessionsNeonFlow || gate.action === 'links_retry' ? consentVerified : false;
+  if (consentVerified && consentId && !consentStoredText && isNeonConfigured()) {
+    try {
+      const stored = await getConsentById(consentId);
+      if (stored) {
+        consentBuyerType = stored.buyerType;
+        consentStoredText = stored.consentText;
+      }
+    } catch (err) {
+      console.error('Lesmateriaal consent text lookup failed:', err);
+    }
+  }
+
+  if (consentVerified && (!consentBuyerType || !consentStoredText) && !productSpecific) {
+    const linksConsent = await resolvePaymentLinkConsent({
+      session,
+      email,
+      referenceId,
+    });
+    if (linksConsent) {
+      consentBuyerType = linksConsent.buyerType;
+      consentStoredText = linksConsent.consentText;
+    }
+  }
+
+  /** Consentbevestiging in mail na server-side verificatie, ook bij Payment Links. */
+  const includeConsentConfirmation = consentVerified;
 
   try {
     const result = await sendLesmateriaalFulfillmentEmail({
       order,
       orderId,
       includeConsentConfirmation,
+      consentBuyerType,
+      consentText: consentStoredText,
     });
     if (!result.ok) {
       console.error('Lesmateriaal fulfillment mail error:', {

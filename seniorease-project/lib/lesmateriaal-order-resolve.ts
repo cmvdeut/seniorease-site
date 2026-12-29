@@ -9,6 +9,11 @@ import {
   type FulfillmentOrder,
 } from '@/lib/lesmateriaal-fulfillment';
 import { resolveChatgptFulfillmentOrder } from '@/lib/chatgpt-fulfillment';
+import { BASISBUNDEL_AG_REFERENCE } from '@/lib/lesmateriaal-bundle-slugs';
+import {
+  isBlockedPakketBReference,
+  resolvePakketBFulfillmentOrder,
+} from '@/lib/pakket-b-zelfredzaamheid';
 
 export function resolveOrderFromClientReferenceId(
   raw: string | null | undefined,
@@ -16,9 +21,17 @@ export function resolveOrderFromClientReferenceId(
 ): FulfillmentOrder | null {
   const trimmedEmail = email.trim().toLowerCase();
   if (!trimmedEmail.includes('@')) return null;
+  if (isBlockedPakketBReference(raw)) return null;
 
   const chatgpt = resolveChatgptFulfillmentOrder(raw, trimmedEmail);
   if (chatgpt) return chatgpt;
+
+  const pakketB = resolvePakketBFulfillmentOrder(raw, trimmedEmail);
+  if (pakketB) return pakketB;
+
+  if (raw?.trim() === BASISBUNDEL_AG_REFERENCE) {
+    return resolveFulfillmentOrder({ kind: 'basis_ag', email: trimmedEmail });
+  }
 
   const parsed = parseClientReferenceId(raw);
   if (!parsed) return null;
