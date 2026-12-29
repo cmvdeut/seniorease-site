@@ -184,9 +184,9 @@ export function LesmateriaalFeedback({
                     htmlFor={`${formId}-email`}
                     className="block font-semibold text-navy text-senior-sm mb-1.5"
                   >
-                    E-mailadres <span className="text-navy/45 font-normal">(optioneel)</span>
+                    E-mailadres <span className="text-navy/75 font-normal">(optioneel)</span>
                   </label>
-                  <p className="text-navy/55 text-senior-xs mb-2">
+                  <p className="text-navy/75 text-senior-xs mb-2">
                     Alleen nodig als we mogen terugmailen.
                   </p>
                   <input
@@ -209,7 +209,7 @@ export function LesmateriaalFeedback({
                     htmlFor={`${formId}-name`}
                     className="block font-semibold text-navy text-senior-sm mb-1.5"
                   >
-                    Naam <span className="text-navy/45 font-normal">(optioneel)</span>
+                    Naam <span className="text-navy/75 font-normal">(optioneel)</span>
                   </label>
                   <input
                     type="text"

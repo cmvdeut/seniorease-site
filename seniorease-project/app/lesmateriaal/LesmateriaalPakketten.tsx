@@ -28,7 +28,8 @@ export function LesmateriaalPakketten({
           <>
             Elk thema is kant-en-klaar activiteiten- en lesmateriaal (PDF): 4 lessen à 90
             minuten voor {formatPrijs(PAKKET_PRIJS)}. Internet: telefoon/tablet (G) of computer
-            (F).
+            (F). Pakket B in dit overzicht is het bestaande vierlessenpakket Computer & laptop —
+            basis. De nieuwe cursus van acht lessen staat apart.
           </>
         )}
       </p>
@@ -39,9 +40,11 @@ export function LesmateriaalPakketten({
       >
         {LESMATERIAAL_PAKKETTEN.map((pakket) => {
           const Icon = pakket.Icon;
-          const href = bestelLos
-            ? `/lesmateriaal/${pakket.slug}?bestel=los`
-            : `/lesmateriaal/${pakket.slug}`;
+          const pakketPad =
+            pakket.slug === 'pakket-b'
+              ? '/lesmateriaal/computer-laptop-basis'
+              : `/lesmateriaal/${pakket.slug}`;
+          const href = bestelLos ? `${pakketPad}?bestel=los` : pakketPad;
           return (
             <li key={pakket.slug}>
               <Link
@@ -72,7 +75,7 @@ export function LesmateriaalPakketten({
                 </p>
 
                 <p className="flex items-center justify-between gap-2 text-senior-sm">
-                  <span className="text-navy/50">
+                  <span className="text-navy/75">
                     {bestelLos ? `Losse les ${formatPrijs(LOSSE_LES_PRIJS)}` : pakket.device}
                   </span>
                   <span className="inline-flex items-center gap-1 font-semibold text-gold group-hover:gap-2 transition-all">

@@ -62,16 +62,16 @@ const TIERS: PricingTier[] = [
   },
   {
     id: 'compleet',
-    name: 'Organisatie',
+    name: 'Basisbundel A–G',
     price: ORG_COMPLEET_PRIJS,
     priceNote: 'eenmalig',
     tagline: 'Bibliotheek, buurthuis of stichting.',
     features: [
-      'Alle themapakketten A–H',
+      'Themapakketten A–G, inclusief Computer & laptop — basis',
       'Locatie-licentie: één vestiging',
       'Printrechten voor meerdere lesgroepen of Doe-Middagen',
       'Begeleidersgids inbegrepen',
-      'Beamer-PDF waar beschikbaar',
+      'De achtlessencursus zit niet in deze bundel',
     ],
     cta: { label: 'Direct bestellen', href: '#organisatie-bestellen' },
   },
@@ -128,7 +128,7 @@ export function LesmateriaalPricing() {
         Losse les, heel thema of alles voor uw organisatie. Bruikbaar als cursus of als
         Doe-Middag. Eenmalige betaling — geen abonnement.
       </p>
-      <p className="text-navy/55 text-senior-xs leading-relaxed max-w-2xl mb-8">
+      <p className="text-navy/75 text-senior-xs leading-relaxed max-w-2xl mb-8">
         Alle prijzen zijn inclusief BTW. Wilt u een officiële factuur op naam van uw
         organisatie?{' '}
         <Link href="/contact" className="text-gold underline hover:text-gold-light">
@@ -137,9 +137,9 @@ export function LesmateriaalPricing() {
         — online betalen via Stripe kan ook.
       </p>
 
-      <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch list-none p-0 m-0">
+      <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch list-none p-0 m-0 min-w-0">
         {TIERS.map((tier) => (
-          <li key={tier.id} className="flex">
+          <li key={tier.id} className="flex min-w-0">
             <article
               className={`relative flex flex-col w-full rounded-xl border bg-paper p-4 sm:p-5 transition-shadow ${
                 tier.accent
@@ -148,7 +148,7 @@ export function LesmateriaalPricing() {
               }`}
             >
               {tier.badge && (
-                <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-3 py-0.5 text-[0.65rem] sm:text-[0.7rem] font-bold uppercase tracking-wide text-white">
+                <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 max-w-[calc(100%-1rem)] truncate rounded-full bg-gold px-3 py-0.5 text-[0.65rem] sm:text-[0.7rem] font-bold uppercase tracking-wide text-white">
                   {tier.badge}
                 </span>
               )}
@@ -165,7 +165,7 @@ export function LesmateriaalPricing() {
                   <span className="font-serif text-navy text-[1.75rem] sm:text-[1.85rem] font-semibold leading-none">
                     {formatPrijs(tier.price)}
                   </span>
-                  <span className="text-navy/50 text-[0.85rem] font-medium">
+                  <span className="text-navy/75 text-[0.85rem] font-medium">
                     / {tier.priceNote}
                   </span>
                 </p>
@@ -203,7 +203,7 @@ export function LesmateriaalPricing() {
         ))}
       </ul>
 
-      <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-navy/55 text-senior-xs sm:text-[1rem] list-none p-0 m-0">
+      <ul className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-navy/75 text-senior-xs sm:text-[1rem] list-none p-0 m-0">
         {TRUST_ITEMS.map((item) => (
           <li key={item} className="flex items-center gap-2">
             <Check className="text-gold shrink-0" size={16} strokeWidth={2.5} aria-hidden />
@@ -213,7 +213,7 @@ export function LesmateriaalPricing() {
       </ul>
 
       {!anyCheckout && (
-        <p className="mt-6 text-center text-navy/50 text-senior-xs">
+        <p className="mt-6 text-center text-navy/75 text-senior-xs">
           Online betalen wordt binnenkort geactiveerd — bestellen kan al via contact.
         </p>
       )}

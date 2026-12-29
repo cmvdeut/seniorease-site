@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import JsonLd from '@/app/components/JsonLd';
 import { brandSellerSchema, buildFAQSchema, buildPageMetadata, SITE_URL } from '@/lib/seo';
@@ -119,28 +120,60 @@ export default function LesmateriaalChatgptPage() {
             ← Terug naar lesmateriaal
           </Link>
 
-          <h1 className="font-serif text-navy text-[1.85rem] sm:text-[2.35rem] font-semibold leading-tight mb-3 max-w-3xl">
-            Praktisch werken met ChatGPT
-          </h1>
-          <p className="text-navy/80 text-senior-base font-semibold leading-relaxed max-w-2xl mb-3">
-            Eenvoudige uitleg. Samen proberen. Zelf kunnen doen.
-          </p>
-          <p className="text-navy/70 text-senior-base leading-relaxed max-w-2xl mb-4">
-            Van uw eerste vraag tot zelfstandig ChatGPT gebruiken in het dagelijks leven.
-          </p>
-          <p className="text-navy/65 text-senior-sm leading-relaxed max-w-2xl mb-8">
-            Een compleet cursusprogramma waarmee begeleiders en vrijwilligers zelfstandig acht
-            praktische lessen kunnen verzorgen. Alle uitleg, oefeningen, draaiboeken, presentaties
-            en deelnemersmaterialen zijn voorbereid. Geschikt voor bibliotheken, buurthuizen,
-            verenigingen en welzijnsorganisaties.
-          </p>
+          <div className="grid lg:grid-cols-2 gap-10 items-start">
+            <div>
+              <h1 className="font-serif text-navy text-[1.85rem] sm:text-[2.35rem] font-semibold leading-tight mb-3">
+                Praktisch werken met ChatGPT
+              </h1>
+              <p className="text-navy/75 text-senior-sm font-semibold mb-3">
+                Lesmateriaal in het Nederlands
+              </p>
+              <p className="text-navy/80 text-senior-base font-semibold leading-relaxed mb-3">
+                Eenvoudige uitleg. Samen proberen. Zelf kunnen doen.
+              </p>
+              <p className="text-navy/70 text-senior-base leading-relaxed mb-4">
+                Van uw eerste vraag tot zelfstandig ChatGPT gebruiken in het dagelijks leven.
+              </p>
+              <p className="text-navy/65 text-senior-sm leading-relaxed mb-8">
+                Een compleet cursusprogramma waarmee begeleiders en vrijwilligers zelfstandig acht
+                praktische lessen kunnen verzorgen. Alle uitleg, oefeningen, draaiboeken, presentaties
+                en deelnemersmaterialen zijn voorbereid. Geschikt voor bibliotheken, buurthuizen,
+                inloophuizen en andere organisaties.
+              </p>
 
-          <a
-            href="#bestellen"
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 font-semibold text-[0.95rem] text-white bg-gold hover:bg-gold-light rounded-full border-2 border-navy/25 shadow-[0_2px_0_0_rgba(46,36,28,0.18)] transition-colors touch-manipulation"
-          >
-            Bestel het complete lespakket
-          </a>
+              <a
+                href="#bestellen"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 font-semibold text-[0.95rem] text-white bg-gold hover:bg-gold-light rounded-full border-2 border-navy/25 shadow-[0_2px_0_0_rgba(46,36,28,0.18)] transition-colors touch-manipulation"
+              >
+                Bestel het complete lespakket
+              </a>
+            </div>
+            <figure className="m-0 grid gap-3">
+              <div className="rounded-xl border border-navy/10 bg-paper p-2">
+                <Image
+                  src="/lesmateriaal/voorbeelden/chatgpt-les1-beamer-p1.png"
+                  alt="Eerste dia van de beamerpresentatie van ChatGPT-les 1."
+                  width={2160}
+                  height={1215}
+                  className="h-auto w-full rounded-lg"
+                  sizes="(min-width: 1024px) 520px, 90vw"
+                />
+              </div>
+              <div className="mx-auto w-full max-w-[280px] rounded-xl border border-navy/10 bg-paper p-2">
+                <Image
+                  src="/lesmateriaal/voorbeelden/chatgpt-les1-deelnemerskaart-p1.png"
+                  alt="Eerste pagina van de deelnemerskaart van ChatGPT-les 1."
+                  width={893}
+                  height={1263}
+                  className="h-auto w-full rounded-lg"
+                  sizes="280px"
+                />
+              </div>
+              <figcaption className="text-navy/65 text-senior-sm leading-relaxed">
+                Voorbeelden uit het echte lesmateriaal: een beamerdia en een deelnemerskaart.
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </section>
 

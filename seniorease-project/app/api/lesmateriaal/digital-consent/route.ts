@@ -2,11 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { getBrevoApiKeyCandidates } from '@/lib/brevo';
 import { COMPANY } from '@/lib/company';
+import { isNeonConfigured } from '@/lib/db/neon';
+import { insertConsentRecord } from '@/lib/lesmateriaal-consent-store';
 import {
-  DIGITAL_CONSENT_CHECKBOX_LABEL,
   DIGITAL_CONSENT_VERSION,
   STRIPE_CONSENT_META,
+  consentTextForBuyerType,
+  declarationsComplete,
   formatConsentAuditLines,
+  parseConsentDeclarations,
   signConsentRecord,
   type DigitalConsentBuyerType,
 } from '@/lib/digital-delivery-consent';
@@ -26,19 +30,25 @@ async function persistConsentOnStripeCustomer(params: {
   consentedAt: string;
   referenceId: string;
   buyerType: DigitalConsentBuyerType;
+  consentText: string;
+  neonConsentId?: string | null;
 }): Promise<{ ok: boolean; detail: string }> {
   const stripe = getStripe();
   if (!stripe) return { ok: false, detail: 'STRIPE_SECRET_KEY ontbreekt' };
 
   try {
     const existing = await stripe.customers.list({ email: params.email, limit: 1 });
-    const meta = {
+    const meta: Record<string, string> = {
       [STRIPE_CONSENT_META.id]: params.consentId,
       [STRIPE_CONSENT_META.at]: params.consentedAt,
       [STRIPE_CONSENT_META.ref]: params.referenceId.slice(0, 500),
       [STRIPE_CONSENT_META.version]: DIGITAL_CONSENT_VERSION,
       [STRIPE_CONSENT_META.buyer]: params.buyerType,
+      [STRIPE_CONSENT_META.text]: params.consentText.slice(0, 500),
     };
+    if (params.neonConsentId) {
+      meta[STRIPE_CONSENT_META.neon] = params.neonConsentId;
+    }
 
     if (existing.data[0]) {
       await stripe.customers.update(existing.data[0].id, { metadata: meta });
@@ -104,10 +114,19 @@ export async function POST(request: NextRequest) {
   const referenceId = typeof data.referenceId === 'string' ? data.referenceId.trim() : '';
   const productLabel = typeof data.productLabel === 'string' ? data.productLabel.trim() : '';
   const consented = data.consented === true;
-  const buyerType: DigitalConsentBuyerType =
-    data.buyerType === 'organization' ? 'organization' : 'consumer';
+  const buyerType: DigitalConsentBuyerType | null =
+    data.buyerType === 'organization' || data.buyerType === 'consumer'
+      ? data.buyerType
+      : null;
+  const declarations = parseConsentDeclarations(data.declarations);
 
-  if (!consented) {
+  if (!buyerType) {
+    return NextResponse.json(
+      { ok: false, error: 'Geef aan of u als organisatie of als consument koopt.' },
+      { status: 400 },
+    );
+  }
+  if (!consented || !declarationsComplete(buyerType, declarations)) {
     return NextResponse.json(
       { ok: false, error: 'Toestemming is verplicht voor directe digitale levering.' },
       { status: 400 },
@@ -118,6 +137,7 @@ export async function POST(request: NextRequest) {
   }
 
   const consentedAt = new Date().toISOString();
+  const consentText = consentTextForBuyerType(buyerType);
   let record;
   try {
     record = signConsentRecord({
@@ -127,7 +147,7 @@ export async function POST(request: NextRequest) {
       buyerType,
       version: DIGITAL_CONSENT_VERSION,
       consentedAt,
-      label: DIGITAL_CONSENT_CHECKBOX_LABEL,
+      label: consentText,
     });
   } catch (err) {
     console.error('digital-consent sign failed:', err);
@@ -137,12 +157,29 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  let neonConsentId: string | null = null;
+  if (isNeonConfigured()) {
+    try {
+      const stored = await insertConsentRecord({
+        email,
+        referenceId,
+        productLabel,
+        buyerType,
+      });
+      neonConsentId = stored.consentId;
+    } catch (err) {
+      console.error('digital-consent Neon insert failed:', err);
+    }
+  }
+
   const stripeResult = await persistConsentOnStripeCustomer({
     email,
     consentId: record.consentId,
     consentedAt,
     referenceId,
     buyerType,
+    consentText,
+    neonConsentId,
   });
 
   const auditBody = [
@@ -152,8 +189,8 @@ export async function POST(request: NextRequest) {
     '',
     `stripePersist=${stripeResult.ok ? 'ok' : 'fail'} ${stripeResult.detail}`,
     '',
-    'Checkbox-tekst:',
-    DIGITAL_CONSENT_CHECKBOX_LABEL,
+    'Vastgelegde tekst:',
+    consentTextForBuyerType(buyerType),
   ].join('\n');
 
   const mailOk = await sendConsentAuditEmail(auditBody);

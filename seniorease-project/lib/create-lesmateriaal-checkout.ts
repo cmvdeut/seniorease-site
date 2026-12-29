@@ -12,6 +12,13 @@ export async function createLesmateriaalCheckoutSession(params: {
   email: string;
   referenceId: string;
   consented: boolean;
+  buyerType?: 'consumer' | 'organization';
+  declarations?: {
+    consumerDirect?: boolean;
+    consumerWithdrawal?: boolean;
+    terms?: boolean;
+    business?: boolean;
+  };
 }): Promise<CreateCheckoutResult> {
   try {
     const response = await fetch('/api/lesmateriaal/create-checkout', {
@@ -22,6 +29,8 @@ export async function createLesmateriaalCheckoutSession(params: {
         referenceId: params.referenceId,
         consented: params.consented,
         consentVersion: DIGITAL_CONSENT_VERSION,
+        buyerType: params.buyerType,
+        declarations: params.declarations,
       }),
     });
     const data = (await response.json()) as {

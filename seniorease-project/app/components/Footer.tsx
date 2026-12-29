@@ -30,6 +30,7 @@ const contactCol = [
   { href: '/contact', label: 'Contact' },
   { href: '/voorwaarden', label: 'Voorwaarden' },
   { href: '/privacy', label: 'Privacy' },
+  { href: '/herroepen', label: 'Herroepen' },
 ];
 
 const socials = [

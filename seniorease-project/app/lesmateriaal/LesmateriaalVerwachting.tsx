@@ -40,7 +40,7 @@ export function LesmateriaalVerwachting() {
       <p className="text-navy/70 text-senior-base leading-relaxed max-w-2xl mb-8">
         U hoeft geen IT-docent te zijn. SeniorEase levert kant-en-klaar activiteiten- en
         lesmateriaal voor <strong>vrijwilligers en begeleiders</strong> — voor een lesreeks of
-        een Doe-Middag in het buurthuis, de bibliotheek of bij een vereniging. Download, print
+        een Doe-Middag in de bibliotheek, het buurthuis, het inloophuis of een andere organisatie. Download, print
         en ga aan de slag wanneer het u uitkomt.
       </p>
 

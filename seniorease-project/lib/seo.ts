@@ -345,6 +345,7 @@ export const organizationSchema = {
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Leimuiden',
+    addressRegion: 'Zuid-Holland',
     addressCountry: 'NL',
   },
   vatID: 'NL05581413B67',

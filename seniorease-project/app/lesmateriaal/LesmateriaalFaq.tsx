@@ -11,7 +11,7 @@ export const LESMATERIAAL_FAQ = [
   {
     question: 'Voor welke organisaties is het lesmateriaal bedoeld?',
     answer:
-      'Voor bibliotheken, buurthuizen, clubhuizen, seniorenverenigingen en andere organisaties die digitale lessen of een Doe-Middag voor senioren willen aanbieden — met een eigen begeleider of vrijwilliger. U koopt kant-en-klaar activiteiten- en lesmateriaal (PDF) om te downloaden en te printen; geen online cursusplatform.',
+      'Voor bibliotheken, buurthuizen, inloophuizen en andere organisaties die digitale lessen of een Doe-Middag voor senioren willen aanbieden — met een eigen begeleider of vrijwilliger. U koopt kant-en-klaar activiteiten- en lesmateriaal (PDF) om te downloaden en te printen; geen online cursusplatform.',
   },
   {
     question: 'Wat is een Doe-Middag?',
@@ -25,7 +25,7 @@ export const LESMATERIAAL_FAQ = [
   },
   {
     question: 'Kan ik één middag doen, of moet het een hele cursus zijn?',
-    answer: `U kiest zelf. Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is handig voor één Doe-Middag. Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen — geschikt voor meerdere Doe-Middagen of een korte cursus. Het organisatiepakket (${formatPrijs(ORG_COMPLEET_PRIJS)}) geeft alle thema's A–H voor uw locatie.`,
+    answer: `U kiest zelf. Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is handig voor één Doe-Middag. Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen — geschikt voor meerdere Doe-Middagen of een korte cursus. De Basisbundel A–G (${formatPrijs(ORG_COMPLEET_PRIJS)}) geeft de themapakketten A–G voor uw locatie, inclusief Computer & laptop — basis.`,
   },
   {
     question: 'Kan een vrijwilliger de lessen of Doe-Middag geven?',
@@ -39,11 +39,11 @@ export const LESMATERIAAL_FAQ = [
   },
   {
     question: 'Wat zit er in een SeniorEase-lespakket?',
-    answer: `Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen van 90 minuten over één thema — kant-en-klaar activiteiten- en lesmateriaal als PDF. Vaak vindt u onder meer een draaiboek, oefentaken of deelnemerskaart, zaalchecklist en soms beamer-PDF — de precieze onderdelen verschillen per pakket. Bekijk daarom altijd de pakketpagina. Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is één lesmiddag; het organisatiepakket (${formatPrijs(ORG_COMPLEET_PRIJS)}) bevat alle themapakketten A–H plus begeleidersgids.`,
+    answer: `Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen van 90 minuten over één thema — kant-en-klaar activiteiten- en lesmateriaal als PDF. Vaak vindt u onder meer een draaiboek, oefentaken of deelnemerskaart, zaalchecklist en soms beamer-PDF — de precieze onderdelen verschillen per pakket. Bekijk daarom altijd de pakketpagina. Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is één lesmiddag; de Basisbundel A–G (${formatPrijs(ORG_COMPLEET_PRIJS)}) bevat de themapakketten A–G plus begeleidersgids.`,
   },
   {
     question: 'Mag ik het lesmateriaal printen voor deelnemers?',
-    answer: `Ja, binnen de gebruikslicentie. Bij een themapakket of losse les: voor eigen gebruik of één lesgroep (bijv. met familie, vrienden of een kleine groep op locatie). Bij het organisatiepakket (${formatPrijs(ORG_COMPLEET_PRIJS)}): gebruik op één locatie voor meerdere lesgroepen; printen voor deelnemers op die locatie is toegestaan.`,
+    answer: `Ja, binnen de gebruikslicentie. Bij een themapakket of losse les: voor eigen gebruik of één lesgroep (bijv. met familie, vrienden of een kleine groep op locatie). Bij de Basisbundel A–G (${formatPrijs(ORG_COMPLEET_PRIJS)}): gebruik op één locatie voor meerdere lesgroepen; printen voor deelnemers op die locatie is toegestaan.`,
   },
   {
     question: 'Hoe ontvang ik het lesmateriaal na aankoop?',
@@ -52,7 +52,7 @@ export const LESMATERIAAL_FAQ = [
   },
   {
     question: 'Wat is het verschil tussen losse les, themapakket en organisatiepakket?',
-    answer: `Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is één lesmiddag van 90 minuten — handig om te proberen. Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen over één thema (bijv. WhatsApp). Het organisatiepakket (${formatPrijs(ORG_COMPLEET_PRIJS)}) geeft alle thema's, printrechten voor uw locatie(s) en de begeleidersgids.`,
+    answer: `Een losse les (${formatPrijs(LOSSE_LES_PRIJS)}) is één lesmiddag van 90 minuten — handig om te proberen. Een themapakket (${formatPrijs(PAKKET_PRIJS)}) bevat vier aansluitende lessen over één thema (bijv. WhatsApp). De Basisbundel A–G (${formatPrijs(ORG_COMPLEET_PRIJS)}) geeft de thema's A–G, printrechten voor één locatie en de begeleidersgids.`,
   },
   {
     question: 'Is er een abonnement of maandelijkse kosten?',
@@ -65,9 +65,9 @@ export const LESMATERIAAL_FAQ = [
       'Nee. Print op tafel is de basis — deelnemers oefenen op hun eigen telefoon, tablet of computer. Heeft uw zaal een beamer? Dan kunt u optioneel een beamer-PDF gebruiken (inbegrepen bij aankoop, waar beschikbaar).',
   },
   {
-    question: 'Zit pakket H (AI) in het organisatiepakket?',
+    question: 'Zit pakket H (AI) in de Basisbundel A–G?',
     answer:
-      'Ja. Het compleet organisatiepakket bevat alle themapakketten A–H, inclusief AI in het dagelijks leven (pakket H) en internet op telefoon/tablet (pakket G), plus beamer-PDF\'s per les (print blijft de basis).',
+      'Nee. Nieuwe bundelbestellingen leveren A–G, inclusief Computer & laptop — basis en internet op telefoon/tablet (pakket G). Pakket H blijft apart te bestellen. Wie eerder het complete organisatiepakket A–H kocht, houdt die levering inclusief H.',
   },
   {
     question: 'Is dit een online cursus?',
@@ -77,7 +77,7 @@ export const LESMATERIAAL_FAQ = [
   {
     question: 'Wat mag ik met het lesmateriaal doen?',
     answer:
-      'Themapakket of losse les: voor eigen gebruik of één lesgroep. Organisatie-licentie (compleet pakket): gebruik op één locatie voor meerdere lesgroepen; printen voor deelnemers op die locatie is toegestaan. Doorverkoop, openbaar online delen of gebruik op andere locaties is niet toegestaan. Zie ook de gebruikslicentie op deze pagina.',
+      'Themapakket of losse les: voor eigen gebruik of één lesgroep. Organisatie-licentie (Basisbundel A–G): gebruik op één locatie voor meerdere lesgroepen; printen voor deelnemers op die locatie is toegestaan. Doorverkoop, openbaar online delen of gebruik op andere locaties is niet toegestaan. Zie ook de gebruikslicentie op deze pagina.',
   },
   {
     question: 'Zijn de prijzen inclusief BTW?',
@@ -87,7 +87,7 @@ export const LESMATERIAAL_FAQ = [
   {
     question: 'Kan ik een factuur krijgen?',
     answer:
-      'Ja. Voor bibliotheken, buurthuizen en stichtingen maken we graag een officiële factuur op — vóór of na betaling. Neem contact op met naam en gegevens van uw organisatie. Online betalen via iDEAL of creditcard kan ook; het Stripe-bewijs is geen formele factuur.',
+      'Ja. Voor bibliotheken, buurthuizen, inloophuizen en andere organisaties maken we graag een officiële factuur op — vóór of na betaling. Neem contact op met naam en gegevens van uw organisatie. Online betalen via iDEAL of creditcard kan ook; het Stripe-bewijs is geen formele factuur.',
   },
 ] as const;
 

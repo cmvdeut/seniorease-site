@@ -30,11 +30,18 @@ type Props = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
+/** Het vierlessenpakket houdt bestel-slug pakket-b. De publieke pagina staat apart. */
+function pakketPublicPath(slug: string): string {
+  return slug === 'pakket-b' ? '/lesmateriaal/computer-laptop-basis' : `/lesmateriaal/${slug}`;
+}
+
 /** Stripe-env op runtime (Vercel), niet alleen bij build inbakken */
 export const dynamic = 'force-dynamic';
 
 export async function generateStaticParams() {
-  return listRoutablePakketten().map((p) => ({ slug: p.slug }));
+  return listRoutablePakketten()
+    .filter((p) => p.slug !== 'pakket-b')
+    .map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -43,7 +50,7 @@ export async function generateMetadata({ params }: Props) {
   if (!pakket) return {};
   const seo = getLesmateriaalSeoOverride(slug);
   return buildPageMetadata({
-    path: `/lesmateriaal/${slug}`,
+    path: pakketPublicPath(slug),
     title: seo?.title ?? `Pakket ${pakket.code}: ${pakket.title}`,
     description:
       seo?.description ??
@@ -56,6 +63,7 @@ export default async function LesmateriaalPakketPage({ params, searchParams }: P
   const { slug } = await params;
   const pakket = getPakketBySlug(slug);
   if (!pakket) notFound();
+  const pagePath = pakketPublicPath(slug);
 
   const sp = (await searchParams) ?? {};
   const bestelRaw = sp.bestel;
@@ -104,7 +112,7 @@ export default async function LesmateriaalPakketPage({ params, searchParams }: P
       price: pakket.price.toFixed(2),
       priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
-      url: `${SITE_URL}/lesmateriaal/${slug}`,
+      url: `${SITE_URL}${pagePath}`,
       seller: brandSellerSchema,
     },
   };
@@ -134,6 +142,7 @@ export default async function LesmateriaalPakketPage({ params, searchParams }: P
             <h1 className="font-serif text-navy text-[1.85rem] sm:text-[2.2rem] font-semibold leading-tight">
               {pakket.title}
             </h1>
+            <p className="text-navy/75 text-senior-sm font-semibold mt-2 mb-0">Nederlands</p>
           </div>
         </div>
 
@@ -215,7 +224,7 @@ export default async function LesmateriaalPakketPage({ params, searchParams }: P
                   <li key={les.code}>
                     {preferLos ? (
                       <Link
-                        href={`/lesmateriaal/${slug}?bestel=los&les=${encodeURIComponent(les.code)}#bestellen-los`}
+                        href={`${pagePath}?bestel=los&les=${encodeURIComponent(les.code)}#bestellen-los`}
                         className={`flex gap-3 items-center text-navy text-senior-sm sm:text-senior-base rounded-senior border px-4 py-3 min-h-touch transition-colors ${
                           selected
                             ? 'border-gold bg-gold/10'
@@ -286,7 +295,7 @@ export default async function LesmateriaalPakketPage({ params, searchParams }: P
           <p className="text-navy/70 text-senior-sm leading-relaxed mb-6">
             {preferLos
               ? `PDF voor één lesmiddag — ${formatPrijs(LOSSE_LES_PRIJS)}. Digitaal per e-mail.`
-              : 'Digitaal lesboek (PDF) per e-mail — download, print en geef les. Geen online cursus. Geschikt voor bibliotheken, buurthuizen en particulieren.'}
+              : 'Digitaal lesboek (PDF) per e-mail — download, print en geef les. Geen online cursus. Geschikt voor bibliotheken, buurthuizen, inloophuizen en andere organisaties.'}
           </p>
           <LesmateriaalPakketBestelPanel
             slug={slug}

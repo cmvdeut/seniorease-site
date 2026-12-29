@@ -8,7 +8,12 @@ import {
   insertConsentRecord,
   isConsentCheckoutSourceColumnAvailable,
 } from '@/lib/lesmateriaal-consent-store';
-import { DIGITAL_CONSENT_VERSION } from '@/lib/digital-delivery-consent';
+import {
+  DIGITAL_CONSENT_VERSION,
+  declarationsComplete,
+  parseConsentDeclarations,
+} from '@/lib/digital-delivery-consent';
+import type { CatalogBuyerType } from '@/lib/lesmateriaal-checkout-catalog';
 import { createLesmateriaalCheckoutSession } from '@/lib/lesmateriaal-checkout-payment-methods';
 import { getSiteBaseUrl } from '@/lib/site-base-url';
 import {
@@ -114,7 +119,18 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  if (!consented) {
+  const requestedBuyerType =
+    data.buyerType === 'consumer' || data.buyerType === 'organization'
+      ? (data.buyerType as CatalogBuyerType)
+      : null;
+  const declarations = parseConsentDeclarations(data.declarations);
+  if (!requestedBuyerType) {
+    return NextResponse.json(
+      { ok: false, error: 'Geef aan of u als organisatie of als consument koopt.' },
+      { status: 400 },
+    );
+  }
+  if (!consented || !declarationsComplete(requestedBuyerType, declarations)) {
     return NextResponse.json(
       { ok: false, error: 'Toestemming voor directe digitale levering is verplicht.' },
       { status: 400 },
@@ -144,7 +160,7 @@ export async function POST(request: NextRequest) {
       email,
       referenceId: catalog.referenceId,
       productLabel: catalog.productLabel,
-      buyerType: catalog.buyerType,
+      buyerType: requestedBuyerType,
       checkoutSource: 'sessions_live_test',
     });
   } catch (err) {
@@ -176,7 +192,7 @@ export async function POST(request: NextRequest) {
     referenceId: catalog.referenceId,
     consentVersion: consent.consentVersion,
     consentHash: consent.consentTextHash,
-    buyerType: catalog.buyerType,
+    buyerType: requestedBuyerType,
   });
 
   let session: Stripe.Checkout.Session;

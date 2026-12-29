@@ -12,8 +12,16 @@ export const LESMATERIAAL_LICENTIE_ITEMS = [
     text: 'Voor eigen gebruik of één lesgroep (bijv. met familie, vrienden of een kleine groep op locatie).',
   },
   {
-    title: 'Organisatie-licentie (compleet pakket A–H)',
-    text: 'Gebruik op één locatie (bibliotheek, buurthuis, wijkcentrum) voor meerdere lesgroepen. Printen voor deelnemers op die locatie is toegestaan.',
+    title: 'Organisatie-licentie (Basisbundel A–G)',
+    text: 'Gebruik op één locatie (bibliotheek, buurthuis, wijkcentrum) voor meerdere lesgroepen. Printen voor deelnemers op die locatie is toegestaan. Inclusief Computer & laptop — basis. De achtlessencursus Digitale zelfredzaamheid is een aparte licentie.',
+  },
+  {
+    title: 'Eerdere aankopen A–H',
+    text: 'Wie eerder het complete organisatiepakket A–H kocht, houdt die levering en rechten, inclusief Pakket H.',
+  },
+  {
+    title: 'Pakket B – Digitale zelfredzaamheid',
+    text: 'Lesmateriaal in het Nederlands: eenmalige organisatielicentie van €199 inclusief btw voor één locatie, met onbeperkt hergebruik en afdrukrechten voor eigen deelnemers. Levering als ZIP.',
   },
   {
     title: 'ChatGPT — compleet lespakket',

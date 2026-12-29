@@ -12,7 +12,13 @@ export async function registerDigitalConsent(params: {
   email: string;
   referenceId: string;
   productLabel: string;
-  buyerType?: DigitalConsentBuyerType;
+  buyerType: DigitalConsentBuyerType;
+  declarations: {
+    consumerDirect?: boolean;
+    consumerWithdrawal?: boolean;
+    terms?: boolean;
+    business?: boolean;
+  };
 }): Promise<RegisterConsentResult> {
   try {
     const response = await fetch('/api/lesmateriaal/digital-consent', {
@@ -22,7 +28,8 @@ export async function registerDigitalConsent(params: {
         email: params.email,
         referenceId: params.referenceId,
         productLabel: params.productLabel,
-        buyerType: params.buyerType ?? 'consumer',
+        buyerType: params.buyerType,
+        declarations: params.declarations,
         consented: true,
       }),
     });

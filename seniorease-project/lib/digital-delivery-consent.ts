@@ -17,6 +17,8 @@ export {
   DIGITAL_CONSENT_EMAIL_CONFIRMATION,
   consentTextForBuyerType,
   consentEmailConfirmationForBuyerType,
+  declarationsComplete,
+  parseConsentDeclarations,
 } from '@/lib/digital-delivery-consent-text';
 
 export type DigitalConsentBuyerType = ConsentBuyerType;

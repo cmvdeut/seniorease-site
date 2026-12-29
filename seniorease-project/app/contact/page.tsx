@@ -208,8 +208,8 @@ export default function ContactPage() {
               <dd className="inline m-0">42201315</dd>
             </div>
             <div>
-              <dt className="font-semibold text-gray-900 inline">Vestigingsplaats: </dt>
-              <dd className="inline m-0">Leimuiden</dd>
+              <dt className="font-semibold text-gray-900 inline">Vestigingsadres: </dt>
+              <dd className="inline m-0">Leimuiden, Zuid-Holland</dd>
             </div>
             <div>
               <dt className="font-semibold text-gray-900 inline">Btw-id: </dt>

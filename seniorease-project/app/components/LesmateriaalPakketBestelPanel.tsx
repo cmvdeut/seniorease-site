@@ -12,6 +12,12 @@ import {
 import { registerDigitalConsent } from '@/lib/register-digital-consent';
 import { createLesmateriaalCheckoutSession } from '@/lib/create-lesmateriaal-checkout';
 import {
+  EMPTY_CONSENT_DECLARATIONS,
+  declarationsComplete,
+  type ConsentBuyerType,
+  type ConsentDeclarations,
+} from '@/lib/digital-delivery-consent-text';
+import {
   formatPrijs,
   lessonDisplayCode,
   LOSSE_LES_PRIJS,
@@ -59,7 +65,10 @@ export default function LesmateriaalPakketBestelPanel({
   const [email, setEmail] = useState('');
   const [lessonCode, setLessonCode] = useState(resolvedInitial);
   const [error, setError] = useState('');
-  const [consent, setConsent] = useState(false);
+  const [buyerType, setBuyerType] = useState<ConsentBuyerType | ''>('');
+  const [declarations, setDeclarations] = useState<ConsentDeclarations>({
+    ...EMPTY_CONSENT_DECLARATIONS,
+  });
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -78,8 +87,16 @@ export default function LesmateriaalPakketBestelPanel({
       setError('Vul een geldig e-mailadres in — daar sturen we de download naartoe.');
       return null;
     }
-    if (!consent) {
-      setError('Bevestig de toestemming voor directe digitale levering om verder te gaan.');
+    if (!buyerType) {
+      setError('Geef aan of u als organisatie of als consument koopt.');
+      return null;
+    }
+    if (!declarationsComplete(buyerType, declarations)) {
+      setError(
+        buyerType === 'organization'
+          ? 'Bevestig de zakelijke verklaring om verder te gaan.'
+          : 'Bevestig beide verklaringen en de voorwaarden om verder te gaan.',
+      );
       return null;
     }
     return trimmed;
@@ -98,6 +115,8 @@ export default function LesmateriaalPakketBestelPanel({
         email: trimmed,
         referenceId,
         consented: true,
+        buyerType: buyerType || undefined,
+        declarations,
       });
       if (!created.ok) {
         setBusy(false);
@@ -131,7 +150,8 @@ export default function LesmateriaalPakketBestelPanel({
       email: trimmed,
       referenceId,
       productLabel: label,
-      buyerType: 'consumer',
+      buyerType: buyerType as ConsentBuyerType,
+      declarations,
     });
     if (!registered.ok) {
       setBusy(false);
@@ -170,6 +190,8 @@ export default function LesmateriaalPakketBestelPanel({
         email: trimmed,
         referenceId,
         consented: true,
+        buyerType: buyerType || undefined,
+        declarations,
       });
       if (!created.ok) {
         setBusy(false);
@@ -203,7 +225,8 @@ export default function LesmateriaalPakketBestelPanel({
       email: trimmed,
       referenceId,
       productLabel: label,
-      buyerType: 'consumer',
+      buyerType: buyerType as ConsentBuyerType,
+      declarations,
     });
     if (!registered.ok) {
       setBusy(false);
@@ -248,9 +271,11 @@ export default function LesmateriaalPakketBestelPanel({
           </div>
 
           <DigitalDeliveryConsent
-            checked={consent}
-            onChange={setConsent}
-            id="pakket-digital-consent"
+            buyerType={buyerType}
+            onBuyerTypeChange={setBuyerType}
+            declarations={declarations}
+            onDeclarationsChange={setDeclarations}
+            idPrefix="pakket-digital-consent"
           />
 
           {error && (

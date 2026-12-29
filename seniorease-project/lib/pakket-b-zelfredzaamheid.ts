@@ -39,12 +39,12 @@ export const PAKKET_B_COMBINATIE_PRICE_ENV =
 export const PAKKET_B_NL_PRIVATE_DIR = 'pakket-b-zelfredzaamheid';
 
 /**
- * Release 1: nieuwe verkoop van alle cursusuitvoeringen blijft dicht.
+ * Release 2: alle drie cursusuitvoeringen zijn commercieel voorbereid.
  * Levering van reeds betaalde bestellingen hangt niet van deze vlaggen af.
  */
-export const PAKKET_B_NL_SALES_ENABLED = false;
-export const PAKKET_B_AR_NL_SALES_ENABLED = false;
-export const PAKKET_B_COMBINATIE_SALES_ENABLED = false;
+export const PAKKET_B_NL_SALES_ENABLED = true;
+export const PAKKET_B_AR_NL_SALES_ENABLED = true;
+export const PAKKET_B_COMBINATIE_SALES_ENABLED = true;
 
 /** Aliassen blijven dicht. Alleen de canonieke productcodes zijn geldig. */
 export const PAKKET_B_BLOCKED_REFERENCES = [

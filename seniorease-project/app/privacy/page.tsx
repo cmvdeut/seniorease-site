@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { COMPANY } from '@/lib/company';
+import { COMPANY, companyLocationLine } from '@/lib/company';
 
 export default function PrivacyPage() {
   return (
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
                   </div>
                   <div>
                     <h3 className="text-senior-lg font-bold text-gray-800 mb-2">
-                      1.2 Digitale lesmaterialen (A–H en ChatGPT)
+                      1.2 Digitale lesmaterialen (A–G, eerdere A–H-aankopen, Pakket B en ChatGPT)
                     </h3>
                     <p className="mb-2">Bij bestelling verwerken wij onder meer:</p>
                     <ul className="list-disc list-inside ml-4 space-y-1">
@@ -67,6 +67,8 @@ export default function PrivacyPage() {
                         Toestemming voor directe digitale levering (vastgelegd bij bestelling)
                       </li>
                       <li>Technische downloadtokens (tijdelijke, beveiligde links)</li>
+                      <li>Of u als organisatie of als consument koopt</li>
+                      <li>Gegevens uit een herroepingsverzoek (naam, e-mail, bestelling)</li>
                     </ul>
                   </div>
                   <div>
@@ -125,7 +127,12 @@ export default function PrivacyPage() {
                     </li>
                     <li>
                       <strong>Brevo</strong> — verzenden van order- en downloadmails (en
-                      eventuele auditbevestiging van digitale toestemming)
+                      eventuele auditbevestiging van digitale toestemming) en
+                      ontvangstbevestigingen van herroepingsverzoeken
+                    </li>
+                    <li>
+                      <strong>Neon</strong> — opslag van toestemming en leverstatus bij de
+                      bestelling
                     </li>
                     <li>
                       <strong>Google Play</strong> — in-app-aankoop Mijn Bibliotheek
@@ -232,8 +239,9 @@ export default function PrivacyPage() {
                   7. Verantwoordelijke
                 </h2>
                 <p className="text-senior-base text-gray-700">
-                  {COMPANY.legalName} (KvK {COMPANY.kvk}), vestigingsplaats {COMPANY.city}.{' '}
-                  {COMPANY.brandName} is een merk van {COMPANY.legalName}.
+                  {COMPANY.legalName} (KvK {COMPANY.kvk}
+                  {COMPANY.btwId ? `, btw-id ${COMPANY.btwId}` : ''}), vestigingsadres{' '}
+                  {companyLocationLine()}. {COMPANY.brandName} is een merk van {COMPANY.legalName}.
                 </p>
               </section>
 

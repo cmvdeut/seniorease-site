@@ -49,7 +49,7 @@ export function LesmateriaalLicentieBlok({ variant = 'default' }: Props) {
           </li>
         ))}
       </ul>
-      <p className="text-navy/55 text-senior-xs leading-relaxed">{LESMATERIAAL_LICENTIE_FOOTER}</p>
+      <p className="text-navy/75 text-senior-xs leading-relaxed">{LESMATERIAAL_LICENTIE_FOOTER}</p>
     </section>
   );
 }

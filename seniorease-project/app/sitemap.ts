@@ -101,8 +101,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry('/tools', 0.8, LM.toolsGoLive),
     entry('/lesmateriaal', 0.9, LM.geoRound, 'weekly'),
     ...LESMATERIAAL_PAKKETTEN.map((p) =>
-      entry(`/lesmateriaal/${p.slug}`, 0.85, LM.geoRound),
+      entry(
+        p.slug === 'pakket-b' ? '/lesmateriaal/computer-laptop-basis' : `/lesmateriaal/${p.slug}`,
+        0.85,
+        LM.geoRound,
+      ),
     ),
+    entry('/lesmateriaal/pakket-b', 0.9, LM.geoRound, 'weekly'),
     entry('/lesmateriaal/chatgpt', 0.85, LM.geoRound, 'weekly'),
     entry('/lesmateriaal/begeleiders', 0.75, LM.lesmateriaalSupport),
     entry('/lesmateriaal/interessepeiling', 0.6, LM.lesmateriaalNov),

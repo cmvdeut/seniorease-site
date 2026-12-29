@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { COMPANY, companyBtwLine } from '@/lib/company';
+import { COMPANY, companyBtwLine, companyLocationLine } from '@/lib/company';
 
 export default function VoorwaardenPage() {
   const lastUpdate = new Date().toLocaleDateString('nl-NL', {
@@ -157,8 +157,19 @@ export default function VoorwaardenPage() {
               </p>
               <ul className="list-disc list-inside ml-1 space-y-1">
                 <li>
-                  <strong>Lesmaterialen A–H</strong> — themapakketten en losse lessen (PDF’s) en
-                  het compleet organisatiepakket A–H
+                  <strong>Lesmaterialen A–H</strong> — themapakketten en losse lessen (PDF’s)
+                </li>
+                <li>
+                  <strong>Basisbundel A–G</strong> — nieuwe organisatiebundel met de bestaande
+                  themapakketten A–G, inclusief Computer & laptop — basis
+                </li>
+                <li>
+                  <strong>Eerdere aankopen A–H</strong> — wie eerder het complete
+                  organisatiepakket A–H kocht, houdt die levering inclusief Pakket H
+                </li>
+                <li>
+                  <strong>Pakket B – Digitale zelfredzaamheid</strong> — Nederlandse
+                  achtlessencursus als ZIP, met organisatielicentie voor één locatie
                 </li>
                 <li>
                   <strong>ChatGPT-lespakket</strong> — één compleet cursusprogramma (ZIP met
@@ -183,6 +194,13 @@ export default function VoorwaardenPage() {
                   themapakketten A–H
                 </Link>{' '}
                 en{' '}
+                <Link
+                  href="/lesmateriaal/pakket-b"
+                  className="text-gold hover:text-gold-light font-semibold underline underline-offset-2"
+                >
+                  Pakket B – Digitale zelfredzaamheid
+                </Link>
+                {' '}en{' '}
                 <Link
                   href="/lesmateriaal/chatgpt"
                   className="text-gold hover:text-gold-light font-semibold underline underline-offset-2"
@@ -232,17 +250,47 @@ export default function VoorwaardenPage() {
               </div>
               <div>
                 <h3 className="font-semibold text-navy mb-2 text-senior-base">
-                  4.3 Organisatielicentie A–H — één locatie
+                  4.3 Basisbundel A–G — één locatie
                 </h3>
                 <p className="mb-2">
-                  Het organisatiepakket A–H geeft gebruiksrecht voor{' '}
+                  De Basisbundel A–G geeft gebruiksrecht voor{' '}
                   <strong>één fysieke locatie</strong> (bijvoorbeeld één bibliotheekvestiging of
-                  buurthuis), met meerdere lesgroepen en begeleiders op die locatie, voor zover
-                  de productpagina dat beschrijft.
+                  buurthuis), met meerdere lesgroepen en begeleiders op die locatie. De bundel
+                  bevat de bestaande themapakketten A–G, inclusief Computer & laptop — basis.
+                  De achtlessencursus Digitale zelfredzaamheid zit daar niet in.
                 </p>
                 <p>
                   Niet toegestaan: doorverkoop, openbaar online delen, of structureel gebruik op
                   andere locaties zonder aparte licentie.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-navy mb-2 text-senior-base">
+                  4.4 Eerdere organisatielicentie A–H
+                </h3>
+                <p>
+                  Wie eerder het complete organisatiepakket A–H kocht, houdt het gebruiksrecht
+                  en de levering van die aankoop, inclusief Pakket H.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-navy mb-2 text-senior-base">
+                  4.5 Pakket B – Digitale zelfredzaamheid
+                </h3>
+                <p className="mb-2">
+                  Digitale zelfredzaamheid is een organisatielicentie voor één locatie, met
+                  onbeperkt hergebruik voor eigen lesgroepen, afdrukrechten voor eigen
+                  deelnemers en gebruik door meerdere begeleiders op die locatie. Levering
+                  gebeurt als ZIP. Na het uitpakken opent u eerst Start hier.
+                </p>
+                <p className="mb-2">
+                  Lesmateriaal in het Nederlands kost eenmalig €199 inclusief btw.
+                  Tweetalig lesmateriaal: Arabisch en Nederlands kost eenmalig €299
+                  inclusief btw. Beide taaluitvoeringen samen kosten eenmalig €399
+                  inclusief btw en leveren beide ZIP-bestanden.
+                </p>
+                <p>
+                  Voor meerdere locaties geldt een offerte.
                 </p>
               </div>
               <p>
@@ -273,8 +321,10 @@ export default function VoorwaardenPage() {
               <div>
                 <h3 className="font-semibold text-navy mb-2 text-senior-base">5.2 Levering</h3>
                 <p>
-                  Na geslaagde betaling krijgt u toegang tot downloadlinks op de bedanktpagina en
-                  per e-mail. Links zijn beperkt geldig; sla de bestanden op uw eigen computer op.
+                  Na geslaagde betaling krijgt u een bevestigingsmail. Daarna kunt u de
+                  downloadlinks zelf starten, op de bedanktpagina en in die mail. Links zijn
+                  beperkt geldig; sla de bestanden op uw eigen computer op. Pakket B –
+                  Digitale zelfredzaamheid wordt als ZIP geleverd.
                 </p>
               </div>
               <div>
@@ -322,12 +372,19 @@ export default function VoorwaardenPage() {
                   leveren, én uw erkenning dat u het herroepingsrecht verliest zodra de levering is
                   begonnen — voor zover de wet dat toestaat. Die toestemming is niet vooraf
                   aangevinkt en wordt vastgelegd bij de bestelling. U ontvangt een bevestiging
-                  per e-mail.
+                  per e-mail, voordat u zelf de download start.
                 </p>
-                <p>
+                <p className="mb-2">
                   <strong>Zonder</strong> die toestemming starten wij de directe digitale levering
                   niet via deze checkout. Wij schrijven niet dat het herroepingsrecht “automatisch”
                   vervalt zonder deze stappen.
+                </p>
+                <p>
+                  Een herroepingsverzoek kunt u indienen via de{' '}
+                  <Link href="/herroepen" className="text-gold hover:text-gold-light font-semibold underline underline-offset-2">
+                    online herroepingsfunctie
+                  </Link>
+                  . U ontvangt daarvan een ontvangstbevestiging.
                 </p>
               </div>
               <div>
@@ -369,7 +426,7 @@ export default function VoorwaardenPage() {
                 <br />
                 KvK: {COMPANY.kvk}
                 <br />
-                Vestigingsplaats: {COMPANY.city}
+                Vestigingsadres: {companyLocationLine()}
                 {btwLine ? (
                   <>
                     <br />
@@ -404,10 +461,6 @@ export default function VoorwaardenPage() {
                 Heeft u een klacht over een bestelling of download? Mail {COMPANY.emailSupport} met
                 uw bestelgegevens. Wij reageren zo spoedig mogelijk, doorgaans binnen 1–2
                 werkdagen.
-              </p>
-              <p className="text-navy/60 text-senior-xs m-0">
-                Open punt: een volledig vestigingsadres (straat en huisnummer) is nog niet voor
-                publicatie aangeleverd en staat daarom niet op deze pagina.
               </p>
             </div>
           </section>

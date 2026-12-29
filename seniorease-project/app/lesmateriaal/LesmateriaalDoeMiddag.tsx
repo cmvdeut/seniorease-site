@@ -48,7 +48,7 @@ export function LesmateriaalDoeMiddag() {
               <li>Een gezellige, laagdrempelige groepsactiviteit</li>
               <li>Samen ontdekken en direct uitproberen</li>
               <li>Deelnemers oefenen met hun eigen apparaten</li>
-              <li>Geschikt voor buurthuizen, wijkcentra en seniorenverenigingen</li>
+              <li>Geschikt voor bibliotheken, buurthuizen, inloophuizen en andere organisaties</li>
             </ul>
           </div>
         </li>

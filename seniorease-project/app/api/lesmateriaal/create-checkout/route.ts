@@ -7,11 +7,18 @@ import {
 } from '@/lib/lesmateriaal-checkout-catalog';
 import { isCheckoutSessionsMode } from '@/lib/lesmateriaal-checkout-mode';
 import {
+  isPakketBCheckoutBlocked,
+  isProductSpecificSessionsReference,
+} from '@/lib/pakket-b-zelfredzaamheid';
+import type { CatalogBuyerType } from '@/lib/lesmateriaal-checkout-catalog';
+import {
   bindConsentToStripeSession,
   insertConsentRecord,
 } from '@/lib/lesmateriaal-consent-store';
 import {
   DIGITAL_CONSENT_VERSION,
+  declarationsComplete,
+  parseConsentDeclarations,
 } from '@/lib/digital-delivery-consent';
 import { createLesmateriaalCheckoutSession } from '@/lib/lesmateriaal-checkout-payment-methods';
 import { getSiteBaseUrl } from '@/lib/site-base-url';
@@ -40,7 +47,23 @@ function isValidEmail(value: string): boolean {
  * Alleen actief als LESMATERIAAL_CHECKOUT_MODE=sessions.
  */
 export async function POST(request: NextRequest) {
-  if (!isCheckoutSessionsMode()) {
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ ok: false, error: 'Ongeldige aanvraag' }, { status: 400 });
+  }
+
+  const data = body as Record<string, unknown>;
+  const referenceIdEarly =
+    typeof data.referenceId === 'string' ? data.referenceId.trim() : '';
+  const productSpecific = isProductSpecificSessionsReference(referenceIdEarly);
+
+  if (isPakketBCheckoutBlocked(referenceIdEarly)) {
+    return NextResponse.json({ ok: false, error: 'Onbekend product' }, { status: 400 });
+  }
+
+  if (!isCheckoutSessionsMode() && !productSpecific) {
     return NextResponse.json(
       {
         ok: false,
@@ -57,27 +80,15 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: 'Ongeldige aanvraag' }, { status: 400 });
-  }
-
-  const data = body as Record<string, unknown>;
   const email = typeof data.email === 'string' ? data.email.trim().toLowerCase() : '';
   const referenceId = typeof data.referenceId === 'string' ? data.referenceId.trim() : '';
   const consented = data.consented === true;
-
-  // Release 1: bestaande winkel blijft. Nieuwe A–G- en cursusverkoop blijft dicht.
-  if (
-    referenceId === 'basis_ag' ||
-    referenceId.toLowerCase().includes('zelfredzaamheid')
-  ) {
-    return NextResponse.json({ ok: false, error: 'Onbekend product' }, { status: 400 });
-  }
   const clientVersion =
     typeof data.consentVersion === 'string' ? data.consentVersion.trim() : '';
+  const requestedBuyerType =
+    data.buyerType === 'consumer' || data.buyerType === 'organization'
+      ? (data.buyerType as CatalogBuyerType)
+      : null;
 
   if (!consented) {
     return NextResponse.json(
@@ -100,6 +111,29 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: false, error: 'Onbekend product' }, { status: 400 });
   }
 
+  if (!requestedBuyerType) {
+    return NextResponse.json(
+      { ok: false, error: 'Geef aan of u als organisatie of als consument koopt.' },
+      { status: 400 },
+    );
+  }
+
+  const declarations = parseConsentDeclarations(data.declarations);
+  if (!declarationsComplete(requestedBuyerType, declarations)) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error:
+          requestedBuyerType === 'organization'
+            ? 'Bevestig de zakelijke verklaring om verder te gaan.'
+            : 'Bevestig beide verklaringen en de voorwaarden om verder te gaan.',
+      },
+      { status: 400 },
+    );
+  }
+
+  const buyerType = requestedBuyerType;
+
   const priceId = getStripePriceIdForEntry(catalog);
   if (!priceId) {
     console.error('create-checkout: price env missing', catalog.priceEnvKey);
@@ -115,7 +149,7 @@ export async function POST(request: NextRequest) {
       email,
       referenceId: catalog.referenceId,
       productLabel: catalog.productLabel,
-      buyerType: catalog.buyerType,
+      buyerType,
     });
   } catch (err) {
     console.error('create-checkout consent insert failed:', err);
@@ -128,9 +162,15 @@ export async function POST(request: NextRequest) {
   const baseUrl = getSiteBaseUrl().replace(/\/$/, '');
   const successUrl = `${baseUrl}/lesmateriaal/bedankt?session_id={CHECKOUT_SESSION_ID}`;
   const cancelUrl =
-    catalog.kind.startsWith('chatgpt')
-      ? `${baseUrl}/lesmateriaal/chatgpt`
-      : `${baseUrl}/lesmateriaal`;
+    catalog.kind === 'pakket_b_nl' ||
+    catalog.kind === 'pakket_b_ar_nl' ||
+    catalog.kind === 'pakket_b_combinatie'
+      ? `${baseUrl}/lesmateriaal/pakket-b`
+      : catalog.kind === 'ah_basis_ag'
+        ? `${baseUrl}/lesmateriaal#organisatie-bestellen`
+        : catalog.kind.startsWith('chatgpt')
+          ? `${baseUrl}/lesmateriaal/chatgpt`
+          : `${baseUrl}/lesmateriaal`;
 
   let session: Stripe.Checkout.Session;
   try {
@@ -149,7 +189,7 @@ export async function POST(request: NextRequest) {
         consent_version: consent.consentVersion,
         consent_hash: consent.consentTextHash,
         reference_id: catalog.referenceId,
-        buyer_type: catalog.buyerType,
+        buyer_type: buyerType,
       },
       payment_intent_data: {
         metadata: {

@@ -50,7 +50,7 @@ const IDEEEN: Idee[] = [
     Icon: Smartphone,
     links: [
       { href: '/lesmateriaal/pakket-a', label: 'Pakket A · Telefoon' },
-      { href: '/lesmateriaal/pakket-b', label: 'Pakket B · Computer' },
+      { href: '/lesmateriaal/computer-laptop-basis', label: 'Pakket B · Computer & laptop — basis' },
     ],
   },
 ];

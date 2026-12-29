@@ -2,7 +2,13 @@
 
 import { useState } from 'react';
 import DigitalDeliveryConsent from '@/app/components/DigitalDeliveryConsent';
-import { DIGITAL_CONSENT_VERSION } from '@/lib/digital-delivery-consent-text';
+import {
+  DIGITAL_CONSENT_VERSION,
+  EMPTY_CONSENT_DECLARATIONS,
+  declarationsComplete,
+  type ConsentBuyerType,
+  type ConsentDeclarations,
+} from '@/lib/digital-delivery-consent-text';
 
 type Props = {
   productLabel: string;
@@ -18,7 +24,10 @@ export function SessionsLiveTestClient({
   const [unlocked, setUnlocked] = useState(false);
   const [email, setEmail] = useState('');
   const [secret, setSecret] = useState('');
-  const [consented, setConsented] = useState(false);
+  const [buyerType, setBuyerType] = useState<ConsentBuyerType | ''>('');
+  const [declarations, setDeclarations] = useState<ConsentDeclarations>({
+    ...EMPTY_CONSENT_DECLARATIONS,
+  });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -50,8 +59,8 @@ export function SessionsLiveTestClient({
   async function startCheckout(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!consented) {
-      setError('Bevestig de toestemming voor digitale levering.');
+    if (!buyerType || !declarationsComplete(buyerType, declarations)) {
+      setError('Kies het kooptype en bevestig de verklaringen.');
       return;
     }
     setBusy(true);
@@ -62,6 +71,8 @@ export function SessionsLiveTestClient({
         body: JSON.stringify({
           consented: true,
           consentVersion: DIGITAL_CONSENT_VERSION,
+          buyerType,
+          declarations,
         }),
       });
       const data = (await res.json()) as {
@@ -139,14 +150,16 @@ export function SessionsLiveTestClient({
         </p>
       </div>
       <DigitalDeliveryConsent
-        id="sessions-live-test-consent"
-        checked={consented}
-        onChange={setConsented}
+        buyerType={buyerType}
+        onBuyerTypeChange={setBuyerType}
+        declarations={declarations}
+        onDeclarationsChange={setDeclarations}
+        idPrefix="sessions-live-test-consent"
       />
       {error ? <p className="text-sm text-red-700">{error}</p> : null}
       <button
         type="submit"
-        disabled={busy || !consented}
+        disabled={busy || !buyerType || !declarationsComplete(buyerType, declarations)}
         className="rounded bg-stone-900 px-4 py-2 text-white disabled:opacity-50"
       >
         {busy ? 'Bezig…' : 'Start LIVE Checkout Session'}

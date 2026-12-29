@@ -19,6 +19,12 @@ import { registerDigitalConsent } from '@/lib/register-digital-consent';
 import { createLesmateriaalCheckoutSession } from '@/lib/create-lesmateriaal-checkout';
 import type { LesmateriaalCheckoutMode } from '@/lib/lesmateriaal-checkout-mode';
 import DigitalDeliveryConsent from '@/app/components/DigitalDeliveryConsent';
+import {
+  EMPTY_CONSENT_DECLARATIONS,
+  declarationsComplete,
+  type ConsentBuyerType,
+  type ConsentDeclarations,
+} from '@/lib/digital-delivery-consent-text';
 
 type CheckoutBases = {
   lespakket: string | null;
@@ -46,7 +52,10 @@ export function ChatgptShop({
 }) {
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
-  const [consent, setConsent] = useState(false);
+  const [buyerType, setBuyerType] = useState<ConsentBuyerType | ''>('');
+  const [declarations, setDeclarations] = useState<ConsentDeclarations>({
+    ...EMPTY_CONSENT_DECLARATIONS,
+  });
   const [busy, setBusy] = useState(false);
   const emailRef = useRef('');
   const sessions = checkoutMode === 'sessions';
@@ -78,9 +87,21 @@ export function ChatgptShop({
       document.getElementById('chatgpt-email')?.focus();
       return;
     }
-    if (!consent) {
-      setError('Bevestig de toestemming voor directe digitale levering om verder te gaan.');
-      document.getElementById('chatgpt-digital-consent')?.focus();
+    if (!buyerType) {
+      setError('Geef aan of u als organisatie of als consument koopt.');
+      return;
+    }
+    if (!declarationsComplete(buyerType, declarations)) {
+      setError(
+        buyerType === 'organization'
+          ? 'Bevestig de zakelijke verklaring om verder te gaan.'
+          : 'Bevestig beide verklaringen en de voorwaarden om verder te gaan.',
+      );
+      document.getElementById(
+        buyerType === 'organization'
+          ? 'chatgpt-digital-consent-business'
+          : 'chatgpt-digital-consent-direct',
+      )?.focus();
       return;
     }
 
@@ -92,6 +113,8 @@ export function ChatgptShop({
         email: trimmed,
         referenceId,
         consented: true,
+        buyerType,
+        declarations,
       });
       if (!created.ok) {
         setBusy(false);
@@ -123,7 +146,8 @@ export function ChatgptShop({
       email: trimmed,
       referenceId,
       productLabel: sku.label,
-      buyerType: 'consumer',
+      buyerType,
+      declarations,
     });
     if (!registered.ok) {
       setBusy(false);
@@ -179,10 +203,11 @@ export function ChatgptShop({
                   />
                 </div>
                 <DigitalDeliveryConsent
-                  checked={consent}
-                  onChange={setConsent}
-                  id="chatgpt-digital-consent"
-                  showOrganizationNote
+                  buyerType={buyerType}
+                  onBuyerTypeChange={setBuyerType}
+                  declarations={declarations}
+                  onDeclarationsChange={setDeclarations}
+                  idPrefix="chatgpt-digital-consent"
                 />
                 <p className="text-navy/50 text-senior-xs leading-relaxed m-0">
                   Veilig betalen via Stripe ·{' '}
